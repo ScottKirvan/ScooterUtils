@@ -19,6 +19,7 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
   tables, one-line `> [!NOTE]`/`[!TIP]`/`[!WARNING]` callouts. Keep the tone light, no emoji.
 - Document behavior from the source, not from header comments — several comments are stale.
 - Design specs for larger changes live in `notes/dev/specs/` (e.g. `json-node-redesign.md`).
+- The product roadmap is `notes/dev/roadmap.md`. All of it is proposal; nothing in it is decided.
 
 ## Building and Testing Locally
 
