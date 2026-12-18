@@ -2,6 +2,8 @@
 
 Status: **Draft**. Items marked `[Proposed — unconfirmed]` are design choices awaiting maintainer sign-off.
 
+See also [json-plugin-split.md](json-plugin-split.md): if the JSON nodes move to their own plugin, this redesign happens there.
+
 ## Goal
 
 Make the JSON Blueprint nodes (`UJSONBlueprintLibrary`, `Source/ScooterUtilsBPLibrary`) consistent in pin order, value types, success semantics, invalid-input handling, and purity — without breaking existing Blueprint graphs or existing C++ callers until a planned major release.
