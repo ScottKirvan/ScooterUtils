@@ -63,6 +63,28 @@ Apply a chosen layout in every project. Loading a layout rebuilds the editor UI
 - **Toolbar link to the user docs** ([#73](https://github.com/ScottKirvan/ScooterUtils/issues/73)).
 - **Text, Markdown and JSON assets** ([#77](https://github.com/ScottKirvan/ScooterUtils/issues/77), [#79](https://github.com/ScottKirvan/ScooterUtils/issues/79), [#78](https://github.com/ScottKirvan/ScooterUtils/issues/78)).
 
+### Restart and session controls
+
+Engine functionality with little or no UI, in the same spirit as Restart Editor (which calls
+`FUnrealEdMisc::RestartEditor(false)` today). The first five have public UE 5.8 APIs:
+
+- **Restart with options**: `FUnrealEdMisc::RestartEditor` takes an optional new command
+  line. Relaunch with `-log`, on DX11, DX12 or Vulkan, without Live Coding, or from a
+  user-defined list of favourite launch options. To check: whether the new command line
+  replaces or extends the current one.
+- **Quick project switch**: `FUnrealEdMisc::SwitchProject` reopens the editor in another
+  project. A menu of favourite or recent projects makes it one click.
+- **Restart with fresh preferences**: `FUnrealEdMisc::ForceDeletePreferences` resets editor
+  preferences on the next restart. Needs a clear confirmation.
+- **Restart without saving the layout**: `FUnrealEdMisc::AllowSavingLayoutOnClose(false)`.
+- **Close all asset editors**: `UAssetEditorSubsystem::CloseAllAssetEditors`. To check:
+  whether the engine already has a menu item for it.
+- **Clean restart**: delete `Intermediate/`, `Saved/` or the project's derived data cache,
+  then restart. Deletes files, so it needs careful confirmation and clear scoping.
+- **Open common folders**: logs, config, crash dumps, the plugin folder and the engine
+  install, alongside the existing Show Project in Explorer.
+- **Open the current log file** in an external text editor.
+
 ## Focus: Moving Features Out
 
 ### JSON nodes to their own plugin
