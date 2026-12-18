@@ -33,6 +33,9 @@ branches, which don't get new features. Extending `main` back to 5.3 (the likely
 a project that locked its engine in late 2023) is worth trying later; it needs UE 5.3
 installed for a test build.
 
+Platforms: the README lists Windows, macOS and Linux, but release builds are Windows only.
+macOS and Linux need building and testing before they're claimed.
+
 ## Persistent Interface
 
 ### Persistent console commands
@@ -93,6 +96,54 @@ Engine functionality with little or no UI, in the same spirit as Restart Editor 
   install, alongside the existing Show Project in Explorer.
 - **Open the current log file** in an external text editor.
 
+## Content Browser
+
+Navigation and asset create, rename and delete. Many of these need confirming against the
+engine before they're treated as missing features; each "To check" says what.
+
+### Copying engine and plugin content into the project
+
+- **Copy to Project…**: a right-click action on Engine and plugin content that always copies,
+  never moves, into a destination chosen in a dialog — no drag-and-drop, no copy/move prompt.
+  The asset context menu is extensible through `UToolMenus`; duplicating is
+  `UEditorAssetLibrary::DuplicateAsset`.
+- **Copy with dependencies**: copying a material brings its textures and points the copy at
+  the new copies, not the originals. To check: the engine's **Advanced Copy** does this; does
+  it work on `/Engine` content in 5.4+? If so, ScooterUtils may only need to put it one click
+  away.
+- **Default drag-and-drop action**: e.g. always copy when dragging from Engine or plugin
+  content. To check: whether plugins can change the Content Browser's drop behaviour.
+
+### Navigation
+
+- **Global bookmarks**: Content Browser folders such as `/Engine/BasicShapes` or
+  `/Engine/EngineMaterials`, kept across every project. To check: whether the engine's
+  favourites are stored per project.
+- **Persistent view settings**: Show Engine Content, Show Plugin Content, thumbnail size and
+  view mode, carried across projects. To check: where the engine stores them.
+- **Quick asset finder**: one hotkey, type part of a name, jump to or open the asset.
+  Overlaps with the command palette and could be the same feature.
+- **Recent folders and assets**, like recent files.
+
+### Bulk create, rename and delete
+
+- **Batch rename**: prefix, suffix, find/replace or pattern.
+- **Naming-convention prefixes** (`BP_`, `M_`, `T_`, ...) applied automatically, following
+  common Unreal style guides.
+- **Automatic redirector cleanup** after a move or rename, instead of a separate manual step.
+- **Find unused assets** (nothing references them) and **find duplicates**, with safe bulk
+  delete.
+- **Personal asset templates**: "New from template" for things created often, such as a base
+  Blueprint or a material setup.
+
+### Edit source in…
+
+A `.uasset` can't be opened externally, but imported assets (textures, meshes, audio) record
+the source file they came from. Open that source in an external app (Photoshop, Blender, an
+audio editor), then reimport on save — the real "open with" for Unreal assets. To check: the
+engine's auto-reimport for watched folders, and whether an "edit source externally" action
+already exists.
+
 ## Thinking Big
 
 Taking "your editor, the same everywhere" all the way.
@@ -104,6 +155,9 @@ persistent console commands, viewport defaults, layout, keybindings, startup beh
 Version it, share it, diff it, and apply it to a fresh install in seconds. Studios get a team
 baseline with personal settings layered on top, which opens a studio market as well as
 individual developers.
+
+Keybindings belong in it too: import and export across projects and machines. To check: the
+engine's own keyboard-shortcut export, which this may only need to fold in.
 
 ### The same on every machine and engine version
 
@@ -178,3 +232,6 @@ profile is active.
 A clear pitch, "make Unreal remember your preferences" or "dotfiles for Unreal", could justify a free Fab listing
 that builds attention ahead of StageHand and Cambriana. The `.uplugin` `FabURL` is currently
 a placeholder (`TODO TODO TODO TODO`).
+
+A first-run experience — showing new users what ScooterUtils does right after install —
+matters for a Fab listing.
