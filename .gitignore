@@ -12,3 +12,7 @@ Binaries.dead/Win64/UnrealEditor.modules
 
 
 .obsidian/*
+
+# Claude Code: per-session git worktrees and personal settings
+.claude/worktrees/
+.claude/settings.local.json
