@@ -96,6 +96,39 @@ Engine functionality with little or no UI, in the same spirit as Restart Editor 
   install, alongside the existing Show Project in Explorer.
 - **Open the current log file** in an external text editor.
 
+### Available in every editor window
+
+Restart Editor and the other ScooterUtils actions should work from asset editor windows
+(Blueprint, material, Niagara, Sequencer, ...), not only the main editor.
+
+Today ([ScooterUtilsMenu.cpp](../../Source/ScooterUtils/Private/ScooterUtilsMenu.cpp)):
+
+- The menu entry is added to the Level Editor's File menu only, through the older
+  `FExtender` system at the `FileProject` hook.
+- The toolbar dropdown is on the Level Editor toolbar only (`UToolMenus`).
+- The hotkey is registered on the Level Editor's command list (`GetGlobalLevelEditorActions`),
+  so it likely fires only when the main window has focus. First check: open a Blueprint in its
+  own window and press **Ctrl + Shift + Alt + R**.
+
+Findings from the UE 5.8 source:
+
+- **Menus**: the Level Editor menu (`LevelEditor.MainMenu`), standalone asset editor menus
+  (`AssetEditor.<Editor>.MainMenu`, `SStandaloneAssetEditorToolkitHost.cpp`) and separate tab
+  windows' menus all register with `MainFrame.MainMenu` as their parent. Extending that parent
+  through `UToolMenus` should add the entries to every window's menu bar at once. To check: the
+  name of its File submenu.
+- **Hotkeys**: `IMainFrameModule::GetMainFrameCommandBindings()` is the command list the editor
+  checks for any key press no window handled (`OnUnhandledKeyDownEvent`,
+  `MainFrameActions.cpp`); it's how **Ctrl + Shift + W** opens Widget Reflector from anywhere.
+  Registering ScooterUtils' commands there should make its hotkeys work in every window.
+- **Toolbars**: asset editor toolbars share `AssetEditor.DefaultToolBar`, so the dropdown could
+  go there too. Optional: toolbars are crowded, and the menu plus a hotkey may be enough.
+
+Moving the menu entries from `FExtender` to `UToolMenus` on `MainFrame.MainMenu` also makes the
+menu and toolbar code consistent, and every later menu item (restart options, quick project
+switch, Copy to Project) then appears in all windows automatically. Verified by opening several
+different editor windows.
+
 ## Content Browser
 
 Navigation and asset create, rename and delete. Many of these need confirming against the
