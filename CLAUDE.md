@@ -1,6 +1,6 @@
 # CLAUDE.md — ScooterUtils
 
-ScooterUtils is an Unreal Engine plugin (UE 5.5–5.8 on `main`; older engines live on the
+ScooterUtils is an Unreal Engine plugin (UE 5.4–5.8 on `main`, matching the release builds; older engines live on the
 `All-Versions-Prior-to-5.1`, `UE-5.1-to-5.2`, and `UE-5.3-to-5.4` branches). It has an
 editor-only module (`Source/ScooterUtils`: menus, toolbar, persistent Editor Preferences)
 and a runtime Blueprint library module (`Source/ScooterUtilsBPLibrary`: JSON, File IO,

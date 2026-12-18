@@ -101,13 +101,13 @@ See the [User Guide](https://www.scottkirvan.com/ScooterUtils/) for the full fea
 
 Installation
 ------------
-Supported Unreal Engine versions on `main`: **5.5–5.8**, on Windows, macOS, and Linux (the Blueprint library also supports Android).
+Supported Unreal Engine versions on `main`: **5.4–5.8**, on Windows, macOS, and Linux (the Blueprint library also supports Android).
 
 To install from Fab, see [Installing and Enabling](https://www.scottkirvan.com/ScooterUtils/guide/installing) in the User Guide. To build from source, the usual approach for GitHub Unreal plugins goes like this:
 
 1. Create a new Unreal C++ project, or open an existing one.
 2. Create a `Plugins` folder in your project directory.
-3. Clone the repository (or download and unzip it) into your `Plugins` folder. For engine versions older than 5.5, use the matching branch listed below.
+3. Clone the repository (or download and unzip it) into your `Plugins` folder. For engine versions older than 5.4, use the matching branch listed below.
 4. Launch Unreal; you should be prompted to build the plugin. Alternatively, go to **Tools** > **Refresh Visual Studio Project** and build from your IDE.
 5. Optional: once it's built, copy the plugin to other projects, or to your engine's plugin folder (`[UE_PATH]/Engine/Plugins/Marketplace`) to install it as an engine plugin.
 
@@ -119,9 +119,9 @@ Building requires an IDE set up for Unreal C++ development (Visual Studio 2022 C
 **Branches:**
 ```
 main
-     └─── main development branch - supports UE 5.5 through 5.8
+     └─── main development branch - supports UE 5.4 through 5.8
 UE-5.3-to-5.4
-     └─── tested and working in UE 5.3 to 5.4
+     └─── tested and working in UE 5.3 to 5.4 (for 5.4, use main)
 UE-5.1-to-5.2
      └─── tested and working in UE 5.1 to 5.2
 All-Versions-Prior-to-5.1
