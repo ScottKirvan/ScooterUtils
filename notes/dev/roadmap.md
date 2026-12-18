@@ -68,7 +68,7 @@ Apply a chosen layout in every project. Loading a layout rebuilds the editor UI
 ### JSON nodes to their own plugin
 
 Move the JSON Blueprint nodes into a new plugin without breaking existing projects, using
-Core Redirects. See the JSON plugin split spec (`specs/json-plugin-split.md`). The
+Core Redirects. See [specs/json-plugin-split.md](specs/json-plugin-split.md). The
 consistency redesign ([specs/json-node-redesign.md](specs/json-node-redesign.md), issues
 [#149](https://github.com/ScottKirvan/ScooterUtils/issues/149)–[#151](https://github.com/ScottKirvan/ScooterUtils/issues/151))
 would then happen in the new plugin.
