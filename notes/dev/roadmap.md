@@ -85,12 +85,70 @@ Engine functionality with little or no UI, in the same spirit as Restart Editor 
   install, alongside the existing Show Project in Explorer.
 - **Open the current log file** in an external text editor.
 
-## Focus: Moving Features Out
+## Thinking Big
 
-### JSON nodes to their own plugin
+Taking "your editor, the same everywhere" all the way.
 
-Move the JSON Blueprint nodes into a new plugin without breaking existing projects, using
-Core Redirects. See [specs/json-plugin-split.md](specs/json-plugin-split.md). The
+### Dotfiles for Unreal
+
+Your whole editor setup as one readable text file, like VS Code's `settings.json`: scale,
+persistent console commands, viewport defaults, layout, keybindings, startup behaviour.
+Version it, share it, diff it, and apply it to a fresh install in seconds. Studios get a team
+baseline with personal settings layered on top, which opens a studio market as well as
+individual developers.
+
+### The same on every machine and engine version
+
+- **Sync**: point ScooterUtils at a synced folder (OneDrive, Dropbox, a git repo) and every
+  machine shares one setup.
+- **Engine-upgrade migration**: moving from one engine version to the next brings your setup
+  with it, instead of starting from scratch.
+
+These two and dotfiles are the headline pitch: "your editor setup, on every machine, project
+and engine version." Whether anything comparable exists on Fab needs checking.
+
+### Session restore
+
+Per project, "pick up where I left off": the map, open assets, camera position, and content
+browser folder and selection, restored after any restart or crash. Pairs with Restart
+Editor and clean restart. The engine already restores open asset editors in some cases, so
+the gap needs mapping first.
+
+### Command palette
+
+One hotkey, type to search, and run any editor command, ScooterUtils action, script or
+favourite-project switch. Whether recent engine versions have something similar needs
+checking.
+
+### Editor doctor
+
+Clean restart, cache sizes, log cleanup, checks for "why is my editor slow or odd", and a
+reset that's safer than deleting folders by hand.
+
+### Everything scriptable
+
+Every ScooterUtils setting and action available from Blueprints and Python, building on
+Global Config and Run Script ([#82](https://github.com/ScottKirvan/ScooterUtils/issues/82)),
+so power users can automate their own setup.
+
+## What Stays and What Moves
+
+The test is who a feature serves. Tools for the developer working in the editor stay in
+ScooterUtils; features that mainly run in a shipped game move.
+
+| Feature | Serves | Outcome |
+|---------|--------|---------|
+| Global Config | The developer: User Global scope persists values across projects; editor-only | Stays, and becomes central: it's cross-project persistence for Blueprints and scripts, the scripting face of the persistent interface |
+| Debug Print | The developer: timestamped logging | Stays |
+| Blueprint Reflection | The developer: identifies the calling Blueprint | Stays, paired with Debug Print, which could fill its Context with the calling Blueprint automatically |
+| Lorem Ipsum | The developer: placeholder text for UI mockups | Stays |
+| JSON | The shipped game | Moves to a new data plugin |
+| File IO | Mostly the shipped game: text file load, save and append | Moves with JSON |
+
+### JSON and File IO to a data plugin
+
+Move the JSON and File IO nodes into a new plugin without breaking existing projects, using
+Core Redirects. See [specs/json-plugin-split.md](specs/json-plugin-split.md). The JSON
 consistency redesign ([specs/json-node-redesign.md](specs/json-node-redesign.md), issues
 [#149](https://github.com/ScottKirvan/ScooterUtils/issues/149)–[#151](https://github.com/ScottKirvan/ScooterUtils/issues/151))
 would then happen in the new plugin.
@@ -109,6 +167,6 @@ profile is active.
 
 ## Distribution
 
-A clear pitch, "make Unreal remember your preferences", could justify a free Fab listing
+A clear pitch, "make Unreal remember your preferences" or "dotfiles for Unreal", could justify a free Fab listing
 that builds attention ahead of StageHand and Cambriana. The `.uplugin` `FabURL` is currently
 a placeholder (`TODO TODO TODO TODO`).
