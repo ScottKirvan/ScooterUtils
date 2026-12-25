@@ -11,6 +11,7 @@
 #include "IContentBrowserSingleton.h"
 #include "ISourceControlModule.h"
 #include "Logging/MessageLog.h"
+#include "Misc/MessageDialog.h"
 #include "ToolMenus.h"
 #include "Widgets/Notifications/SNotificationList.h"
 
@@ -25,10 +26,15 @@ namespace ScooterUtilsCopyToProjectMenu
 	FString LastFolder = TEXT("/Game");
 
 	/** Duplicate saves right away when revision control is on, so that the user can revert; otherwise it leaves saving to the user. */
+	bool SavesImmediately()
+	{
+		return ISourceControlModule::Get().IsEnabled();
+	}
+
 	void SaveIfDuplicateWould(ScooterUtilsCopyToProject::FResult &Result)
 	{
 		const TArray<UPackage *> Packages = Result.GetPackages();
-		if (Packages.Num() == 0 || !ISourceControlModule::Get().IsEnabled())
+		if (Packages.Num() == 0 || !SavesImmediately())
 		{
 			return;
 		}
@@ -90,7 +96,14 @@ namespace ScooterUtilsCopyToProjectMenu
 		}
 
 		const FString Folder = Picker->GetPath().ToString();
-		ScooterUtilsCopyToProject::FResult Result = ScooterUtilsCopyToProject::CopyAssets(Assets, Folder, Dependencies);
+		ScooterUtilsCopyToProject::FResult Result = ScooterUtilsCopyToProject::CopyAssets(
+			Assets, Folder, Dependencies, [&Folder](int32 NumAssets)
+			{ return FMessageDialog::Open(EAppMsgType::OkCancel, FScooterUtilsCopyToProjectMenu::GetConfirmationText(NumAssets, Folder, SavesImmediately()),
+										  LOCTEXT("ConfirmTitle", "Copy to Project with Dependencies")) == EAppReturnType::Ok; });
+		if (Result.bCancelled)
+		{
+			return;
+		}
 		SaveIfDuplicateWould(Result);
 		Report(Result, Folder);
 
@@ -108,6 +121,14 @@ namespace ScooterUtilsCopyToProjectMenu
 			FModuleManager::LoadModuleChecked<FContentBrowserModule>("ContentBrowser").Get().SyncBrowserToAssets(Copies);
 		}
 	}
+}
+
+FText FScooterUtilsCopyToProjectMenu::GetConfirmationText(int32 NumAssets, const FString &Folder, bool bSavesImmediately)
+{
+	const FText Question = FText::Format(LOCTEXT("Confirm", "With their dependencies, {0} assets will be copied to {1}."), NumAssets, FText::FromString(Folder));
+	return bSavesImmediately
+			   ? FText::Format(LOCTEXT("ConfirmSaved", "{0}\n\nRevision control is on, so the copies will be saved immediately."), Question)
+			   : Question;
 }
 
 void FScooterUtilsCopyToProjectMenu::AddEntries(UToolMenu *Menu)

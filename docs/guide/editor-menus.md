@@ -91,6 +91,7 @@ Copies assets from Engine or plugin content into your project's **Content** fold
    * **Copy to Project...** copies only the selected assets. The copies still use the original textures, materials, and other assets.
    * **Copy to Project with Dependencies...** also copies every Engine or plugin asset they use, and points the copies at each other. A copied material uses the copied textures.
 3. Choose a folder under **Content** and click **OK**.
+4. If dependencies add assets to your selection, a dialog shows how many assets will be copied in total, and to which folder. Click **OK** to copy them, or **Cancel** to copy nothing. With revision control on, the dialog also reminds you that the copies are saved immediately.
 
 The **Content Browser** then shows the copies. Like the engine's **Duplicate**, the copies are unsaved until you save them, unless revision control is on, in which case they're saved right away.
 

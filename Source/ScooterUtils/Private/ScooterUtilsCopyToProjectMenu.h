@@ -13,4 +13,5 @@ public:
 
 	/** Adds the actions if the menu's selection has any assets to copy. */
 	static void AddEntries(class UToolMenu *Menu);
+	static FText GetConfirmationText(int32 NumAssets, const FString &Folder, bool bSavesImmediately);
 };
