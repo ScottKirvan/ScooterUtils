@@ -71,7 +71,7 @@ maintainer's Windows workstation. What they can't cover is verified by hand, and
 manual test steps. Build commands are in `CONTRIBUTING.md` under "Building from the command
 line". To run the tests, start `UnrealEditor-Cmd <Project>.uproject` with
 `-ExecCmds="Automation RunTests ScooterUtils;Quit" -TestExit="Automation Test Queue Empty"
--unattended -nullrhi -nosplash -nosound -abslog=<path>` (about 30 seconds), and
+-unattended -nullrhi -RenderOffScreen -nosplash -nosound -abslog=<path>` (about 30 seconds), and
 read the `Test Completed` lines in the log. Things learned the hard way:
 
 - Engines on the workstation: UE 5.4–5.8 under `C:\bin\Epic Games\UE_5.x`. The host project is
@@ -82,9 +82,10 @@ read the `Test Completed` lines in the log. Things learned the hard way:
   plain `quit` leaves the editor running. Run builds and headless runs in the background, and
   tell the maintainer the expected duration first (build ~2 min, headless run ~2–3 min).
 - The engine refuses to save packages in an `-unattended` editor, and closing an asset editor saves the
-  window layout shared by all projects. `ScooterUtilsCompileAndSaveTest.cpp` handles both.
-- An engine-level copy of ScooterUtils is installed in UE 5.8; the project copy takes priority,
-  so tests in `ScooterUtils_base` exercise the repo's code.
+  window layout shared by all projects. `ScooterUtilsCompileAndSaveTest.cpp` handles both. Before
+  UE 5.6 it also can't save to `/Temp`, so tests that save mount a folder of their own.
+- Before UE 5.8, saving that layout under `-nullrhi` is a fatal error (`GetRestoredDimensions`) unless
+  `-RenderOffScreen` is also passed, so the test command includes it.
 - Building the host editor target compiles the plugin in place into `Plugins/ScooterUtils/Binaries`
   (git-ignored). Close the editor first, because Windows locks the DLLs.
 
