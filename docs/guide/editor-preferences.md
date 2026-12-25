@@ -34,6 +34,7 @@ Enable the checkbox next to a setting to use it in every project. See [Viewport 
 | **Enable Screen Rotate**     | Allows screen-space rotation with the rotate gizmo.        |
 | **Realtime**                 | Whether perspective level viewports open in realtime mode. |
 | **Camera Speed**             | Speed of the level viewport camera.                        |
+| **Camera Aspect Ratio Bars** | Letterboxes the viewport while you look through a camera that has **Constrain Aspect Ratio** enabled. |
 
 ### Startup
 
@@ -122,7 +123,7 @@ It provides the same functionality as **Show FPS** in the viewport's options men
 
 Unreal Engine saves these viewport settings separately for each project, so a new project always starts with the engine's defaults. Enable the checkbox next to a setting to carry your own value into every project you open.
 
-Your values are applied when the editor starts and when you change them here. **Realtime** is also applied to each level viewport you open later. You can still change the engine's own settings while you work; yours return the next time you start the editor.
+Your values are applied when the editor starts and when you change them here. **Realtime** and **Camera Aspect Ratio Bars** are also applied to each level viewport you open later. You can still change the engine's own settings while you work; yours return the next time you start the editor.
 
 A setting whose checkbox is off never changes your project. If you turn a checkbox off again, the current project keeps the last value until you change it.
 

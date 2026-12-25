@@ -115,6 +115,32 @@ bool FScooterUtilsViewportOverridesRealtimeTest::RunTest(const FString &Paramete
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsViewportOverridesAspectRatioBarsTest, "ScooterUtils.ViewportOverrides.CameraAspectRatioBars",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FScooterUtilsViewportOverridesAspectRatioBarsTest::RunTest(const FString &Parameters)
+{
+	FLevelEditorViewportClient Viewport(nullptr);
+	for (const bool bValue : {true, false})
+	{
+		Viewport.SetGameView(false);
+		Viewport.SetShowAspectRatioBarDisplay(!bValue);
+		FScooterUtilsViewportOverrides().ApplyTo(Viewport);
+		TestEqual("Without an override, the viewport keeps its value", Viewport.IsShowingAspectRatioBarDisplay(), !bValue);
+
+		FScooterUtilsViewportOverrides Overrides;
+		Overrides.CameraAspectRatioBars = bValue;
+		Overrides.ApplyTo(Viewport);
+		TestEqual("With an override, it changes", Viewport.IsShowingAspectRatioBarDisplay(), bValue);
+
+		Viewport.SetGameView(true);
+		TestEqual("It also applies in Game View", Viewport.IsShowingAspectRatioBarDisplay(), bValue);
+		Viewport.SetGameView(false);
+		TestEqual("and after leaving it", Viewport.IsShowingAspectRatioBarDisplay(), bValue);
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsViewportOverridesOptInTest, "ScooterUtils.ViewportOverrides.OptIn",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
@@ -126,18 +152,20 @@ bool FScooterUtilsViewportOverridesOptInTest::RunTest(const FString &Parameters)
 	const TGuardValue<bool> Screen(Settings->bOverrideScreenRotate, false);
 	const TGuardValue<bool> Realtime(Settings->bOverrideViewportRealtime, false);
 	const TGuardValue<bool> Speed(Settings->bOverrideCameraSpeed, false);
+	const TGuardValue<bool> Bars(Settings->bOverrideCameraAspectRatioBars, false);
 	const TGuardValue<float> SpeedValue(Settings->CameraSpeed, 4.0f);
 
 	FScooterUtilsViewportOverrides Overrides = FScooterUtilsViewportOverrides::FromSettings(*Settings);
-	TestFalse("Nothing is overridden until it's switched on", Overrides.PreviewSelectedCameras.IsSet() || Overrides.ArcballRotate.IsSet() || Overrides.ScreenRotate.IsSet() || Overrides.Realtime.IsSet() || Overrides.CameraSpeed.IsSet());
+	TestFalse("Nothing is overridden until it's switched on", Overrides.PreviewSelectedCameras.IsSet() || Overrides.ArcballRotate.IsSet() || Overrides.ScreenRotate.IsSet() || Overrides.Realtime.IsSet() || Overrides.CameraSpeed.IsSet() || Overrides.CameraAspectRatioBars.IsSet());
 
-	Settings->bOverridePreviewSelectedCameras = Settings->bOverrideArcballRotate = Settings->bOverrideScreenRotate = Settings->bOverrideViewportRealtime = Settings->bOverrideCameraSpeed = true;
+	Settings->bOverridePreviewSelectedCameras = Settings->bOverrideArcballRotate = Settings->bOverrideScreenRotate = Settings->bOverrideViewportRealtime = Settings->bOverrideCameraSpeed = Settings->bOverrideCameraAspectRatioBars = true;
 	Overrides = FScooterUtilsViewportOverrides::FromSettings(*Settings);
 	TestTrue("Preview", Overrides.PreviewSelectedCameras == TOptional<bool>(Settings->bPreviewSelectedCameras));
 	TestTrue("Arcball", Overrides.ArcballRotate == TOptional<bool>(Settings->bEnableArcballRotate));
 	TestTrue("Screen", Overrides.ScreenRotate == TOptional<bool>(Settings->bEnableScreenRotate));
 	TestTrue("Realtime", Overrides.Realtime == TOptional<bool>(Settings->bViewportRealtime));
 	TestTrue("Camera speed", Overrides.CameraSpeed == TOptional<float>(4.0f));
+	TestTrue("Camera aspect ratio bars", Overrides.CameraAspectRatioBars == TOptional<bool>(Settings->bShowCameraAspectRatioBars));
 
 	for (TFieldIterator<FProperty> It(Settings->GetClass()); It; ++It)
 	{

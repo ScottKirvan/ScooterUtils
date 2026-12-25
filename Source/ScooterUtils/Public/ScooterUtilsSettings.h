@@ -117,6 +117,13 @@ public:
 	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverrideCameraSpeed", DisplayName = "Camera Speed", ClampMin = 0.033, ClampMax = 10000.0, UIMax = 32.0))
 	float CameraSpeed = 1.0f;
 
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (InlineEditConditionToggle))
+	bool bOverrideCameraAspectRatioBars = false;
+
+	/** Letterbox level viewports while you look through a camera with a constrained aspect ratio. Enable the checkbox to use this in every project instead of the project's own setting. */
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverrideCameraAspectRatioBars", DisplayName = "Camera Aspect Ratio Bars"))
+	bool bShowCameraAspectRatioBars = true;
+
 	/**
 	 * Console commands to run once each time the editor starts, in order. Listed stats always end up on.
 	 * Start the editor with -NoScooterStartupCommands to skip them for one session.
