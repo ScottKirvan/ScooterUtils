@@ -21,6 +21,19 @@ was requested by a user.
   enabled-by-default for new projects.
 - **Restart Editor**, from the menu or a configurable hotkey (default **Ctrl + Shift + Alt +
   R**), reopening the current project.
+- **Restart with Options**: log window, DirectX 11, DirectX 12, Vulkan, without Live Coding, or
+  your own favourite launch options.
+- **Available in every editor window**: the menu is in every window's **File** menu, and hotkeys
+  are registered editor-wide.
+- **Startup console commands**, run at every editor start.
+- **Viewport defaults** carried into every project: camera preview ([#13](https://github.com/ScottKirvan/ScooterUtils/issues/13)), arcball and
+  screen rotate ([#17](https://github.com/ScottKirvan/ScooterUtils/issues/17)), realtime and camera speed.
+- **Export and import** of ScooterUtils settings, between machines and engine versions.
+- **Compile and save** hotkey for Blueprints ([#81](https://github.com/ScottKirvan/ScooterUtils/issues/81)), **Run Script** ([#82](https://github.com/ScottKirvan/ScooterUtils/issues/82)),
+  **Favorite Projects**, **Close All Asset Editors**, and links to common folders, the log file
+  and the user docs ([#73](https://github.com/ScottKirvan/ScooterUtils/issues/73)).
+- **Copy to Project** for Engine and plugin assets, with or without dependencies, and **global
+  Content Browser bookmarks**.
 - **Show Project in Explorer** and the **About ScooterUtils** dialog.
 - **Runtime Blueprint library**: Global Config, Debug Print, Blueprint Reflection, Lorem
   Ipsum. JSON and File IO are in [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON).
@@ -38,23 +51,18 @@ macOS and Linux need building and testing before they're claimed.
 
 ## Persistent Interface
 
-### Persistent console commands
-
-A user-defined list of console commands run at every editor start, generalizing the FPS
-settings to anything (`stat unit`, `r.ScreenPercentage`, ...).
-
 ### Carry engine preferences across projects
 
 Choose engine Editor Preferences that should follow you into every project, and apply them
 when a project opens. Which engine settings are stored per project versus per user needs
 checking against the engine source (e.g. `EditorPerProjectUserSettings.ini`).
 
-### Viewport defaults
+### More viewport defaults
 
-- Realtime, camera speed, show flags, field of view.
-- Letterbox settings ([#12](https://github.com/ScottKirvan/ScooterUtils/issues/12)).
-- Show camera viewport when selected ([#13](https://github.com/ScottKirvan/ScooterUtils/issues/13)).
-- Arcball and screen rotate ([#17](https://github.com/ScottKirvan/ScooterUtils/issues/17)).
+- **Letterbox** ([#12](https://github.com/ScottKirvan/ScooterUtils/issues/12)). To decide: what the issue means. Sequencer's **Letterbox Mask** is
+  never saved by the engine, and its ratio has no public API. The **Camera Aspect Ratio Bars**
+  show flag has one and would be easy to carry across projects.
+- Show flags and field of view.
 
 ### Global default editor layout
 
@@ -63,71 +71,23 @@ Apply a chosen layout in every project. Loading a layout rebuilds the editor UI
 
 ### Settings that move with you
 
-- Export and import ScooterUtils settings, e.g. between machines.
-- Carry settings across engine versions. Today they're per engine version, so an engine
-  upgrade starts from scratch.
+Settings are still stored per engine version, so an upgrade starts from scratch until you import
+an exported file. Bringing them over automatically remains to be done.
 
 ## Daily-Use Editor Tools
 
-- **Compile and save hotkey** for Blueprints ([#81](https://github.com/ScottKirvan/ScooterUtils/issues/81)).
-- **Run Script**: a user-configured list of scripts triggered from the menu ([#82](https://github.com/ScottKirvan/ScooterUtils/issues/82)).
-- **Toolbar link to the user docs** ([#73](https://github.com/ScottKirvan/ScooterUtils/issues/73)).
+- **Run Script extras** ([#82](https://github.com/ScottKirvan/ScooterUtils/issues/82)): the Android sideload script and help dialog from the
+  issue's comments.
 - **Text, Markdown and JSON assets** ([#77](https://github.com/ScottKirvan/ScooterUtils/issues/77), [#79](https://github.com/ScottKirvan/ScooterUtils/issues/79), [#78](https://github.com/ScottKirvan/ScooterUtils/issues/78)).
 
 ### Restart and session controls
 
-Engine functionality with little or no UI, in the same spirit as Restart Editor (which calls
-`FUnrealEdMisc::RestartEditor(false)` today). The first five have public UE 5.8 APIs:
-
-- **Restart with options**: `FUnrealEdMisc::RestartEditor` takes an optional new command
-  line. Relaunch with `-log`, on DX11, DX12 or Vulkan, without Live Coding, or from a
-  user-defined list of favourite launch options. To check: whether the new command line
-  replaces or extends the current one.
-- **Quick project switch**: `FUnrealEdMisc::SwitchProject` reopens the editor in another
-  project. A menu of favourite or recent projects makes it one click.
 - **Restart with fresh preferences**: `FUnrealEdMisc::ForceDeletePreferences` resets editor
   preferences on the next restart. Needs a clear confirmation.
-- **Restart without saving the layout**: `FUnrealEdMisc::AllowSavingLayoutOnClose(false)`.
-- **Close all asset editors**: `UAssetEditorSubsystem::CloseAllAssetEditors`. To check:
-  whether the engine already has a menu item for it.
+- **Restart without saving the layout**: `FUnrealEdMisc::AllowSavingLayoutOnClose(false)`, which
+  is deprecated in 5.8 in favour of `FGlobalTabmanager::SetCanSavePersistentLayouts`.
 - **Clean restart**: delete `Intermediate/`, `Saved/` or the project's derived data cache,
   then restart. Deletes files, so it needs careful confirmation and clear scoping.
-- **Open common folders**: logs, config, crash dumps, the plugin folder and the engine
-  install, alongside the existing Show Project in Explorer.
-- **Open the current log file** in an external text editor.
-
-### Available in every editor window
-
-Restart Editor and the other ScooterUtils actions should work from asset editor windows
-(Blueprint, material, Niagara, Sequencer, ...), not only the main editor.
-
-Today ([ScooterUtilsMenu.cpp](../../Source/ScooterUtils/Private/ScooterUtilsMenu.cpp)):
-
-- The menu entry is added to the Level Editor's File menu only, through the older
-  `FExtender` system at the `FileProject` hook.
-- The toolbar dropdown is on the Level Editor toolbar only (`UToolMenus`).
-- The hotkey is registered on the Level Editor's command list (`GetGlobalLevelEditorActions`),
-  so it likely fires only when the main window has focus. First check: open a Blueprint in its
-  own window and press **Ctrl + Shift + Alt + R**.
-
-Findings from the UE 5.8 source:
-
-- **Menus**: the Level Editor menu (`LevelEditor.MainMenu`), standalone asset editor menus
-  (`AssetEditor.<Editor>.MainMenu`, `SStandaloneAssetEditorToolkitHost.cpp`) and separate tab
-  windows' menus all register with `MainFrame.MainMenu` as their parent. Extending that parent
-  through `UToolMenus` should add the entries to every window's menu bar at once. To check: the
-  name of its File submenu.
-- **Hotkeys**: `IMainFrameModule::GetMainFrameCommandBindings()` is the command list the editor
-  checks for any key press no window handled (`OnUnhandledKeyDownEvent`,
-  `MainFrameActions.cpp`); it's how **Ctrl + Shift + W** opens Widget Reflector from anywhere.
-  Registering ScooterUtils' commands there should make its hotkeys work in every window.
-- **Toolbars**: asset editor toolbars share `AssetEditor.DefaultToolBar`, so the dropdown could
-  go there too. Optional: toolbars are crowded, and the menu plus a hotkey may be enough.
-
-Moving the menu entries from `FExtender` to `UToolMenus` on `MainFrame.MainMenu` also makes the
-menu and toolbar code consistent, and every later menu item (restart options, quick project
-switch, Copy to Project) then appears in all windows automatically. Verified by opening several
-different editor windows.
 
 ## Content Browser
 
@@ -136,22 +96,13 @@ engine before they're treated as missing features; each "To check" says what.
 
 ### Copying engine and plugin content into the project
 
-- **Copy to Project…**: a right-click action on Engine and plugin content that always copies,
-  never moves, into a destination chosen in a dialog — no drag-and-drop, no copy/move prompt.
-  The asset context menu is extensible through `UToolMenus`; duplicating is
-  `UEditorAssetLibrary::DuplicateAsset`.
-- **Copy with dependencies**: copying a material brings its textures and points the copy at
-  the new copies, not the originals. To check: the engine's **Advanced Copy** does this; does
-  it work on `/Engine` content in 5.4+? If so, ScooterUtils may only need to put it one click
-  away.
 - **Default drag-and-drop action**: e.g. always copy when dragging from Engine or plugin
   content. To check: whether plugins can change the Content Browser's drop behaviour.
+- **World Partition maps with dependencies**: **Copy to Project with Dependencies** refuses maps
+  that keep their actors in separate files.
 
 ### Navigation
 
-- **Global bookmarks**: Content Browser folders such as `/Engine/BasicShapes` or
-  `/Engine/EngineMaterials`, kept across every project. To check: whether the engine's
-  favourites are stored per project.
 - **Persistent view settings**: Show Engine Content, Show Plugin Content, thumbnail size and
   view mode, carried across projects. To check: where the engine stores them.
 - **Quick asset finder**: one hotkey, type part of a name, jump to or open the asset.
@@ -160,7 +111,9 @@ engine before they're treated as missing features; each "To check" says what.
 
 ### Bulk create, rename and delete
 
-- **Batch rename**: prefix, suffix, find/replace or pattern.
+Batch rename isn't planned: the engine's Advanced Renamer plugin has prefix, suffix, find and
+replace, and a preview. It's on by default in 5.5, 5.6 and 5.8, and can be enabled in 5.4.
+
 - **Naming-convention prefixes** (`BP_`, `M_`, `T_`, ...) applied automatically, following
   common Unreal style guides.
 - **Automatic redirector cleanup** after a move or rename, instead of a separate manual step.
