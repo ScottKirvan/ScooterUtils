@@ -20,6 +20,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **ScooterUtils Documentation** | **Scooter Utils** menu        | Opens this documentation in your browser.                                                   |
 | **Restart with Options**     | **Scooter Utils** menu          | Restarts the editor with [different launch options](#restart-with-options).                 |
 | **Compile and Save Blueprint** | **Scooter Utils** menu        | Compiles the Blueprint you're editing, and [saves it if it compiles](#compile-and-save-blueprint). |
+| **Favorite Projects**        | **Scooter Utils** menu          | Reopens the editor in one of your [favorite projects](#favorite-projects).                  |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -37,6 +38,7 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **ScooterUtils Documentation**
 * **Session**
   * **Restart with Options**
+  * **Favorite Projects**
 * **Tools**
   * **Compile and Save Blueprint**
 * **Settings**
@@ -94,6 +96,17 @@ Hover over an item to see the full path. To open the current log file itself, us
 **Hotkey:** **Ctrl + Shift + Alt + C**. You can change or disable the hotkey in the [Editor Preferences](./editor-preferences#hotkeys).
 
 The action is available while you're working in a Blueprint editor. For a Level Blueprint, it saves the level.
+
+## Favorite Projects
+
+**Scooter Utils** > **Favorite Projects** closes the current project and opens another one from your own list. The editor asks you to confirm, then prompts you to save any unsaved changes.
+
+To set up the list, click **Edit Favorites...** and add `.uproject` files to **Favorite Projects** in the [Editor Preferences](./editor-preferences#projects).
+
+A project that has been moved or deleted is shown as **(not found)** and can't be selected. If a project is set to open with a different engine version, the editor warns you before opening it.
+
+> [!TIP]
+> For projects you opened lately, use the engine's own **File** > **Recent Projects**.
 
 ## About ScooterUtils
 

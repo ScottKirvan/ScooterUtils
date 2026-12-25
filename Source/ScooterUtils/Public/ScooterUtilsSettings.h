@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "Engine/EngineTypes.h"
 #include "ScooterUtilsLaunchOption.h"
 #include "ScooterUtilsSettings.generated.h"
 
@@ -113,6 +114,12 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, config, Category = "Restart", meta = (DisplayName = "Favorite Launch Options", TitleProperty = "Name"))
 	TArray<FScooterUtilsLaunchOption> FavoriteLaunchOptions;
+
+	/**
+	 * Projects shown in Scooter Utils > Favorite Projects.
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Projects", meta = (DisplayName = "Favorite Projects", FilePathFilter = "Unreal project (*.uproject)|*.uproject"))
+	TArray<FFilePath> FavoriteProjects;
 
 	/**
 	 * Show the Scooter Utils toolbar button in the Level Editor.
