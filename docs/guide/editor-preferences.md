@@ -23,6 +23,12 @@ To open these settings, go to **Edit** > **Editor Preferences**, then select **S
 | **Show Viewport FPS**                     | Shows the current FPS in the editor viewport, like `stat fps`, and keeps it on between restarts.                              |
 | **Max FPS (Console default: t.MaxFPS 0)** | Sets the editor's maximum frame rate, like `t.MaxFPS`, but persistent across sessions. Set to **0** to let the engine decide. |
 
+### Startup
+
+| Name                         | Description                                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Startup Console Commands** | [Console commands](#startup-console-commands) to run, in order, each time the editor starts. Empty by default.      |
+
 ### Hotkeys
 
 | Name                             | Description                                                                        |
@@ -99,6 +105,19 @@ Running with an unclamped (or high) frame rate makes it easier to spot performan
 **Show Viewport FPS** turns on the FPS display in the editor viewport and keeps it enabled between restarts.
 
 It provides the same functionality as **Show FPS** in the viewport's options menu, but persists across editor sessions.
+
+## Startup Console Commands
+
+**Startup Console Commands** runs your favorite console commands every time the editor starts, in every project. Add one command per entry, exactly as you'd type it in the console, for example `stat unit` or `r.ScreenPercentage 75`.
+
+The commands run in order, once the level viewport is ready. To run them again without restarting, for example after editing the list, select **File** > **Scooter Utils** > **Run Startup Console Commands**.
+
+Typed in the console, `stat` commands are toggles. In this list they always turn the stat on, even if it's listed twice or already on through **Show Viewport FPS**.
+
+Commands that close the editor, such as `quit`, are skipped. The **Output Log** shows what ran and what didn't.
+
+> [!TIP]
+> If a command causes trouble at startup, launch the editor with `-NoScooterStartupCommands` to skip the list for that session, then remove it.
 
 ## Hotkeys
 

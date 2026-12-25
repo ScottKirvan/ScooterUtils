@@ -24,6 +24,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Run Script**               | **Scooter Utils** menu          | Runs one of [your own scripts](#run-script).                                                |
 | **Close All Asset Editors**  | **Scooter Utils** menu          | Closes every open asset editor. Unsaved changes aren't lost; you can still save them.       |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
+| **Run Startup Console Commands** | Toolbar dropdown            | Runs your [startup console commands](./editor-preferences#startup-console-commands) now.    |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 | **Copy to Project...**       | **Content Browser** asset context menu | [Copies Engine or plugin assets](#copy-to-project) into your project.                |
 | **Copy to Project with Dependencies...** | **Content Browser** asset context menu | Copies the assets and everything they use.                               |
@@ -49,6 +50,8 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **Close All Asset Editors**
 * **Help**
   * **ScooterUtils Documentation**
+* **Console**
+  * **Run Startup Console Commands**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**

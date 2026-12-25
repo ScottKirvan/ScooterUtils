@@ -83,6 +83,13 @@ public:
 	int MaxFPS;
 
 	/**
+	 * Console commands to run once each time the editor starts, in order. Listed stats always end up on.
+	 * Start the editor with -NoScooterStartupCommands to skip them for one session.
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Startup", meta = (DisplayName = "Startup Console Commands"))
+	TArray<FString> StartupConsoleCommands;
+
+	/**
 	 * Enable hotkey for restarting the editor.
 	 * When enabled, you can press the configured hotkey to quickly restart the editor.
 	 */

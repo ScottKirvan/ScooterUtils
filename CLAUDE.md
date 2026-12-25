@@ -39,6 +39,15 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
 - Tests can't generate the real Content Browser context menus: other plugins' extensions crash without
   a real Content Browser. Test the entries on a menu of your own.
 
+## Startup Console Commands
+
+- `ScooterUtilsStartupCommands` runs the list from the second end-of-frame with a world and a viewport.
+  **Show Viewport FPS** blindly toggles its stat in the first, so anything that sets stats must come later.
+- Decide whether a stat is on with `IsStatShown`, which asks the engine's own `StatCheckEnabled`. While the
+  editor is in the background every viewport has a "not realtime" override, and stats count as off.
+- To try startup behavior without touching the real settings, copy `EditorSettings.ini` and pass
+  `-EditorSettingsINI=<copy>`.
+
 ## Building and Testing Locally
 
 There's no PR build yet. Editor code has automation tests under
