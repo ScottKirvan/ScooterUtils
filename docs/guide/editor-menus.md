@@ -21,6 +21,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Restart with Options**     | **Scooter Utils** menu          | Restarts the editor with [different launch options](#restart-with-options).                 |
 | **Compile and Save Blueprint** | **Scooter Utils** menu        | Compiles the Blueprint you're editing, and [saves it if it compiles](#compile-and-save-blueprint). |
 | **Favorite Projects**        | **Scooter Utils** menu          | Reopens the editor in one of your [favorite projects](#favorite-projects).                  |
+| **Run Script**               | **Scooter Utils** menu          | Runs one of [your own scripts](#run-script).                                                |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -41,6 +42,7 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **Favorite Projects**
 * **Tools**
   * **Compile and Save Blueprint**
+  * **Run Script**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**
@@ -107,6 +109,26 @@ A project that has been moved or deleted is shown as **(not found)** and can't b
 
 > [!TIP]
 > For projects you opened lately, use the engine's own **File** > **Recent Projects**.
+
+## Run Script
+
+**Scooter Utils** > **Run Script** runs a script from your own list, such as a build script. Scripts only run when you select them.
+
+To set up the list, click **Edit Scripts...** and add entries to **Scripts** in the [Editor Preferences](./editor-preferences#scripts). The list is shared by all your projects, so script paths and arguments can use these placeholders:
+
+| Placeholder     | Value                                       |
+| --------------- | ------------------------------------------- |
+| `{ProjectDir}`  | The current project's folder.               |
+| `{ProjectFile}` | The full path of the `.uproject` file.      |
+| `{ProjectName}` | The project's name.                         |
+| `{EngineDir}`   | The `Engine` folder of the running engine.  |
+
+Put quotes around a placeholder in the arguments if its value might contain spaces, for example `-project="{ProjectFile}"`.
+
+Each script starts in its own folder. On Windows, `.bat`, `.cmd`, and `.ps1` scripts run in a console window that stays open so you can read the result. Any other file type opens in the application your system uses for it.
+
+> [!NOTE]
+> PowerShell scripts follow your system's execution policy, which may block them.
 
 ## About ScooterUtils
 

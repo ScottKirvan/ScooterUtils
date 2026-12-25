@@ -4,6 +4,7 @@
 
 #include "Engine/EngineTypes.h"
 #include "ScooterUtilsLaunchOption.h"
+#include "ScooterUtilsScript.h"
 #include "ScooterUtilsSettings.generated.h"
 
 UCLASS(config = EditorSettings)
@@ -120,6 +121,12 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, config, Category = "Projects", meta = (DisplayName = "Favorite Projects", FilePathFilter = "Unreal project (*.uproject)|*.uproject"))
 	TArray<FFilePath> FavoriteProjects;
+
+	/**
+	 * Scripts shown in Scooter Utils > Run Script. They only run when you select them there.
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Scripts", meta = (DisplayName = "Scripts", TitleProperty = "Name"))
+	TArray<FScooterUtilsScript> Scripts;
 
 	/**
 	 * Show the Scooter Utils toolbar button in the Level Editor.

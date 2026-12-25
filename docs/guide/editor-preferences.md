@@ -44,6 +44,12 @@ To open these settings, go to **Edit** > **Editor Preferences**, then select **S
 | --------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Favorite Projects** | The `.uproject` files listed in the [Favorite Projects](./editor-menus#favorite-projects) menu.       |
 
+### Scripts
+
+| Name        | Description                                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Scripts** | The scripts listed in the [Run Script](./editor-menus#run-script) menu. Each has a **Name**, the **Script** file, and **Arguments**, which can use placeholders. |
+
 ### UI
 
 | Name                    | Description                                                                           |
