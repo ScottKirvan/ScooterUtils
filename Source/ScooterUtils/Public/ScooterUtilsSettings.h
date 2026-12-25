@@ -82,6 +82,41 @@ public:
 	UPROPERTY(EditAnywhere, config, Category = "FPS", meta = (DisplayName = "Max FPS (Console default:  t.MaxFPS 0)"))
 	int MaxFPS;
 
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (InlineEditConditionToggle))
+	bool bOverridePreviewSelectedCameras = false;
+
+	/** Show a preview in the viewport when a camera is selected. Enable the checkbox to use this in every project instead of the project's own setting. */
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverridePreviewSelectedCameras", DisplayName = "Preview Selected Cameras"))
+	bool bPreviewSelectedCameras = true;
+
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (InlineEditConditionToggle))
+	bool bOverrideArcballRotate = false;
+
+	/** Allow arcball rotation with the rotate gizmo. Enable the checkbox to use this in every project instead of the project's own setting. */
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverrideArcballRotate", DisplayName = "Enable Arcball Rotate"))
+	bool bEnableArcballRotate = false;
+
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (InlineEditConditionToggle))
+	bool bOverrideScreenRotate = false;
+
+	/** Allow screen-space rotation with the rotate gizmo. Enable the checkbox to use this in every project instead of the project's own setting. */
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverrideScreenRotate", DisplayName = "Enable Screen Rotate"))
+	bool bEnableScreenRotate = false;
+
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (InlineEditConditionToggle))
+	bool bOverrideViewportRealtime = false;
+
+	/** Whether perspective level viewports open in realtime mode. Enable the checkbox to use this in every project instead of the project's own setting. */
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverrideViewportRealtime", DisplayName = "Realtime"))
+	bool bViewportRealtime = true;
+
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (InlineEditConditionToggle))
+	bool bOverrideCameraSpeed = false;
+
+	/** Speed of the level viewport camera. Enable the checkbox to use this in every project instead of the project's own setting. */
+	UPROPERTY(EditAnywhere, config, Category = "Viewport Defaults", meta = (EditCondition = "bOverrideCameraSpeed", DisplayName = "Camera Speed", ClampMin = 0.033, ClampMax = 10000.0, UIMax = 32.0))
+	float CameraSpeed = 1.0f;
+
 	/**
 	 * Console commands to run once each time the editor starts, in order. Listed stats always end up on.
 	 * Start the editor with -NoScooterStartupCommands to skip them for one session.
