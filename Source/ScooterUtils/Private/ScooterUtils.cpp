@@ -16,6 +16,7 @@
 #include "ScooterUtilsRunScript.h"
 #include "ScooterUtilsStartupCommands.h"
 #include "ScooterUtilsSettingsTransferMenu.h"
+#include "ScooterUtilsViewportOverrides.h"
 #include "ScooterUtilsStyle.h"
 #include "ScooterUtilsSettingsCustomization.h"
 #include "PropertyEditorModule.h"
@@ -39,6 +40,7 @@ void FScooterUtilsModule::AddModuleListeners()
 	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
 	ModuleListeners.Add(MakeShareable(new FScooterUtilsStartupCommands));
 	ModuleListeners.Add(MakeShareable(new FScooterUtilsSettingsTransferMenu));
+	ModuleListeners.Add(MakeShareable(new FScooterUtilsViewportOverridesListener));
 }
 
 void FScooterUtilsModule::StartupModule()

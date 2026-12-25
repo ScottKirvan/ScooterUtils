@@ -23,6 +23,18 @@ To open these settings, go to **Edit** > **Editor Preferences**, then select **S
 | **Show Viewport FPS**                     | Shows the current FPS in the editor viewport, like `stat fps`, and keeps it on between restarts.                              |
 | **Max FPS (Console default: t.MaxFPS 0)** | Sets the editor's maximum frame rate, like `t.MaxFPS`, but persistent across sessions. Set to **0** to let the engine decide. |
 
+### Viewport Defaults
+
+Enable the checkbox next to a setting to use it in every project. See [Viewport Defaults](#viewport-defaults-1).
+
+| Name                         | Description                                                |
+| ---------------------------- | ---------------------------------------------------------- |
+| **Preview Selected Cameras** | Shows a preview in the viewport when you select a camera.  |
+| **Enable Arcball Rotate**    | Allows arcball rotation with the rotate gizmo.             |
+| **Enable Screen Rotate**     | Allows screen-space rotation with the rotate gizmo.        |
+| **Realtime**                 | Whether perspective level viewports open in realtime mode. |
+| **Camera Speed**             | Speed of the level viewport camera.                        |
+
 ### Startup
 
 | Name                         | Description                                                                                                         |
@@ -105,6 +117,14 @@ Running with an unclamped (or high) frame rate makes it easier to spot performan
 **Show Viewport FPS** turns on the FPS display in the editor viewport and keeps it enabled between restarts.
 
 It provides the same functionality as **Show FPS** in the viewport's options menu, but persists across editor sessions.
+
+## Viewport Defaults
+
+Unreal Engine saves these viewport settings separately for each project, so a new project always starts with the engine's defaults. Enable the checkbox next to a setting to carry your own value into every project you open.
+
+Your values are applied when the editor starts and when you change them here. **Realtime** is also applied to each level viewport you open later. You can still change the engine's own settings while you work; yours return the next time you start the editor.
+
+A setting whose checkbox is off never changes your project. If you turn a checkbox off again, the current project keeps the last value until you change it.
 
 ## Startup Console Commands
 

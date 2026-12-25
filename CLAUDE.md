@@ -48,6 +48,12 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
 - To try startup behavior without touching the real settings, copy `EditorSettings.ini` and pass
   `-EditorSettingsINI=<copy>`.
 
+## Viewport Defaults
+
+- `ScooterUtilsViewportOverrides` copies opted-in values into `ULevelEditorViewportSettings` (saved per
+  project) and the level viewport clients. An override that's off must never write anything.
+- Camera speed is stored differently before and after UE 5.7; test on both sides when changing it.
+
 ## Settings Export and Import
 
 - `ScooterUtilsSettingsTransfer` covers every `UPROPERTY(config)` on `UScooterUtilsSettings` automatically.
