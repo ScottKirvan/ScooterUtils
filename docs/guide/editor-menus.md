@@ -36,8 +36,6 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
 * **Open**
   * **Open Folder**
   * **Open Log File**
-* **Help**
-  * **ScooterUtils Documentation**
 * **Session**
   * **Restart with Options**
   * **Favorite Projects**
@@ -45,6 +43,8 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **Compile and Save Blueprint**
   * **Run Script**
   * **Close All Asset Editors**
+* **Help**
+  * **ScooterUtils Documentation**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**

@@ -25,12 +25,12 @@ void FScooterUtilsModule::AddModuleListeners()
 {
 	ModuleListeners.Add(MakeShareable(new ScooterUtilsMenu));
 	ModuleListeners.Add(MakeShared<FScooterUtilsOpenFolders>());
-	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsRestartOptions>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsCompileAndSave>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsFavoriteProjects>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsRunScript>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsCloseEditors>());
+	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
 }
 
 void FScooterUtilsModule::StartupModule()
