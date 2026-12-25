@@ -136,6 +136,13 @@ public:
 	bool bShowToolbarButton;
 
 	/**
+	 * Content Browser folders, such as /Engine/BasicShapes, listed in the Scooter Utils menu of every project.
+	 * To add a folder, right-click it in the Content Browser and choose Add Global Bookmark.
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Content Browser", meta = (DisplayName = "Global Bookmarks"))
+	TArray<FString> ContentBrowserBookmarks;
+
+	/**
 	 * Controls whether this plugin is enabled by default for new projects.
 	 * When true, the plugin will be automatically enabled in all new projects without requiring manual activation.
 	 * When false, you'll need to enable the plugin manually in each project's plugin settings.
