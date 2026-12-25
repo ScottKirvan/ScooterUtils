@@ -111,6 +111,8 @@ bool FScooterUtilsRestartEntriesTest::RunTest(const FString &Parameters)
 
 	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Restart with Options is in the menu", Menu->ContainsEntry("RestartWithOptions"));
+	UToolMenu *SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "RestartWithOptions");
+	TestTrue("Restart with Options lists its choices", SubMenu && SubMenu->ContainsEntry("EditLaunchOptions"));
 	return true;
 }
 
