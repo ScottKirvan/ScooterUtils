@@ -117,13 +117,13 @@ the target receipt; present in UE 5.4–5.8). Checked in UE 5.8:
 
 The engine-installed rows were simulated with `"EnabledByDefault": false` in a project copy,
 which gives the same default. A Blueprint-only user who installs both plugins from Fab must
-therefore enable ScooterJSON by hand. Ways to close that, all undecided:
+therefore enable ScooterJSON by hand. Ways to close that, undecided unless noted:
 
 1. `"EnabledByDefault": true` in `ScooterJSON.uplugin`. `BuildPlugin` strips it from packaged
    plugins, so it wouldn't help a Fab install.
 2. A required dependency. It does enable ScooterJSON in that project, but ScooterUtils then
    fails to load when ScooterJSON isn't installed.
-3. A startup notice in ScooterUtils when ScooterJSON isn't enabled.
+3. A startup notice in ScooterUtils when ScooterJSON isn't enabled. Decided against.
 
 ### Without the New Plugin
 
