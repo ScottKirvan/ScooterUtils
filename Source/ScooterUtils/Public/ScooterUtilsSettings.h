@@ -86,7 +86,7 @@ public:
 	 * Console commands to run once each time the editor starts, in order. Listed stats always end up on.
 	 * Start the editor with -NoScooterStartupCommands to skip them for one session.
 	 */
-	UPROPERTY(EditAnywhere, config, Category = "Startup", meta = (DisplayName = "Startup Console Commands"))
+	UPROPERTY(EditAnywhere, config, Category = "Startup", meta = (DisplayName = "Startup Console Commands", ScooterUtilsConfirmImport))
 	TArray<FString> StartupConsoleCommands;
 
 	/**
@@ -156,7 +156,7 @@ public:
 	 *
 	 * NOTE: Changes to this setting are applied immediately to the .uplugin file.
 	 */
-	UPROPERTY(EditAnywhere, config, Category = "Plugin Settings", meta = (DisplayName = "Enable Plugin By Default For New Projects"))
+	UPROPERTY(EditAnywhere, config, Category = "Plugin Settings", meta = (DisplayName = "Enable Plugin By Default For New Projects", ScooterUtilsNoTransfer))
 	bool bPluginEnabledByDefault;
 
 	UPROPERTY(VisibleAnywhere, Category = "About Scooter Utilities", meta = (DisplayName = "Version"))
