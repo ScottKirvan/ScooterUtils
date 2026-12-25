@@ -70,7 +70,7 @@ Restarting is handy when you're frequently testing code changes, clearing the un
 | **Without Live Coding** | Adds `-LiveCoding=false`. Your Live Coding preference doesn't change. Windows only.                      |
 | **Edit Favorites...**   | Opens Editor Preferences, where you can set up your own [launch options](./editor-preferences#restart).  |
 
-The editor keeps all its other command line options. It also keeps the new option for later restarts, until you close the editor and open it normally. To undo an option sooner, use the item that takes its place, such as **Without Log Window** or **On the Project's Default RHI**.
+The editor keeps all its other command line options. It also keeps the new option for later restarts, until you close the editor and open it normally. To undo an option sooner, open the menu again: it then offers items such as **Without Log Window** and **On the Project's Default RHI**.
 
 ## Show Project in Explorer
 

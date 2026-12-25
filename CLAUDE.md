@@ -28,6 +28,8 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
 - `MainFrame.MainMenu.File` is the parent of every editor window's File menu. Its `FileProject`
   section exists only in the main window (`MainFrame.MainTabMenu.File`).
 - Hotkeys that must work in every window go in `IMainFrameModule::GetMainFrameCommandBindings()`.
+- A command line passed to `RestartEditor` or `SwitchProject` replaces the current one, and the engine puts
+  the project in front of it. Build it with `ScooterUtilsCommandLine`: two RHI options make the engine exit.
 
 ## Building and Testing Locally
 
@@ -48,6 +50,8 @@ read the `Test Completed` lines in the log. Things learned the hard way:
 - Headless editor runs (`UnrealEditor-Cmd -ExecCmds=...`) must end with `QUIT_EDITOR`;
   plain `quit` leaves the editor running. Run builds and headless runs in the background, and
   tell the maintainer the expected duration first (build ~2 min, headless run ~2–3 min).
+- The engine refuses to save packages in an `-unattended` editor, and closing an asset editor saves the
+  window layout shared by all projects. See `ScooterUtilsCompileAndSaveTest.cpp` for handling both in tests.
 - An engine-level copy of ScooterUtils is installed in UE 5.8; the project copy takes priority,
   so tests in `ScooterUtils_base` exercise the repo's code.
 - Building the host editor target compiles the plugin in place into `Plugins/ScooterUtils/Binaries`
