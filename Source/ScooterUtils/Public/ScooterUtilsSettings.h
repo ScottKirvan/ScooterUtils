@@ -155,7 +155,7 @@ public:
 	 * Launch options you use often, shown in Scooter Utils > Restart with Options.
 	 * They are added to the options the editor is already running with.
 	 */
-	UPROPERTY(EditAnywhere, config, Category = "Restart", meta = (DisplayName = "Favorite Launch Options", TitleProperty = "Name"))
+	UPROPERTY(EditAnywhere, config, Category = "Restart", meta = (DisplayName = "Favorite Launch Options", TitleProperty = "Name", ScooterUtilsConfirmImport))
 	TArray<FScooterUtilsLaunchOption> FavoriteLaunchOptions;
 
 	/**
@@ -167,7 +167,7 @@ public:
 	/**
 	 * Scripts shown in Scooter Utils > Run Script. They only run when you select them there.
 	 */
-	UPROPERTY(EditAnywhere, config, Category = "Scripts", meta = (DisplayName = "Scripts", TitleProperty = "Name"))
+	UPROPERTY(EditAnywhere, config, Category = "Scripts", meta = (DisplayName = "Scripts", TitleProperty = "Name", ScooterUtilsConfirmImport))
 	TArray<FScooterUtilsScript> Scripts;
 
 	/**

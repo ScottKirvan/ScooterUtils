@@ -95,7 +95,7 @@ namespace
 			+ SVerticalBox::Slot().AutoHeight().Padding(16.0f, 16.0f, 16.0f, 8.0f)
 				[SNew(STextBlock)
 					 .AutoWrapText(true)
-					 .Text(LOCTEXT("ConfirmMessage", "This file contains commands that the editor will run on its own, in every project. They replace your current ones. Only import them if you trust where the file came from."))]
+					 .Text(LOCTEXT("ConfirmMessage", "This file contains commands, scripts or launch options. Startup commands run on their own whenever the editor starts; the others run when you choose them from the menu. They replace your current ones. Only import them if you trust where the file came from."))]
 			+ SVerticalBox::Slot().FillHeight(1.0f).Padding(16.0f, 0.0f)
 				[SNew(SMultiLineEditableTextBox)
 					 .IsReadOnly(true)
@@ -104,7 +104,7 @@ namespace
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(16.0f)
 				[SNew(SHorizontalBox)
 				 + SHorizontalBox::Slot().AutoWidth()[MakeButton(LOCTEXT("ImportAll", "Import Everything"), EImportChoice::Everything)]
-				 + SHorizontalBox::Slot().AutoWidth().Padding(8.0f, 0.0f)[MakeButton(LOCTEXT("ImportWithout", "Import Without Commands"), EImportChoice::WithoutCommands)]
+				 + SHorizontalBox::Slot().AutoWidth().Padding(8.0f, 0.0f)[MakeButton(LOCTEXT("ImportWithout", "Import Without These"), EImportChoice::WithoutCommands)]
 				 + SHorizontalBox::Slot().AutoWidth()[CancelButton]]);
 		Window->SetWidgetToFocusOnActivate(CancelButton);
 
