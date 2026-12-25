@@ -55,6 +55,8 @@ public class ScooterUtils : ModuleRules
 				"Json",
 				"JsonUtilities",
 				"Projects",
+				"Kismet",
+				"BlueprintGraph",
 				// ... add private dependencies that you statically link with here ...
 			}
 			);

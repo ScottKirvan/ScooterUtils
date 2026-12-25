@@ -95,6 +95,19 @@ public:
 	FInputChord RestartEditorHotkey;
 
 	/**
+	 * Enable hotkey for compiling and saving the Blueprint you're editing.
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Hotkeys", meta = (DisplayName = "Enable Compile and Save Hotkey"))
+	bool bEnableCompileAndSaveHotkey;
+
+	/**
+	 * Hotkey to compile the Blueprint you're editing, and save it if it compiles.
+	 * Default: Ctrl+Shift+Alt+C
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Hotkeys", meta = (EditCondition = "bEnableCompileAndSaveHotkey", DisplayName = "Compile and Save Hotkey"))
+	FInputChord CompileAndSaveHotkey;
+
+	/**
 	 * Launch options you use often, shown in Scooter Utils > Restart with Options.
 	 * They are added to the options the editor is already running with.
 	 */

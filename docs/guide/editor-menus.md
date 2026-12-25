@@ -19,6 +19,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Open Log File**            | **Scooter Utils** menu          | Opens this session's log file in your default text editor.                                  |
 | **ScooterUtils Documentation** | **Scooter Utils** menu        | Opens this documentation in your browser.                                                   |
 | **Restart with Options**     | **Scooter Utils** menu          | Restarts the editor with [different launch options](#restart-with-options).                 |
+| **Compile and Save Blueprint** | **Scooter Utils** menu        | Compiles the Blueprint you're editing, and [saves it if it compiles](#compile-and-save-blueprint). |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -36,6 +37,8 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **ScooterUtils Documentation**
 * **Session**
   * **Restart with Options**
+* **Tools**
+  * **Compile and Save Blueprint**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**
@@ -83,6 +86,14 @@ This is handy when you've opened a project from the Epic Games Launcher and need
 | **Engine Install**      | The root folder of the engine you're running.                                        |
 
 Hover over an item to see the full path. To open the current log file itself, use **Scooter Utils** > **Open Log File**.
+
+## Compile and Save Blueprint
+
+**Scooter Utils** > **Compile and Save Blueprint** compiles the Blueprint you're editing, then saves it. If it doesn't compile, it isn't saved, and a notification tells you so.
+
+**Hotkey:** **Ctrl + Shift + Alt + C**. You can change or disable the hotkey in the [Editor Preferences](./editor-preferences#hotkeys).
+
+The action is available while you're working in a Blueprint editor. For a Level Blueprint, it saves the level.
 
 ## About ScooterUtils
 
