@@ -25,6 +25,8 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Close All Asset Editors**  | **Scooter Utils** menu          | Closes every open asset editor. Unsaved changes aren't lost; you can still save them.       |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
+| **Copy to Project...**       | **Content Browser** asset context menu | [Copies Engine or plugin assets](#copy-to-project) into your project.                |
+| **Copy to Project with Dependencies...** | **Content Browser** asset context menu | Copies the assets and everything they use.                               |
 
 ## Toolbar Dropdown
 
@@ -77,6 +79,28 @@ The editor keeps all its other command line options. It also keeps the new optio
 **File** > **Show Project in Explorer** opens your system's file browser (File Explorer on Windows, Finder on macOS) focused on your main project folder, the one that contains your `.uproject` file.
 
 This is handy when you've opened a project from the Epic Games Launcher and need to know where it actually lives on disk. While you can **Right-click** assets in the **Content Browser** to open the content folder, this menu item takes you directly to the project root.
+
+## Copy to Project
+
+Copies assets from Engine or plugin content into your project's **Content** folder. The originals are never moved or changed, and an existing asset is never overwritten: if the name is taken, the copy gets a number, such as `Cube1`.
+
+1. In the **Content Browser**, select one or more Engine or plugin assets.
+2. **Right-click** the selection and choose one of the following:
+   * **Copy to Project...** copies only the selected assets. The copies still use the original textures, materials, and other assets.
+   * **Copy to Project with Dependencies...** also copies every Engine or plugin asset they use, and points the copies at each other. A copied material uses the copied textures.
+3. Choose a folder under **Content** and click **OK**.
+
+The **Content Browser** then shows the copies. Like the engine's **Duplicate**, the copies are unsaved until you save them, unless revision control is on, in which case they're saved right away.
+
+All copies go directly into the folder you choose, so pick an empty one when copying dependencies. Assets that are already in your project and C++ classes are not copied.
+
+If something can't be copied, or a copy still uses an original, a notification says so, with a link to the details in the **Message Log**.
+
+> [!NOTE]
+> Maps that keep their actors in separate files, such as World Partition maps, can only be copied without dependencies.
+
+> [!TIP]
+> Can't see Engine or plugin content? Turn on **Show Engine Content** and **Show Plugin Content** in the **Content Browser**'s **Settings** menu.
 
 ## Open Folder
 
