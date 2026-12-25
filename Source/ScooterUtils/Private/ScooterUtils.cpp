@@ -9,7 +9,6 @@
 #include "ScooterUtilsSettingsCustomization.h"
 #include "PropertyEditorModule.h"
 #include "Framework/Application/SlateApplication.h"
-#include "LevelEditor.h"
 #include "Editor/UnrealEdEngine.h"
 #include "UnrealEdGlobals.h"
 
@@ -61,15 +60,6 @@ void FScooterUtilsModule::StartupModule()
 		}
 	}
 
-	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
-	if (!IsRunningCommandlet())
-	{
-		FLevelEditorModule &LevelEditorModule = FModuleManager::LoadModuleChecked<FLevelEditorModule>("LevelEditor");
-		LevelEditorMenuExtensibilityManager = LevelEditorModule.GetMenuExtensibilityManager();
-		MenuExtender = MakeShareable(new FExtender);
-		LevelEditorMenuExtensibilityManager->AddExtender(MenuExtender);
-	}
-
 	if (!IsRunningCommandlet())
 	{
 		AddModuleListeners();
@@ -110,11 +100,6 @@ void FScooterUtilsModule::ShutdownModule()
 	{
 		SettingsModule->UnregisterSettings("Editor", "Plugins", SettingsSectionName);
 	}
-}
-
-void FScooterUtilsModule::AddMenuExtension(const FMenuExtensionDelegate &extensionDelegate, FName extensionHook, const TSharedPtr<FUICommandList> &CommandList, EExtensionHook::Position position)
-{
-	MenuExtender->AddMenuExtension(extensionHook, position, CommandList, extensionDelegate);
 }
 
 void FScooterUtilsModule::EditorIsFullyLoaded() const

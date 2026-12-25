@@ -49,6 +49,7 @@ public class ScooterUtils : ModuleRules
 				"UnrealEd",
 				"InputCore",
 				"LevelEditor",
+				"MainFrame",
 				"ToolMenus",
 				"PropertyEditor",
 				"Json",
