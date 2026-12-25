@@ -94,7 +94,7 @@ To build the host project's editor target, which also compiles the plugin in pla
 To run console commands in a headless editor, for example to exercise test code:
 
 ```
-"<UE_PATH>\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "<path>\<Project>.uproject" -ExecCmds="<YourCommand>, QUIT_EDITOR" -unattended -nullrhi -nosplash -nosound -NoLiveCoding -abslog="<path>\run.log"
+"<UE_PATH>\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "<path>\<Project>.uproject" -ExecCmds="<YourCommand>, QUIT_EDITOR" -unattended -nullrhi -nosplash -nosound -abslog="<path>\run.log"
 ```
 
 End `-ExecCmds` with `QUIT_EDITOR`. Plain `quit` doesn't close the full editor, so the process keeps running.
