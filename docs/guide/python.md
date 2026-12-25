@@ -19,48 +19,38 @@ Every Scooter Utilities Blueprint node is also available in the editor's Python 
 
 Unreal converts the C++ names automatically:
 
-* **Classes** drop their `U` prefix: `UJSONBlueprintLibrary` becomes `unreal.JSONBlueprintLibrary`.
-* **Enums** drop their `E` prefix, and their values become upper snake case: `EFileLocation::ProjectSaved` becomes `unreal.FileLocation.PROJECT_SAVED`.
+* **Classes** drop their `U` prefix: `UBPReflection` becomes `unreal.BPReflection`.
+* **Enums** drop their `E` prefix, and their values become upper snake case: `EDebugLevel::Warning` becomes `unreal.DebugLevel.WARNING`.
 * **Functions and parameters** become snake case: `GetCallingBlueprintName` becomes `get_calling_blueprint_name`.
 * **Output pins** come back as a tuple, after the return value if there is one.
 
 | Blueprint category | Python class |
 | ------------------ | ------------ |
-| [JSON](./blueprint-nodes/json/) | `unreal.JSONBlueprintLibrary` |
-| [File IO](./blueprint-nodes/file-io) | `unreal.FileIO` |
 | [Global Config](./blueprint-nodes/global-config) | `unreal.ScooterUtilsBPLibrary` |
 | [Debug Print](./blueprint-nodes/debug-print) | `unreal.SUDebugPrint` |
 | [Blueprint Reflection](./blueprint-nodes/blueprint-reflection) | `unreal.BPReflection` |
 | [Lorem Ipsum](./blueprint-nodes/lorem-ipsum) | `unreal.LoremIpsumGenerator` |
 
+`unreal.JSONBlueprintLibrary` and `unreal.FileIO` are now in a separate plugin, with the same names. See [JSON and File IO Moved](./blueprint-nodes/json/).
+
 For what each function does, see the matching Blueprint node page.
 
 > [!TIP]
-> Run `help(unreal.JSONBlueprintLibrary)` in the Python console to list every function and its exact signature.
+> Run `help(unreal.ScooterUtilsBPLibrary)` in the Python console to list every function and its exact signature.
 
 ## Examples
-
-Build some JSON and save it to the project's `Saved` folder:
-
-```python
-import unreal
-
-json = unreal.JSONBlueprintLibrary.add_field(unreal.JSONFieldType.STRING, "", "name", "Bob")
-json = unreal.JSONBlueprintLibrary.add_field(unreal.JSONFieldType.NUMBER, json, "health", "100")
-
-ok, path = unreal.FileIO.save_text_to_file(unreal.FileLocation.PROJECT_SAVED, "Scripts/player.json", json)
-unreal.log(f"Saved: {ok} -> {path}")
-```
-
-Read it back and pull out a value:
-
-```python
-ok, text, path = unreal.FileIO.load_file_to_string(unreal.FileLocation.PROJECT_SAVED, "Scripts/player.json")
-found, name = unreal.JSONBlueprintLibrary.get_string_field(text, "name")
-```
 
 Write to a log file from a script:
 
 ```python
+import unreal
+
 unreal.SUDebugPrint.log_message("Scripts.log", unreal.DebugLevel.WARNING, "Batch import finished", "ImportScript")
+```
+
+Generate placeholder text:
+
+```python
+text = unreal.LoremIpsumGenerator.generate_words(5)
+unreal.log(text)
 ```

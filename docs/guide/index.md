@@ -15,7 +15,7 @@ Think of it as a Swiss Army Knife of tools that make Unreal Engine a bit quicker
 * **Adjust the editor interface scale** for comfortable viewing or presentations, and keep it across every project.
 * **Set a persistent maximum FPS** that survives editor restarts.
 * **Keep the viewport FPS display enabled** across sessions.
-* **Blueprint nodes** for JSON, file IO, config access, debug logging, Blueprint reflection, and placeholder text.
+* **Blueprint nodes** for config access, debug logging, Blueprint reflection, and placeholder text.
 
 ## Supported Engine Versions
 
@@ -38,7 +38,7 @@ Scooter Utilities supports **Unreal Engine 5.4 through 5.8** on Windows, macOS, 
   </a>
   <a class="card" href="./blueprint-nodes/">
     <strong>Blueprint Nodes</strong>
-    <span>JSON, file IO, config, logging, reflection, and Lorem Ipsum nodes.</span>
+    <span>Config, logging, reflection, and Lorem Ipsum nodes.</span>
   </a>
   <a class="card" href="./cpp/">
     <strong>C++ Reference</strong>

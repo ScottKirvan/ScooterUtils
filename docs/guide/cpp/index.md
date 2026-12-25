@@ -34,37 +34,35 @@ Every Scooter Utilities Blueprint node is a static function on a Blueprint funct
 | Header | Class | Description |
 | ------ | ----- | ----------- |
 | `DebugPrint.h` | `USUDebugPrint` | Timestamped logging to the **Output Log** and log files, plus the `SCOOTER_DEBUG_PRINT` macro. See [Debug Print](./debug-print). |
-| `FileIO.h` | `UFileIO` | Load, save, and append text files. See [File IO](./file-io). |
 | `ScooterUtilsBPLibrary.h` | `UScooterUtilsBPLibrary` | Read and write config values. See [Global Config](./global-config). |
 | `BPReflection.h` | `UBPReflection` | Name and path information for an object's Blueprint. See [Blueprint Reflection](./blueprint-reflection). |
 | `LoremIpsumGenerator.h` | `ULoremIpsumGenerator` | Placeholder text. See [Lorem Ipsum](./lorem-ipsum). |
-| `JSONBlueprintLibrary.h` | `UJSONBlueprintLibrary` | String-based JSON creation and parsing. See [JSON](./json). |
+
+> [!NOTE]
+> `UJSONBlueprintLibrary` and `UFileIO` are now in a separate plugin. See [Updating C++ Code](../blueprint-nodes/json/#updating-c-code).
 
 The runtime module is set up for Windows, macOS, Linux, and Android, and works in packaged games as well as in the editor.
 
 ## Quick Example
 
-A small actor that logs a message, builds some JSON, and saves it to the project's `Saved` folder:
+A small actor that logs a message with its Blueprint's name, and fills in some placeholder text:
 
 ```cpp
 // MyActor.cpp
 #include "MyActor.h"
+#include "BPReflection.h"
 #include "DebugPrint.h"
-#include "FileIO.h"
-#include "JSONBlueprintLibrary.h"
+#include "LoremIpsumGenerator.h"
 
 void AMyActor::BeginPlay()
 {
     Super::BeginPlay();
 
-    SCOOTER_DEBUG_PRINT(TEXT("MyGame.log"), EDebugLevel::Info, TEXT("%s started"), *GetName());
+    const FString BlueprintName = UBPReflection::GetCallingBlueprintName(this);
+    SCOOTER_DEBUG_PRINT(TEXT("MyGame.log"), EDebugLevel::Info, TEXT("%s started"), *BlueprintName);
 
-    FString Json;
-    Json = UJSONBlueprintLibrary::AddField(EJSONFieldType::String, Json, TEXT("actor"), GetName());
-    Json = UJSONBlueprintLibrary::AddField(EJSONFieldType::Boolean, Json, TEXT("started"), TEXT("true"));
-
-    FString SavedPath;
-    UFileIO::SaveTextToFile(EFileLocation::ProjectSaved, TEXT("ActorState.json"), Json, SavedPath);
+    const FString Caption = ULoremIpsumGenerator::GenerateWords(5);
+    SCOOTER_DEBUG_PRINT(TEXT("MyGame.log"), EDebugLevel::Info, TEXT("Caption: %s"), *Caption);
 }
 ```
 
@@ -74,10 +72,6 @@ void AMyActor::BeginPlay()
   <a class="card" href="./debug-print.html">
     <strong>Debug Print</strong>
     <span>SCOOTER_DEBUG_PRINT, DebugPrint, LogMessage, and EDebugLevel.</span>
-  </a>
-  <a class="card" href="./file-io.html">
-    <strong>File IO</strong>
-    <span>UFileIO functions and EFileLocation.</span>
   </a>
   <a class="card" href="./global-config.html">
     <strong>Global Config</strong>
@@ -90,9 +84,5 @@ void AMyActor::BeginPlay()
   <a class="card" href="./lorem-ipsum.html">
     <strong>Lorem Ipsum</strong>
     <span>ULoremIpsumGenerator text functions.</span>
-  </a>
-  <a class="card" href="./json.html">
-    <strong>JSON</strong>
-    <span>UJSONBlueprintLibrary, EJSONFieldType, and EJSONArrayType.</span>
   </a>
 </div>

@@ -36,6 +36,13 @@
 			]
 		}
 	],
+	"Plugins": [
+		{
+			"Name": "ScooterJSON",
+			"Enabled": true,
+			"Optional": true
+		}
+	],
 	"IsBetaVersion": false,
 	"EnabledByDefault": true,
 	"IsExperimentalVersion": false

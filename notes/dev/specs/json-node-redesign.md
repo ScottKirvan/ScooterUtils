@@ -2,7 +2,7 @@
 
 Status: **Draft**. Items marked `[Proposed — unconfirmed]` are design choices awaiting maintainer sign-off.
 
-See also [json-plugin-split.md](json-plugin-split.md): if the JSON nodes move to their own plugin, this redesign happens there.
+The JSON nodes now live in [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON) (see [json-plugin-split.md](json-plugin-split.md)), so this redesign would happen there. Paths below under `Source/ScooterUtilsBPLibrary`, and the export macro, are from before the move; the code is now in that repo's `Source/ScooterJSON`, and the docs in its `docs/guide/`.
 
 ## Goal
 

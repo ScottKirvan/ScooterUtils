@@ -26,20 +26,10 @@ export default defineConfig({
           items: [
             { text: 'Blueprint Nodes Overview', link: '/guide/blueprint-nodes/' },
             { text: 'Global Config', link: '/guide/blueprint-nodes/global-config' },
-            { text: 'File IO', link: '/guide/blueprint-nodes/file-io' },
             { text: 'Debug Print', link: '/guide/blueprint-nodes/debug-print' },
             { text: 'Blueprint Reflection', link: '/guide/blueprint-nodes/blueprint-reflection' },
             { text: 'Lorem Ipsum', link: '/guide/blueprint-nodes/lorem-ipsum' },
-            {
-              text: 'JSON',
-              collapsed: false,
-              items: [
-                { text: 'JSON Overview', link: '/guide/blueprint-nodes/json/' },
-                { text: 'Creation Nodes', link: '/guide/blueprint-nodes/json/creation' },
-                { text: 'Parsing Nodes', link: '/guide/blueprint-nodes/json/parsing' },
-                { text: 'Examples and Troubleshooting', link: '/guide/blueprint-nodes/json/examples' }
-              ]
-            }
+            { text: 'JSON and File IO (Moved)', link: '/guide/blueprint-nodes/json/' }
           ]
         },
         {
@@ -47,11 +37,9 @@ export default defineConfig({
           items: [
             { text: 'C++ Reference Overview', link: '/guide/cpp/' },
             { text: 'Debug Print', link: '/guide/cpp/debug-print' },
-            { text: 'File IO', link: '/guide/cpp/file-io' },
             { text: 'Global Config', link: '/guide/cpp/global-config' },
             { text: 'Blueprint Reflection', link: '/guide/cpp/blueprint-reflection' },
-            { text: 'Lorem Ipsum', link: '/guide/cpp/lorem-ipsum' },
-            { text: 'JSON', link: '/guide/cpp/json' }
+            { text: 'Lorem Ipsum', link: '/guide/cpp/lorem-ipsum' }
           ]
         },
         {

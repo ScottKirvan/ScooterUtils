@@ -10,18 +10,19 @@ All nodes live under the **Scooter Utilities** category in the Blueprint node br
 
 | Category | Description |
 | -------- | ----------- |
-| [JSON](./json/) | Build, parse, and modify JSON strings. |
-| [File IO](./file-io) | Load, save, and append text files in the project's `Saved` or `Content` folders, or the user's Documents folder. |
 | [Global Config](./global-config) | Read and write values in project config or the current user's editor settings. |
 | [Debug Print](./debug-print) | Write timestamped messages to the **Output Log** and, optionally, a log file. |
 | [Blueprint Reflection](./blueprint-reflection) | Find out which Blueprint a call came from, along with its content paths. |
 | [Lorem Ipsum](./lorem-ipsum) | Generate placeholder text for UI mockups and layout testing. |
 
+> [!NOTE]
+> The JSON and File IO nodes are now in a separate plugin. See [JSON and File IO Moved](./json/).
+
 ## Finding Nodes
 
 1. Open any Blueprint and **Right-click** on the graph to open the node browser.
 
-2. Type **Scooter Utilities** to list every node, or search with keywords like **json**, **config**, **log**, **file**, or **lorem**.
+2. Type **Scooter Utilities** to list every node, or search with keywords like **config**, **log**, **reflection**, or **lorem**.
 
 Each node has a tooltip that describes its parameters and behavior. Hover over a node or one of its pins to see it.
 
