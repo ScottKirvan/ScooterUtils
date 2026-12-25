@@ -56,6 +56,12 @@ To open these settings, go to **Edit** > **Editor Preferences**, then select **S
 | ----------------------- | ------------------------------------------------------------------------------------- |
 | **Show Toolbar Button** | Shows or hides the [Scooter Utils toolbar dropdown](./editor-menus#toolbar-dropdown). |
 
+### Content Browser
+
+| Name                 | Description                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Global Bookmarks** | The folders listed under [Content Browser Bookmarks](./editor-menus#content-browser-bookmarks), in every project. |
+
 ### Plugin Settings
 
 | Name                                          | Description                                                                                                                       |

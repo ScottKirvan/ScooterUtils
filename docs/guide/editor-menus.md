@@ -27,6 +27,8 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 | **Copy to Project...**       | **Content Browser** asset context menu | [Copies Engine or plugin assets](#copy-to-project) into your project.                |
 | **Copy to Project with Dependencies...** | **Content Browser** asset context menu | Copies the assets and everything they use.                               |
+| **Content Browser Bookmarks** | Toolbar dropdown, **File** > **Scooter Utils** | Opens a folder you [bookmarked](#content-browser-bookmarks), in any project.       |
+| **Add Global Bookmark**      | **Content Browser** folder context menu | Adds the folder to your [bookmarks](#content-browser-bookmarks).                    |
 
 ## Toolbar Dropdown
 
@@ -101,6 +103,16 @@ If something can't be copied, or a copy still uses an original, a notification s
 
 > [!TIP]
 > Can't see Engine or plugin content? Turn on **Show Engine Content** and **Show Plugin Content** in the **Content Browser**'s **Settings** menu.
+
+## Content Browser Bookmarks
+
+The **Content Browser**'s own **Favorites** are saved per project. Bookmarks are kept in every project you open with the same engine version, which is handy for Engine and plugin folders such as `/Engine/BasicShapes`.
+
+* To add a bookmark, **right-click** a folder in the **Content Browser** and choose **Add Global Bookmark**. To remove it, choose **Remove Global Bookmark** in the same place.
+* To open one, choose it from **Content Browser Bookmarks** in the Scooter Utils menu.
+* To reorder or edit them, choose **Content Browser Bookmarks** > **Manage Bookmarks...**.
+
+Bookmarked folders that don't exist in the current project, such as those of a plugin that isn't enabled, are grayed out.
 
 ## Open Folder
 
