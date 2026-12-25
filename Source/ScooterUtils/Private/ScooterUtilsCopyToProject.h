@@ -27,6 +27,7 @@ namespace ScooterUtilsCopyToProject
 		TArray<FText> Failures;
 		/** Copies that were made, but need the user's attention. */
 		TArray<FText> Warnings;
+		bool bCancelled = false;
 
 		UObject *FindCopyOf(const FSoftObjectPath &Source) const;
 		TArray<UPackage *> GetPackages() const;
@@ -43,6 +44,15 @@ namespace ScooterUtilsCopyToProject
 	/** Describes each reference from one of the copies to the original of another. */
 	TArray<FText> FindRemainingReferences(TConstArrayView<FCopy> Copies);
 
-	/** The copies are left unsaved. */
-	FResult CopyAssets(TConstArrayView<FAssetData> Assets, const FString &FolderPath, EDependencies Dependencies);
+	/** The assets that CopyAssets tries to copy, each once. */
+	TArray<FAssetData> FindAssetsToCopy(TConstArrayView<FAssetData> Assets, EDependencies Dependencies);
+
+	/**
+	 * The copies are left unsaved.
+	 * If dependencies add assets to the selection, Confirm is called with the total number of assets before anything is copied.
+	 * If it returns false, nothing is copied.
+	 */
+	FResult CopyAssets(TConstArrayView<FAssetData> Assets, const FString &FolderPath, EDependencies Dependencies,
+					   TFunctionRef<bool(int32)> Confirm = [](int32)
+					   { return true; });
 }

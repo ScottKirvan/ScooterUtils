@@ -626,7 +626,20 @@ namespace ScooterUtilsCopyToProject
 		return PackageName;
 	}
 
-	FResult CopyAssets(TConstArrayView<FAssetData> Assets, const FString &FolderPath, EDependencies Dependencies)
+	TArray<FAssetData> FindAssetsToCopy(TConstArrayView<FAssetData> Assets, EDependencies Dependencies)
+	{
+		TArray<FAssetData> Selected;
+		for (const FAssetData &Asset : Assets)
+		{
+			if (IsCopyable(Asset))
+			{
+				Selected.AddUnique(Asset);
+			}
+		}
+		return Dependencies == EDependencies::Copy ? Private::AddDependencies(Selected) : Selected;
+	}
+
+	FResult CopyAssets(TConstArrayView<FAssetData> Assets, const FString &FolderPath, EDependencies Dependencies, TFunctionRef<bool(int32)> Confirm)
 	{
 		using namespace Private;
 
@@ -637,29 +650,26 @@ namespace ScooterUtilsCopyToProject
 			return Result;
 		}
 
-		TArray<FAssetData> Selected;
-		for (const FAssetData &Asset : Assets)
+		if (Dependencies == EDependencies::Copy && IAssetRegistry::GetChecked().IsLoadingAssets())
 		{
-			if (IsCopyable(Asset))
-			{
-				Selected.AddUnique(Asset);
-			}
-		}
-		if (Dependencies == EDependencies::Copy)
-		{
-			if (IAssetRegistry::GetChecked().IsLoadingAssets())
-			{
-				Result.Failures.Add(LOCTEXT("StillLoading", "The editor is still discovering assets, so dependencies aren't known yet. Try again when it has finished."));
-				return Result;
-			}
-			Selected = AddDependencies(Selected);
+			Result.Failures.Add(LOCTEXT("StillLoading", "The editor is still discovering assets, so dependencies aren't known yet. Try again when it has finished."));
+			return Result;
 		}
 
-		FScopedSlowTask Progress(Selected.Num() + 1, LOCTEXT("Copying", "Copying assets to the project..."));
+		const TArray<FAssetData> AssetsToCopy = FindAssetsToCopy(Assets, Dependencies);
+		const bool bAddsAssets = AssetsToCopy.ContainsByPredicate([&Assets](const FAssetData &Asset)
+																  { return !Assets.Contains(Asset); });
+		if (bAddsAssets && !Confirm(AssetsToCopy.Num()))
+		{
+			Result.bCancelled = true;
+			return Result;
+		}
+
+		FScopedSlowTask Progress(AssetsToCopy.Num() + 1, LOCTEXT("Copying", "Copying assets to the project..."));
 		Progress.MakeDialogDelayed(0.5f);
 
 		TArray<FCopiedAsset> Copied;
-		for (const FAssetData &Asset : Selected)
+		for (const FAssetData &Asset : AssetsToCopy)
 		{
 			Progress.EnterProgressFrame(1, FText::FromName(Asset.AssetName));
 

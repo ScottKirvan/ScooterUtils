@@ -32,6 +32,7 @@
 #include "Materials/MaterialExpressionTextureSample.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
+#include "Misc/ScopeExit.h"
 #include "Sound/SoundSubmix.h"
 #include "ToolMenus.h"
 #include "UObject/ObjectRedirector.h"
@@ -280,6 +281,85 @@ bool FScooterCopyWithoutDependenciesTest::RunTest(const FString &Parameters)
 	TestNoProblems(*this, Result);
 	TestEqual("Only the material was copied", Result.Copies.Num(), 1);
 	TestTrue("The copied material uses the original texture", GetTexture(Cast<UMaterial>(Result.FindCopyOf(Material))) == Texture);
+	return true;
+}
+
+SCOOTER_COPY_TEST(FScooterCopyCountTest, "AssetsToCopyAreCountedOnce")
+bool FScooterCopyCountTest::RunTest(const FString &Parameters)
+{
+	using namespace ScooterUtilsCopyToProjectTest;
+	const FTestContent Content;
+	UTexture2D *Texture = Content.MakeTexture("T_Shared");
+	const FAssetData First = Content.Find(Content.MakeMaterial("M_First", Texture));
+	const FAssetData Second = Content.Find(Content.MakeMaterial("M_Second", Texture));
+
+	TestEqual("The selection only", FindAssetsToCopy({First, Second}, EDependencies::Ignore).Num(), 2);
+	TestEqual("An asset with a dependency", FindAssetsToCopy({First}, EDependencies::Copy).Num(), 2);
+	TestEqual("A shared dependency is counted once", FindAssetsToCopy({First, Second}, EDependencies::Copy).Num(), 3);
+	TestEqual("A selected dependency is counted once", FindAssetsToCopy({First, Second, Content.Find(Texture)}, EDependencies::Copy).Num(), 3);
+
+	// The registry only knows saved dependencies, and tests don't save to /Game, so mount a folder there for one that is.
+	const FString ProjectFolder = Content.Destination / TEXT("Saved");
+	const FString ProjectDirectory = Content.Directory / TEXT("Project");
+	IFileManager::Get().MakeDirectory(*ProjectDirectory, true);
+	FPackageName::RegisterMountPoint(ProjectFolder + TEXT("/"), ProjectDirectory + TEXT("/"));
+	ON_SCOPE_EXIT
+	{
+		FPackageName::UnRegisterMountPoint(ProjectFolder + TEXT("/"), ProjectDirectory + TEXT("/"));
+		IAssetRegistry::GetChecked().RemovePath(ProjectFolder);
+	};
+	const FString ProjectPackage = ProjectFolder / TEXT("T_Project");
+	UTexture2D *ProjectTexture = NewObject<UTexture2D>(CreatePackage(*ProjectPackage), "T_Project", RF_Public | RF_Standalone);
+	const FColor Pixel = FColor::Red;
+	ProjectTexture->Source.Init(1, 1, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8 *>(&Pixel));
+	Content.Save(ProjectTexture);
+	const FAssetData UsesProject = Content.Find(Content.MakeMaterial("M_UsesProject", ProjectTexture));
+	TArray<FName> Dependencies;
+	IAssetRegistry::GetChecked().GetDependencies(UsesProject.PackageName, Dependencies);
+	TestTrue("The material depends on a project asset", Dependencies.Contains(FName(ProjectPackage)));
+	TestEqual("Project assets aren't counted", FindAssetsToCopy({UsesProject}, EDependencies::Copy).Num(), 1);
+	return true;
+}
+
+SCOOTER_COPY_TEST(FScooterCopyConfirmTest, "ConfirmsBeforeCopyingDependencies")
+bool FScooterCopyConfirmTest::RunTest(const FString &Parameters)
+{
+	using namespace ScooterUtilsCopyToProjectTest;
+	const FTestContent Content;
+	UTexture2D *Texture = Content.MakeTexture("T_Test");
+	const FAssetData TextureAsset = Content.Find(Texture);
+	const FAssetData MaterialAsset = Content.Find(Content.MakeMaterial("M_Test", Texture));
+
+	TArray<int32> Asked;
+	const auto Copy = [&](TConstArrayView<FAssetData> Assets, EDependencies Dependencies, bool bAnswer)
+	{
+		Asked.Reset();
+		return CopyAssets(Assets, Content.Destination, Dependencies, [&Asked, bAnswer](int32 NumAssets)
+						  { Asked.Add(NumAssets); return bAnswer; });
+	};
+
+	const FResult Cancelled = Copy({MaterialAsset}, EDependencies::Copy, false);
+	TestEqual("The total is confirmed once", Asked, TArray<int32>{2});
+	TestTrue("Cancelling is reported to the caller", Cancelled.bCancelled);
+	TestEqual("Cancelling copies nothing", Cancelled.Copies.Num(), 0);
+	TestNull("Cancelling creates no package", FindPackage(nullptr, *(Content.Destination / TEXT("M_Test"))));
+
+	const FResult Confirmed = Copy({MaterialAsset}, EDependencies::Copy, true);
+	TestNoProblems(*this, Confirmed);
+	TestEqual("The confirmed number is copied", Confirmed.Copies.Num(), Asked.Num() == 1 ? Asked[0] : -1);
+
+	TestEqual("An asset without dependencies is copied", Copy({TextureAsset}, EDependencies::Copy, false).Copies.Num(), 1);
+	TestEqual("It needs no confirmation", Asked.Num(), 0);
+	Copy({MaterialAsset, TextureAsset}, EDependencies::Copy, false);
+	TestEqual("Dependencies that are already selected need no confirmation", Asked.Num(), 0);
+	Copy({MaterialAsset}, EDependencies::Ignore, false);
+	TestEqual("Copying without dependencies needs no confirmation", Asked.Num(), 0);
+
+	const FString Unsaved = FScooterUtilsCopyToProjectMenu::GetConfirmationText(37, "/Game/Folder", false).ToString();
+	const FString Saved = FScooterUtilsCopyToProjectMenu::GetConfirmationText(37, "/Game/Folder", true).ToString();
+	TestTrue("The confirmation has the count and the folder", Unsaved.Contains(TEXT("37")) && Unsaved.Contains(TEXT("/Game/Folder")));
+	TestFalse("It doesn't mention saving when copies stay unsaved", Unsaved.Contains(TEXT("saved immediately")));
+	TestTrue("It does when they are saved", Saved.Contains(Unsaved) && Saved.Contains(TEXT("saved immediately")));
 	return true;
 }
 
