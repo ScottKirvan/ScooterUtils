@@ -51,6 +51,10 @@ FScooterUtilsViewportOverrides FScooterUtilsViewportOverrides::FromSettings(cons
 	{
 		Overrides.CameraSpeed = Settings.CameraSpeed;
 	}
+	if (Settings.bOverrideCameraAspectRatioBars)
+	{
+		Overrides.CameraAspectRatioBars = Settings.bShowCameraAspectRatioBars;
+	}
 	return Overrides;
 }
 
@@ -66,7 +70,9 @@ bool FScooterUtilsViewportOverrides::IsOverrideProperty(FName PropertyName)
 		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bOverrideViewportRealtime),
 		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bViewportRealtime),
 		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bOverrideCameraSpeed),
-		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, CameraSpeed)};
+		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, CameraSpeed),
+		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bOverrideCameraAspectRatioBars),
+		GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bShowCameraAspectRatioBars)};
 	return Names.Contains(PropertyName);
 }
 
@@ -104,6 +110,12 @@ void FScooterUtilsViewportOverrides::ApplyTo(FLevelEditorViewportClient &Viewpor
 	if (Realtime.IsSet() && Viewport.IsPerspective())
 	{
 		Viewport.SetRealtime(Realtime.GetValue());
+	}
+	if (CameraAspectRatioBars.IsSet())
+	{
+		Viewport.SetShowAspectRatioBarDisplay(CameraAspectRatioBars.GetValue());
+		// Entering or leaving Game View swaps these in.
+		Viewport.LastEngineShowFlags.SetCameraAspectRatioBars(CameraAspectRatioBars.GetValue());
 	}
 }
 

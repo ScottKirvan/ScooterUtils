@@ -27,7 +27,8 @@ was requested by a user.
   are registered editor-wide.
 - **Startup console commands**, run at every editor start.
 - **Viewport defaults** carried into every project: camera preview ([#13](https://github.com/ScottKirvan/ScooterUtils/issues/13)), arcball and
-  screen rotate ([#17](https://github.com/ScottKirvan/ScooterUtils/issues/17)), realtime and camera speed.
+  screen rotate ([#17](https://github.com/ScottKirvan/ScooterUtils/issues/17)), realtime, camera speed
+  and letterbox ([#12](https://github.com/ScottKirvan/ScooterUtils/issues/12)).
 - **Export and import** of ScooterUtils settings, between machines and engine versions.
 - **Compile and save** hotkey for Blueprints ([#81](https://github.com/ScottKirvan/ScooterUtils/issues/81)), **Run Script** ([#82](https://github.com/ScottKirvan/ScooterUtils/issues/82)),
   **Favorite Projects**, **Close All Asset Editors**, and links to common folders, the log file
@@ -59,10 +60,7 @@ checking against the engine source (e.g. `EditorPerProjectUserSettings.ini`).
 
 ### More viewport defaults
 
-- **Letterbox** ([#12](https://github.com/ScottKirvan/ScooterUtils/issues/12)). To decide: what the issue means. Sequencer's **Letterbox Mask** is
-  never saved by the engine, and its ratio has no public API. The **Camera Aspect Ratio Bars**
-  show flag has one and would be easy to carry across projects.
-- Show flags and field of view.
+- Other show flags, and field of view.
 
 ### Global default editor layout
 

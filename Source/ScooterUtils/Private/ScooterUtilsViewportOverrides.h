@@ -17,6 +17,7 @@ struct FScooterUtilsViewportOverrides
 	TOptional<bool> ScreenRotate;
 	TOptional<bool> Realtime;
 	TOptional<float> CameraSpeed;
+	TOptional<bool> CameraAspectRatioBars;
 
 	static FScooterUtilsViewportOverrides FromSettings(const UScooterUtilsSettings &Settings);
 	static bool IsOverrideProperty(FName PropertyName);
