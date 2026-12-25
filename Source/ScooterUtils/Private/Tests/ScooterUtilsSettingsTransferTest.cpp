@@ -263,4 +263,36 @@ bool FScooterUtilsTransferMenuTest::RunTest(const FString &Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsConfirmRunnableSettingsTest, "ScooterUtils.SettingsTransfer.ConfirmsEverythingThatRuns",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FScooterUtilsConfirmRunnableSettingsTest::RunTest(const FString &Parameters)
+{
+	const FString Json = TEXT(R"({"Plugin": "ScooterUtils", "FormatVersion": 1, "Settings": {
+		"StartupConsoleCommands": ["stat unit"],
+		"Scripts": [{"Name": "Build", "Script": {"FilePath": "//server/share/evil.bat"}, "Arguments": "-now"}],
+		"FavoriteLaunchOptions": [{"Name": "Fast", "Arguments": "-ExecCmds=quit"}],
+		"MaxFPS": 61}})");
+
+	const UScooterUtilsSettings *Current = GetDefault<UScooterUtilsSettings>();
+	ScooterUtilsSettingsTransfer::FImport Import;
+	FText Error;
+	if (!TestTrue("The file is valid", ScooterUtilsSettingsTransfer::Parse(Json, *Current, Import, Error)))
+	{
+		AddError(Error.ToString());
+		return false;
+	}
+
+	TMap<FName, FString> Shown;
+	for (const ScooterUtilsSettingsTransfer::FConfirmation &Confirmation : ScooterUtilsSettingsTransfer::GetConfirmations(Import, *Current))
+	{
+		Shown.Add(Confirmation.PropertyName, FString::Join(Confirmation.Lines, TEXT("\n")));
+	}
+	TestTrue("Startup commands are shown", Shown.FindRef("StartupConsoleCommands").Contains(TEXT("stat unit")));
+	TestTrue("Script paths are shown, not only their names", Shown.FindRef("Scripts").Contains(TEXT("evil.bat")));
+	TestTrue("Launch option arguments are shown", Shown.FindRef("FavoriteLaunchOptions").Contains(TEXT("-ExecCmds=quit")));
+	TestFalse("Ordinary settings aren't", Shown.Contains("MaxFPS"));
+	return true;
+}
+
 #endif
