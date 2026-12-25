@@ -31,6 +31,14 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
 - A command line passed to `RestartEditor` or `SwitchProject` replaces the current one, and the engine puts
   the project in front of it. Build it with `ScooterUtilsCommandLine`: two RHI options make the engine exit.
 
+## Copy to Project
+
+- `ScooterUtilsCopyToProject` doesn't use the engine's Advanced Copy, which refuses `/Engine` assets, or
+  `ObjectTools::ConsolidateObjects`, which changes the originals and shows modal dialogs.
+- Compile copied Blueprints as one batch. Ones that use each other fail when compiled one by one.
+- Tests can't generate the real Content Browser context menus: other plugins' extensions crash without
+  a real Content Browser. Test the entries on a menu of your own.
+
 ## Building and Testing Locally
 
 There's no PR build yet. Editor code has automation tests under
