@@ -46,6 +46,7 @@ bool FScooterUtilsOpenMenuTest::RunTest(const FString &Parameters)
 	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Open Folder is in the menu", Menu->ContainsEntry("OpenFolder"));
 	TestTrue("Open Log File is in the menu", Menu->ContainsEntry("OpenLogFile"));
+	TestTrue("The documentation link is in the menu", Menu->ContainsEntry("OpenUserDocs"));
 	return true;
 }
 

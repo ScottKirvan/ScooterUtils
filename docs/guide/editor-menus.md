@@ -17,6 +17,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Show Project in Explorer** | **File** menu, toolbar dropdown | Opens your project folder (where the `.uproject` file lives) in your system's file browser. |
 | **Open Folder**              | **Scooter Utils** menu          | Opens a [commonly used folder](#open-folder) in your system's file browser.                 |
 | **Open Log File**            | **Scooter Utils** menu          | Opens this session's log file in your default text editor.                                  |
+| **ScooterUtils Documentation** | **Scooter Utils** menu        | Opens this documentation in your browser.                                                   |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -30,6 +31,8 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
 * **Open**
   * **Open Folder**
   * **Open Log File**
+* **Help**
+  * **ScooterUtils Documentation**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**

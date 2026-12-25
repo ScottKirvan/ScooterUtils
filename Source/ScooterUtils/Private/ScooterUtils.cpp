@@ -5,6 +5,7 @@
 #include "ScooterUtilsSettings.h"
 #include "ISettingsSection.h"
 #include "ScooterUtilsMenu.h"
+#include "ScooterUtilsDocsLink.h"
 #include "ScooterUtilsOpenFolders.h"
 #include "ScooterUtilsStyle.h"
 #include "ScooterUtilsSettingsCustomization.h"
@@ -19,6 +20,7 @@ void FScooterUtilsModule::AddModuleListeners()
 {
 	ModuleListeners.Add(MakeShareable(new ScooterUtilsMenu));
 	ModuleListeners.Add(MakeShared<FScooterUtilsOpenFolders>());
+	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
 }
 
 void FScooterUtilsModule::StartupModule()
