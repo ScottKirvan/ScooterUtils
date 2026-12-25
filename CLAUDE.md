@@ -21,11 +21,24 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
 - Design specs for larger changes live in `notes/dev/specs/` (e.g. `json-node-redesign.md`).
 - The product roadmap is `notes/dev/roadmap.md`. All of it is proposal; nothing in it is decided.
 
+## Editor Menus
+
+- All actions live in one `UToolMenus` menu, `ScooterUtilsMenu::MenuName`. The toolbar dropdown
+  and the **File** > **Scooter Utils** submenu both show it, so add new actions there.
+- `MainFrame.MainMenu.File` is the parent of every editor window's File menu. Its `FileProject`
+  section exists only in the main window (`MainFrame.MainTabMenu.File`).
+- Hotkeys that must work in every window go in `IMainFrameModule::GetMainFrameCommandBindings()`.
+
 ## Building and Testing Locally
 
-There's no automated test harness or PR build yet. Bug fixes are verified red/green by hand
-on the maintainer's Windows workstation, and PRs carry manual test steps. Commands are in
-`CONTRIBUTING.md` under "Building from the command line". Things learned the hard way:
+There's no PR build yet. Editor code has automation tests under
+`Source/ScooterUtils/Private/Tests` (names start with `ScooterUtils.`), run headless on the
+maintainer's Windows workstation. What they can't cover is verified by hand, and PRs carry
+manual test steps. Build commands are in `CONTRIBUTING.md` under "Building from the command
+line". To run the tests, start `UnrealEditor-Cmd <Project>.uproject` with
+`-ExecCmds="Automation RunTests ScooterUtils;Quit" -TestExit="Automation Test Queue Empty"
+-unattended -nullrhi -nosplash -nosound -NoLiveCoding -abslog=<path>` (about 30 seconds), and
+read the `Test Completed` lines in the log. Things learned the hard way:
 
 - Engines on the workstation: UE 5.4–5.6 and 5.8 under `C:\bin\Epic Games\UE_5.x`; 5.7 under
   `C:\Program Files\Epic Games\UE_5.7` (no source headers). The host project is

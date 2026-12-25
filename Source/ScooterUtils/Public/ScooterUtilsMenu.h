@@ -12,15 +12,16 @@ public:
 	virtual void OnStartupModule() override;
 	virtual void OnShutdownModule() override;
 
-	void MakeMenuEntry(FMenuBuilder &menuBuilder);
-	void MakeToolbarEntry(FToolBarBuilder &toolbarBuilder);
-	TSharedRef<SWidget> GenerateToolbarMenu();
+	/** The menu shown in the toolbar dropdown and in every window's File menu. Extend it to add actions. */
+	static const FName MenuName;
 
 protected:
 	TSharedPtr<FUICommandList> CommandList;
 	FDelegateHandle SettingsChangedHandle;
 
 	void MapCommands();
+	void RegisterMenus();
+	static TSharedRef<SWidget> GenerateMenuWidget();
 	void OnSettingsChanged(FName PropertyName);
 	void UpdateToolbarButton();
 

@@ -31,16 +31,11 @@ public:
 		return FModuleManager::LoadModuleChecked<FScooterUtilsModule>("ScooterUtils");
 	}
 
-	void AddMenuExtension(const FMenuExtensionDelegate &extensionDelegate, FName extensionHook, const TSharedPtr<FUICommandList> &CommandList = nullptr, EExtensionHook::Position position = EExtensionHook::After);
-
 	void EditorIsFullyLoaded() const;
 	FDelegateHandle MyHandle;
 
 protected:
 	TArray<TSharedRef<IScooterUtilsModuleListenerInterface>> ModuleListeners;
-	TSharedPtr<FExtender> MenuExtender;
-
-	TSharedPtr<FExtensibilityManager> LevelEditorMenuExtensibilityManager;
 
 private:
 	static void ShowViewportFPS();
