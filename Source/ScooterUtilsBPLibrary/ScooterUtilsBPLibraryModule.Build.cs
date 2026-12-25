@@ -31,8 +31,6 @@ public class ScooterUtilsBPLibraryModule : ModuleRules
 				"Core",
 				"CoreUObject",
 				"Engine",
-				"Json",
-				"JsonUtilities" 
 				// ... add other public dependencies that you statically link with here ...
 			}
 			);

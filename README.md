@@ -43,7 +43,7 @@
   </h4>
 </div>
 
-**Scooter Utilities** is an Unreal Engine editor plugin that bundles essential quality-of-life tools for artists and developers. Quickly navigate to disk files, restart/reload your projects with a single click, and keep important settings persistent between editor sessions. It also ships a runtime Blueprint library for JSON, file IO, config access, debug logging, Blueprint reflection, and placeholder text.
+**Scooter Utilities** is an Unreal Engine editor plugin that bundles essential quality-of-life tools for artists and developers. Quickly navigate to disk files, restart/reload your projects with a single click, and keep important settings persistent between editor sessions. It also ships a runtime Blueprint library for config access, debug logging, Blueprint reflection, and placeholder text. The JSON and File IO nodes it used to include are now in [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON).
 
 Think of **ScooterUtils** as a Swiss Army Knife of tools that make Unreal Engine a bit quicker to use, especially if you're creating and maintaining several projects. If you've got something you're repeatedly turning on or resetting every time you open your projects, that might be a good candidate for an addition to **Scooter Utilities**, so feel free to [make a suggestion](https://github.com/ScottKirvan/ScooterUtils/issues/new?template=feature_request.md).
 
@@ -95,7 +95,7 @@ Features
 - **Show Project in Explorer** opens your project folder on disk with one click
 - **Toolbar dropdown** in the Level Editor for quick access to the plugin's tools and settings
 - **Persistent Editor Preferences**: application scale, max FPS, and viewport FPS display that survive restarts and apply across projects
-- **Blueprint nodes** for JSON, file IO, global config, debug logging, Blueprint reflection, and Lorem Ipsum placeholder text
+- **Blueprint nodes** for global config, debug logging, Blueprint reflection, and Lorem Ipsum placeholder text
 
 See the [User Guide](https://www.scottkirvan.com/ScooterUtils/) for the full feature documentation.
 

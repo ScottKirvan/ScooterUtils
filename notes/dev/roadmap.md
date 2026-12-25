@@ -22,8 +22,8 @@ was requested by a user.
 - **Restart Editor**, from the menu or a configurable hotkey (default **Ctrl + Shift + Alt +
   R**), reopening the current project.
 - **Show Project in Explorer** and the **About ScooterUtils** dialog.
-- **Runtime Blueprint library**: JSON, File IO, Global Config, Debug Print, Blueprint
-  Reflection, Lorem Ipsum.
+- **Runtime Blueprint library**: Global Config, Debug Print, Blueprint Reflection, Lorem
+  Ipsum. JSON and File IO are in [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON).
 
 ## Engine Support
 
@@ -237,16 +237,16 @@ ScooterUtils; features that mainly run in a shipped game move.
 | Debug Print | The developer: timestamped logging | Stays |
 | Blueprint Reflection | The developer: identifies the calling Blueprint | Stays, paired with Debug Print, which could fill its Context with the calling Blueprint automatically |
 | Lorem Ipsum | The developer: placeholder text for UI mockups | Stays |
-| JSON | The shipped game | Moves to a new data plugin |
-| File IO | Mostly the shipped game: text file load, save and append | Moves with JSON |
+| JSON | The shipped game | Moved to [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON) |
+| File IO | Mostly the shipped game: text file load, save and append | Moved with JSON |
 
 ### JSON and File IO to a data plugin
 
-Move the JSON and File IO nodes into a new plugin without breaking existing projects, using
-Core Redirects. See [specs/json-plugin-split.md](specs/json-plugin-split.md). The JSON
+Done: the JSON and File IO nodes are in UE_ScooterJSON, with Core Redirects so existing
+Blueprints keep working. See [specs/json-plugin-split.md](specs/json-plugin-split.md). The JSON
 consistency redesign ([specs/json-node-redesign.md](specs/json-node-redesign.md), issues
 [#149](https://github.com/ScottKirvan/ScooterUtils/issues/149)–[#151](https://github.com/ScottKirvan/ScooterUtils/issues/151))
-would then happen in the new plugin.
+would happen in that plugin.
 
 ### Screencast keys to StageHand
 
