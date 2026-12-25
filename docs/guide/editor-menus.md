@@ -18,6 +18,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Open Folder**              | **Scooter Utils** menu          | Opens a [commonly used folder](#open-folder) in your system's file browser.                 |
 | **Open Log File**            | **Scooter Utils** menu          | Opens this session's log file in your default text editor.                                  |
 | **ScooterUtils Documentation** | **Scooter Utils** menu        | Opens this documentation in your browser.                                                   |
+| **Restart with Options**     | **Scooter Utils** menu          | Restarts the editor with [different launch options](#restart-with-options).                 |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -33,6 +34,8 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **Open Log File**
 * **Help**
   * **ScooterUtils Documentation**
+* **Session**
+  * **Restart with Options**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**
@@ -46,6 +49,19 @@ The toolbar button is shown by default. To hide it, go to **Edit** > **Editor Pr
 **Hotkey:** **Ctrl + Shift + Alt + R**. You can change or disable the hotkey in the [Editor Preferences](./editor-preferences#hotkeys).
 
 Restarting is handy when you're frequently testing code changes, clearing the undo stack, or refreshing the editor. It's also great when the editor starts feeling sluggish: hit **Restart Editor...** and you're back in action without going through the launcher or hunting for your `.uproject` file.
+
+## Restart with Options
+
+**Scooter Utils** > **Restart with Options** restarts the editor with a change to its command line. You're prompted to save any unsaved changes first, as with **Restart Editor...**.
+
+| Name                    | Description                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| **With Log Window**     | Adds `-log`, which opens a separate window showing the log.                                              |
+| **On DirectX 11**, **On DirectX 12**, **On Vulkan** | Adds `-dx11`, `-dx12`, or `-vulkan`, replacing any graphics API and shader model options already in use. Windows only. |
+| **Without Live Coding** | Adds `-LiveCoding=false`. Your Live Coding preference doesn't change. Windows only.                      |
+| **Edit Favorites...**   | Opens Editor Preferences, where you can set up your own [launch options](./editor-preferences#restart).  |
+
+The editor keeps all its other command line options. It also keeps the new option for later restarts, until you close the editor and open it normally. To undo an option sooner, use the item that takes its place, such as **Without Log Window** or **On the Project's Default RHI**.
 
 ## Show Project in Explorer
 
