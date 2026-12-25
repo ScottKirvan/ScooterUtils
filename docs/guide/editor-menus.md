@@ -22,6 +22,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Compile and Save Blueprint** | **Scooter Utils** menu        | Compiles the Blueprint you're editing, and [saves it if it compiles](#compile-and-save-blueprint). |
 | **Favorite Projects**        | **Scooter Utils** menu          | Reopens the editor in one of your [favorite projects](#favorite-projects).                  |
 | **Run Script**               | **Scooter Utils** menu          | Runs one of [your own scripts](#run-script).                                                |
+| **Close All Asset Editors**  | **Scooter Utils** menu          | Closes every open asset editor. Unsaved changes aren't lost; you can still save them.       |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -43,6 +44,7 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
 * **Tools**
   * **Compile and Save Blueprint**
   * **Run Script**
+  * **Close All Asset Editors**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**

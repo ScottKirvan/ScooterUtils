@@ -5,6 +5,7 @@
 #include "ScooterUtilsSettings.h"
 #include "ISettingsSection.h"
 #include "ScooterUtilsMenu.h"
+#include "ScooterUtilsCloseEditors.h"
 #include "ScooterUtilsCompileAndSave.h"
 #include "ScooterUtilsDocsLink.h"
 #include "ScooterUtilsFavoriteProjects.h"
@@ -29,6 +30,7 @@ void FScooterUtilsModule::AddModuleListeners()
 	ModuleListeners.Add(MakeShared<FScooterUtilsCompileAndSave>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsFavoriteProjects>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsRunScript>());
+	ModuleListeners.Add(MakeShared<FScooterUtilsCloseEditors>());
 }
 
 void FScooterUtilsModule::StartupModule()
