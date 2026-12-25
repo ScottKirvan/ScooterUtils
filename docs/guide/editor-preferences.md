@@ -38,6 +38,12 @@ To open these settings, go to **Edit** > **Editor Preferences**, then select **S
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Favorite Launch Options** | Your own entries for [Restart with Options](./editor-menus#restart-with-options). Each has a **Name** and command line **Arguments**, such as `-log -dx12`. |
 
+### Projects
+
+| Name                  | Description                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Favorite Projects** | The `.uproject` files listed in the [Favorite Projects](./editor-menus#favorite-projects) menu.       |
+
 ### UI
 
 | Name                    | Description                                                                           |
