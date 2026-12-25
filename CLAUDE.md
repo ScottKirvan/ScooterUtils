@@ -69,7 +69,7 @@ maintainer's Windows workstation. What they can't cover is verified by hand, and
 manual test steps. Build commands are in `CONTRIBUTING.md` under "Building from the command
 line". To run the tests, start `UnrealEditor-Cmd <Project>.uproject` with
 `-ExecCmds="Automation RunTests ScooterUtils;Quit" -TestExit="Automation Test Queue Empty"
--unattended -nullrhi -nosplash -nosound -NoLiveCoding -abslog=<path>` (about 30 seconds), and
+-unattended -nullrhi -nosplash -nosound -abslog=<path>` (about 30 seconds), and
 read the `Test Completed` lines in the log. Things learned the hard way:
 
 - Engines on the workstation: UE 5.4–5.6 and 5.8 under `C:\bin\Epic Games\UE_5.x`; 5.7 under

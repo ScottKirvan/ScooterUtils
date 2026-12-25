@@ -2,7 +2,7 @@
 
 The menu items and toolbar button Scooter Utilities adds to the Unreal Editor.
 
-Scooter Utilities adds two items to the **File** menu and a dropdown button to the Level Editor's Play toolbar.
+Scooter Utilities adds a **Scooter Utils** section to the **File** menu of every editor window and a dropdown button to the Level Editor's Play toolbar.
 
 > [!NOTE]
 > Make sure you've [enabled the plugin](./installing#enabling-the-plugin) via **Edit** > **Plugins** before looking for these menu items.
@@ -23,7 +23,7 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Favorite Projects**        | **Scooter Utils** menu          | Reopens the editor in one of your [favorite projects](#favorite-projects).                  |
 | **Run Script**               | **Scooter Utils** menu          | Runs one of [your own scripts](#run-script).                                                |
 | **Close All Asset Editors**  | **Scooter Utils** menu          | Closes every open asset editor. Unsaved changes aren't lost; you can still save them.       |
-| **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
+| **Scooter Utils Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **Run Startup Console Commands** | Toolbar dropdown            | Runs your [startup console commands](./editor-preferences#startup-console-commands) now.    |
 | **Export Settings...**       | Toolbar dropdown                | Saves your Scooter Utilities settings [to a file](./editor-preferences#export-and-import).  |
 | **Import Settings...**       | Toolbar dropdown                | Loads Scooter Utilities settings [from a file](./editor-preferences#export-and-import).     |
@@ -58,7 +58,7 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
   * **Export Settings...**
   * **Import Settings...**
 * **Settings**
-  * **Plugin Settings...**
+  * **Scooter Utils Settings...**
   * **About ScooterUtils...**
 
 The toolbar button is shown by default. To hide it, go to **Edit** > **Editor Preferences** > **Plugins** > **Scooter Utilities** and disable **Show Toolbar Button** in the **UI** section.

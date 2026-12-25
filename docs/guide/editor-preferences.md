@@ -4,7 +4,7 @@ Reference for the persistent editor settings Scooter Utilities adds to Editor Pr
 
 Scooter Utilities' Editor Preferences let you configure settings that persist across editor restarts and across every project you open with the same engine version.
 
-To open these settings, go to **Edit** > **Editor Preferences**, then select **Scooter Utilities** under the **Plugins** section. You can also click **Plugin Settings...** in the [Scooter Utils toolbar dropdown](./editor-menus#toolbar-dropdown).
+To open these settings, go to **Edit** > **Editor Preferences**, then select **Scooter Utilities** under the **Plugins** section. You can also click **Scooter Utils Settings...** in the [Scooter Utils toolbar dropdown](./editor-menus#toolbar-dropdown).
 
 ![Editor Preferences with the Scooter Utilities page open](/images/editor-preferences.png)
 
