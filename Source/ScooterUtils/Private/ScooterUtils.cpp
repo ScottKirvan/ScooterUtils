@@ -14,6 +14,7 @@
 #include "ScooterUtilsOpenFolders.h"
 #include "ScooterUtilsRestartOptions.h"
 #include "ScooterUtilsRunScript.h"
+#include "ScooterUtilsStartupCommands.h"
 #include "ScooterUtilsStyle.h"
 #include "ScooterUtilsSettingsCustomization.h"
 #include "PropertyEditorModule.h"
@@ -35,6 +36,7 @@ void FScooterUtilsModule::AddModuleListeners()
 	ModuleListeners.Add(MakeShared<FScooterUtilsRunScript>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsCloseEditors>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
+	ModuleListeners.Add(MakeShareable(new FScooterUtilsStartupCommands));
 }
 
 void FScooterUtilsModule::StartupModule()
