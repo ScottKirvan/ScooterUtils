@@ -4,10 +4,10 @@
 #include "Editor.h"
 #include "Misc/AutomationTest.h"
 #include "ScooterUtilsCloseEditors.h"
+#include "ScooterUtilsLayoutGuard.h"
 #include "ScooterUtilsMenu.h"
 #include "Subsystems/AssetEditorSubsystem.h"
 #include "ToolMenus.h"
-#include "UnrealEdMisc.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -16,9 +16,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsCloseEditorsTest, "ScooterUtils.Cl
 
 bool FScooterUtilsCloseEditorsTest::RunTest(const FString &Parameters)
 {
-	// The editor's window layout is shared by every project, so opening an editor here must not change it.
-	const bool bSaveLayout = FUnrealEdMisc::Get().IsSavingLayoutOnClosedAllowed();
-	FUnrealEdMisc::Get().AllowSavingLayoutOnClose(false);
+	const FScooterUtilsLayoutGuard LayoutGuard;
 
 	UAssetEditorSubsystem *AssetEditors = GEditor->GetEditorSubsystem<UAssetEditorSubsystem>();
 	AssetEditors->OpenEditorForAsset(NewObject<UCurveFloat>(CreatePackage(TEXT("/Temp/ScooterUtilsTests/CurveA")), "CurveA", RF_Public | RF_Standalone));
@@ -27,8 +25,6 @@ bool FScooterUtilsCloseEditorsTest::RunTest(const FString &Parameters)
 
 	FScooterUtilsCloseEditors::CloseAll();
 	TestFalse("They are both closed", FScooterUtilsCloseEditors::HasOpenEditors());
-
-	FUnrealEdMisc::Get().AllowSavingLayoutOnClose(bSaveLayout);
 
 	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Close All Asset Editors is in the menu", Menu->ContainsEntry("CloseAllAssetEditors"));

@@ -18,10 +18,10 @@
 #include "Misc/PackageName.h"
 #include "Misc/ScopeExit.h"
 #include "ScooterUtilsCompileAndSave.h"
+#include "ScooterUtilsLayoutGuard.h"
 #include "ScooterUtilsMenu.h"
 #include "Subsystems/AssetEditorSubsystem.h"
 #include "ToolMenus.h"
-#include "UnrealEdMisc.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -56,9 +56,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsCompileAndSaveTest, "ScooterUtils.
 
 bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
 {
-	// The editor's window layout is shared by every project, so opening an editor here must not change it.
-	const bool bSaveLayout = FUnrealEdMisc::Get().IsSavingLayoutOnClosedAllowed();
-	FUnrealEdMisc::Get().AllowSavingLayoutOnClose(false);
+	const FScooterUtilsLayoutGuard LayoutGuard;
 
 	// The engine refuses to save in an -unattended editor unless a script is running.
 	const TGuardValue<bool> ScriptGuard(GIsRunningUnattendedScript, true);
@@ -70,7 +68,6 @@ bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
 	ON_SCOPE_EXIT
 	{
 		AssetEditors->CloseAllEditorsForAsset(Blueprint);
-		FUnrealEdMisc::Get().AllowSavingLayoutOnClose(bSaveLayout);
 		Package->SetDirtyFlag(false);
 		IFileManager::Get().Delete(*Filename, false, true, true);
 	};
