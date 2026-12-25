@@ -7,6 +7,7 @@
 #include "ScooterUtilsMenu.h"
 #include "ScooterUtilsDocsLink.h"
 #include "ScooterUtilsOpenFolders.h"
+#include "ScooterUtilsRestartOptions.h"
 #include "ScooterUtilsStyle.h"
 #include "ScooterUtilsSettingsCustomization.h"
 #include "PropertyEditorModule.h"
@@ -21,6 +22,7 @@ void FScooterUtilsModule::AddModuleListeners()
 	ModuleListeners.Add(MakeShareable(new ScooterUtilsMenu));
 	ModuleListeners.Add(MakeShared<FScooterUtilsOpenFolders>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
+	ModuleListeners.Add(MakeShared<FScooterUtilsRestartOptions>());
 }
 
 void FScooterUtilsModule::StartupModule()

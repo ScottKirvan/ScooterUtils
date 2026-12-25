@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "ScooterUtilsLaunchOption.h"
 #include "ScooterUtilsSettings.generated.h"
 
 UCLASS(config = EditorSettings)
@@ -92,6 +93,13 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, config, Category = "Hotkeys", meta = (EditCondition = "bEnableRestartEditorHotkey", DisplayName = "Restart Editor Hotkey"))
 	FInputChord RestartEditorHotkey;
+
+	/**
+	 * Launch options you use often, shown in Scooter Utils > Restart with Options.
+	 * They are added to the options the editor is already running with.
+	 */
+	UPROPERTY(EditAnywhere, config, Category = "Restart", meta = (DisplayName = "Favorite Launch Options", TitleProperty = "Name"))
+	TArray<FScooterUtilsLaunchOption> FavoriteLaunchOptions;
 
 	/**
 	 * Show the Scooter Utils toolbar button in the Level Editor.

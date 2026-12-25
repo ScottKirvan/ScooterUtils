@@ -30,6 +30,12 @@ To open these settings, go to **Edit** > **Editor Preferences**, then select **S
 | **Enable Restart Editor Hotkey** | Enables the hotkey for [Restart Editor](./editor-menus#restart-editor).            |
 | **Restart Editor Hotkey**        | The key combination that restarts the editor. Default: **Ctrl + Shift + Alt + R**. |
 
+### Restart
+
+| Name                        | Description                                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Favorite Launch Options** | Your own entries for [Restart with Options](./editor-menus#restart-with-options). Each has a **Name** and command line **Arguments**, such as `-log -dx12`. |
+
 ### UI
 
 | Name                    | Description                                                                           |
