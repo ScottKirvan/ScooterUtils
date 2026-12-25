@@ -16,6 +16,7 @@
 #include "Kismet2/KismetEditorUtilities.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/PackageName.h"
+#include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
 #include "ScooterUtilsCompileAndSave.h"
 #include "ScooterUtilsLayoutGuard.h"
@@ -27,10 +28,12 @@
 
 namespace
 {
+	// Before UE 5.6 the editor can't save to /Temp.
+	const FString TestRoot(TEXT("/ScooterUtilsTests/"));
+
 	UBlueprint *CreateTestBlueprint(const TCHAR *Name)
 	{
-		// /Temp is saved under the project's Saved folder.
-		UPackage *Package = CreatePackage(*FString::Printf(TEXT("/Temp/ScooterUtilsTests/%s"), Name));
+		UPackage *Package = CreatePackage(*(TestRoot + Name));
 		return FKismetEditorUtilities::CreateBlueprint(AActor::StaticClass(), Package, Name, BPTYPE_Normal);
 	}
 
@@ -61,6 +64,8 @@ bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
 	// The engine refuses to save in an -unattended editor unless a script is running.
 	const TGuardValue<bool> ScriptGuard(GIsRunningUnattendedScript, true);
 
+	// Stays mounted, because the engine validates saved assets a frame later.
+	FPackageName::RegisterMountPoint(TestRoot, FPaths::ProjectSavedDir() / TEXT("ScooterUtilsTests/"));
 	UBlueprint *Blueprint = CreateTestBlueprint(TEXT("BP_CompileAndSave"));
 	UPackage *Package = Blueprint->GetOutermost();
 	const FString Filename = FPackageName::LongPackageNameToFilename(Package->GetName(), FPackageName::GetAssetPackageExtension());
