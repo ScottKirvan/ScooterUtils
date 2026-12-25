@@ -15,6 +15,7 @@
 #include "ScooterUtilsRestartOptions.h"
 #include "ScooterUtilsRunScript.h"
 #include "ScooterUtilsStartupCommands.h"
+#include "ScooterUtilsSettingsTransferMenu.h"
 #include "ScooterUtilsStyle.h"
 #include "ScooterUtilsSettingsCustomization.h"
 #include "PropertyEditorModule.h"
@@ -37,6 +38,7 @@ void FScooterUtilsModule::AddModuleListeners()
 	ModuleListeners.Add(MakeShared<FScooterUtilsCloseEditors>());
 	ModuleListeners.Add(MakeShared<FScooterUtilsDocsLink>());
 	ModuleListeners.Add(MakeShareable(new FScooterUtilsStartupCommands));
+	ModuleListeners.Add(MakeShareable(new FScooterUtilsSettingsTransferMenu));
 }
 
 void FScooterUtilsModule::StartupModule()

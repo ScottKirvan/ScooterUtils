@@ -48,6 +48,13 @@ Global Config, Debug Print, Blueprint Reflection, Lorem Ipsum).
 - To try startup behavior without touching the real settings, copy `EditorSettings.ini` and pass
   `-EditorSettingsINI=<copy>`.
 
+## Settings Export and Import
+
+- `ScooterUtilsSettingsTransfer` covers every `UPROPERTY(config)` on `UScooterUtilsSettings` automatically.
+- Mark a property `meta = (ScooterUtilsNoTransfer)` if it's machine-specific or describes something else,
+  and `meta = (ScooterUtilsConfirmImport)` if it makes the editor run something, so that importing it
+  asks the user first.
+
 ## Building and Testing Locally
 
 There's no PR build yet. Editor code has automation tests under

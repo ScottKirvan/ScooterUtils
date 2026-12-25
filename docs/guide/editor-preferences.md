@@ -130,6 +130,27 @@ Commands that close the editor, such as `quit`, are skipped. The **Output Log** 
 > [!WARNING]
 > If the `.uplugin` file is read-only, for example in a protected engine directory, the change is reverted and an error dialog explains why.
 
+## Export and Import
+
+Take your settings to another machine or engine version, or keep a backup.
+
+To export your settings:
+
+1. Select **File** > **Scooter Utils** > **Export Settings...**.
+2. Choose where to save the file. It's readable JSON, so you can also compare it or keep it in version control.
+
+To import them:
+
+1. Select **File** > **Scooter Utils** > **Import Settings...** and choose the file.
+2. If the file changes your [startup console commands](#startup-console-commands), the full list is shown. Select **Import Everything** to accept them, or **Import Without Commands** to keep your own.
+
+Imported settings take effect immediately. Settings the file doesn't mention stay as they are, and settings your version doesn't know are ignored. If the file is damaged or has a wrong value, nothing is imported.
+
+**Enable Plugin By Default For New Projects** isn't exported or imported, because it belongs to the installed copy of the plugin rather than to you.
+
+> [!WARNING]
+> Startup console commands run on their own every time the editor starts. Only import them from a source you trust.
+
 ## Where Settings Are Stored
 
 Scooter Utilities settings are saved in your per-user `EditorSettings.ini` for the current engine version. On Windows, that's:
