@@ -7,12 +7,16 @@ Scooter Utilities adds two items to the **File** menu and a dropdown button to t
 > [!NOTE]
 > Make sure you've [enabled the plugin](./installing#enabling-the-plugin) via **Edit** > **Plugins** before looking for these menu items.
 
+The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called the **Scooter Utils** menu on this page. The **File** menu version is available in every editor window.
+
 ## Menu and Toolbar Reference
 
 | Name                         | Location                        | Description                                                                                 |
 | ---------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------- |
 | **Restart Editor...**        | **File** menu, toolbar dropdown | Shuts down and restarts the editor, re-opening the current project.                         |
 | **Show Project in Explorer** | **File** menu, toolbar dropdown | Opens your project folder (where the `.uproject` file lives) in your system's file browser. |
+| **Open Folder**              | **Scooter Utils** menu          | Opens a [commonly used folder](#open-folder) in your system's file browser.                 |
+| **Open Log File**            | **Scooter Utils** menu          | Opens this session's log file in your default text editor.                                  |
 | **Plugin Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
 | **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 
@@ -23,6 +27,9 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
 * **Actions**
   * **Restart Editor...**
   * **Show Project in Explorer**
+* **Open**
+  * **Open Folder**
+  * **Open Log File**
 * **Settings**
   * **Plugin Settings...**
   * **About ScooterUtils...**
@@ -42,6 +49,21 @@ Restarting is handy when you're frequently testing code changes, clearing the un
 **File** > **Show Project in Explorer** opens your system's file browser (File Explorer on Windows, Finder on macOS) focused on your main project folder, the one that contains your `.uproject` file.
 
 This is handy when you've opened a project from the Epic Games Launcher and need to know where it actually lives on disk. While you can **Right-click** assets in the **Content Browser** to open the content folder, this menu item takes you directly to the project root.
+
+## Open Folder
+
+**Scooter Utils** > **Open Folder** opens the folders you'd otherwise have to dig for:
+
+| Name                    | Description                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| **Logs**                | The project's log files.                                                             |
+| **Project Config**      | The project's `Config` folder, with files such as `DefaultEngine.ini`.               |
+| **Saved Config**        | The config files the editor writes for this project, under `Saved/Config`.           |
+| **Crash Reports**       | Reports from editor crashes. This folder doesn't exist until the first crash.        |
+| **ScooterUtils Plugin** | The folder this copy of Scooter Utilities is installed in.                           |
+| **Engine Install**      | The root folder of the engine you're running.                                        |
+
+Hover over an item to see the full path. To open the current log file itself, use **Scooter Utils** > **Open Log File**.
 
 ## About ScooterUtils
 
