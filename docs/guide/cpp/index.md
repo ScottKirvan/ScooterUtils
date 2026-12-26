@@ -41,7 +41,7 @@ Every Scooter Utilities Blueprint node is a static function on a Blueprint funct
 > [!NOTE]
 > `UJSONBlueprintLibrary` and `UFileIO` are now in a separate plugin. See [Updating C++ Code](../blueprint-nodes/json/#updating-c-code).
 
-The runtime module is set up for Windows, macOS, Linux, and Android, and works in packaged games as well as in the editor.
+The runtime module is set up for Windows, macOS, Linux, and Android, and works in packaged games as well as in the editor. The exception is [Global Config](./global-config), which is for editor use only.
 
 ## Quick Example
 
