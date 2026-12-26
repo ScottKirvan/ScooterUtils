@@ -74,8 +74,7 @@ an exported file. Bringing them over automatically remains to be done.
 
 ## Daily-Use Editor Tools
 
-- **Run Script extras**: a script that installs the project on an Android device
-  ([#186](https://github.com/ScottKirvan/ScooterUtils/issues/186)), and a help dialog.
+- **Run Script extras**: a help dialog.
 - **Text and Markdown assets** ([#77](https://github.com/ScottKirvan/ScooterUtils/issues/77), [#79](https://github.com/ScottKirvan/ScooterUtils/issues/79)): editable assets that the game can also
   read at runtime, so they probably belong in another plugin. JSON assets moved to
   [UE_ScooterJSON #9](https://github.com/ScottKirvan/UE_ScooterJSON/issues/9).
