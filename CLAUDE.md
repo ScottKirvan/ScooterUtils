@@ -5,8 +5,8 @@ ScooterUtils is an Unreal Engine plugin (UE 5.4–5.9 on `main`, matching the re
 editor-only module (`Source/ScooterUtils`: menus, toolbar, persistent Editor Preferences)
 and a runtime Blueprint library module (`Source/ScooterUtilsBPLibrary`: Global Config,
 Debug Print, Blueprint Reflection, Lorem Ipsum). The JSON and File IO nodes live in a separate
-plugin, [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON), which `ScooterUtils.uplugin`
-lists as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
+plugin, [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON). `ScooterUtils.uplugin` must not list it,
+not even as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
 
 ## Documentation
 
