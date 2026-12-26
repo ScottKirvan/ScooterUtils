@@ -49,7 +49,7 @@ Enable the checkbox next to a setting to use it in every project. See [Viewport 
 | **Enable Restart Editor Hotkey** | Enables the hotkey for [Restart Editor](./editor-menus#restart-editor).            |
 | **Restart Editor Hotkey**        | The key combination that restarts the editor. Default: **Ctrl + Shift + Alt + R**. |
 | **Enable Compile and Save Hotkey** | Enables the hotkey for [Compile and Save Blueprint](./editor-menus#compile-and-save-blueprint). |
-| **Compile and Save Hotkey**      | The key combination that compiles and saves the Blueprint you're editing. Default: **Ctrl + Shift + Alt + C**. |
+| **Compile and Save Hotkey**      | The key combination that compiles and saves the Blueprint you're editing. Default: **Ctrl + Shift + Alt + F7**. |
 
 ### Restart
 

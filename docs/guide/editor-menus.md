@@ -142,7 +142,7 @@ Hover over an item to see the full path. To open the current log file itself, us
 
 **Scooter Utils** > **Compile and Save Blueprint** compiles the Blueprint you're editing, then saves it. If it doesn't compile, it isn't saved, and a notification tells you so.
 
-**Hotkey:** **Ctrl + Shift + Alt + C**. You can change or disable the hotkey in the [Editor Preferences](./editor-preferences#hotkeys).
+**Hotkey:** **Ctrl + Shift + Alt + F7**. You can change or disable the hotkey in the [Editor Preferences](./editor-preferences#hotkeys).
 
 The action is available while you're working in a Blueprint editor. For a Level Blueprint, it saves the level.
 
