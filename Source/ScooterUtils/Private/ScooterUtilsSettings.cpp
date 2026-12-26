@@ -16,7 +16,7 @@ UScooterUtilsSettings::UScooterUtilsSettings(const FObjectInitializer &ObjectIni
 	bOverrideUEApplicationScale = false;
 	ApplicationScale = 1.0f;
 	MaxFPS = 0;
-	ShowViewportFPS = false;
+	bShowViewportFPS = false;
 	ScooterUtilsVersion = FString::Printf(TEXT("v%d.%d.%d"), SCOOTER_UTILS_VERSION_MAJOR, SCOOTER_UTILS_VERSION_MINOR, SCOOTER_UTILS_VERSION_PATCH);
 
 	// Initialize hotkey settings
@@ -29,9 +29,32 @@ UScooterUtilsSettings::UScooterUtilsSettings(const FObjectInitializer &ObjectIni
 	bShowToolbarButton = true;
 }
 
+bool UScooterUtilsSettings::RenameConfigKey(const FString &Filename, const FString &Section, const FString &OldKey, const FString &NewKey)
+{
+	FString Value;
+	if (!GConfig->GetString(*Section, *OldKey, Value, Filename))
+	{
+		return false;
+	}
+
+	FString NewValue;
+	if (!GConfig->GetString(*Section, *NewKey, NewValue, Filename))
+	{
+		GConfig->SetString(*Section, *NewKey, *Value, Filename);
+	}
+	GConfig->RemoveKey(*Section, *OldKey, Filename);
+	return true;
+}
+
 void UScooterUtilsSettings::PostInitProperties()
 {
 	Super::PostInitProperties();
+
+	if (HasAnyFlags(RF_ClassDefaultObject) && RenameConfigKey(GEditorSettingsIni, GetClass()->GetPathName(), TEXT("ShowViewportFPS"), GET_MEMBER_NAME_STRING_CHECKED(UScooterUtilsSettings, bShowViewportFPS)))
+	{
+		LoadConfig();
+		SaveConfig();
+	}
 
 	// The plugin's descriptor decides, not the saved value, which can be from another copy of the plugin.
 	const TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("ScooterUtils"));
@@ -44,13 +67,6 @@ void UScooterUtilsSettings::PostInitProperties()
 			SaveConfig();
 		}
 	}
-}
-
-void UScooterUtilsSettings::Init()
-{
-	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
-	UE_LOG(LogTemp, Warning, TEXT("We're unexpectedly in UScooterUtilsSettings::Init()"));
-	// I don't think this method ever executes - this may be more for things that are instantiated like actors - hopefully this UObject is safe to use this way - it appears to get constructed early on
 }
 
 #if WITH_EDITOR
@@ -78,20 +94,9 @@ void UScooterUtilsSettings::PostEditChangeProperty(struct FPropertyChangedEvent 
 		GEngine->SetMaxFPS(MaxFPS);
 	}
 
-	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, ShowViewportFPS))
+	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bShowViewportFPS))
 	{
-		SetShowViewportFPS(ShowViewportFPS);
-	}
-
-	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bEnableRestartEditorHotkey) ||
-		PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, RestartEditorHotkey))
-	{
-		UE_LOG(LogTemp, Log, TEXT("ScooterUtils: Restart Editor hotkey settings updated."));
-	}
-
-	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bShowToolbarButton))
-	{
-		UE_LOG(LogTemp, Log, TEXT("ScooterUtils: Toolbar button visibility updated."));
+		SetShowViewportFPS(bShowViewportFPS);
 	}
 
 	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bPluginEnabledByDefault))
@@ -120,7 +125,7 @@ void UScooterUtilsSettings::SetMaxFPS(int fps)
 
 void UScooterUtilsSettings::SetShowViewportFPS(bool show)
 {
-	ShowViewportFPS = show;
+	bShowViewportFPS = show;
 	UpdateViewportFPS();
 }
 
@@ -136,7 +141,7 @@ int UScooterUtilsSettings::GetMaxFPS()
 
 bool UScooterUtilsSettings::GetShowViewportFPS()
 {
-	return ShowViewportFPS;
+	return bShowViewportFPS;
 }
 
 void UScooterUtilsSettings::UpdateApplicationScale()
@@ -145,12 +150,10 @@ void UScooterUtilsSettings::UpdateApplicationScale()
 	{
 		FSlateApplication::Get().SetApplicationScale(ApplicationScale);
 	}
-	// TODO - maybe put in a .ini file only flag that would let a power user use a scale outside this range by editing the ini directly
 }
 
 void UScooterUtilsSettings::UpdateMaxFPS()
 {
-	// UE_LOG(LogTemp, Log, TEXT("UpdateMaxFPS1:  %d"), MaxFPS);
 	GEngine->SetMaxFPS(MaxFPS);
 	MaxFPS = GEngine->GetMaxFPS();
 }
@@ -159,7 +162,7 @@ void UScooterUtilsSettings::UpdateViewportFPS()
 {
 	if (FCommonViewportClient *Viewport = ScooterUtilsStartupCommands::GetTargetViewport())
 	{
-		ScooterUtilsStartupCommands::SetStatShown(ScooterUtilsStartupCommands::GetTargetWorld(), Viewport, TEXT("FPS"), ShowViewportFPS);
+		ScooterUtilsStartupCommands::SetStatShown(ScooterUtilsStartupCommands::GetTargetWorld(), Viewport, TEXT("FPS"), bShowViewportFPS);
 	}
 }
 

@@ -3,35 +3,6 @@
 
 DEFINE_LOG_CATEGORY(LogDebugPrint);
 
-// Example usage in your plugin/game code:
-/*
-
-// In your module or actor:
-void UMyActor::SomeFunction()
-{
-    FString LogFile = TEXT("MyPlugin.log");
-
-    DebugPrint(LogFile, EDebugLevel::Info, TEXT("System initialized"));
-
-    int32 Health = 100;
-    DebugPrint(LogFile, EDebugLevel::Warning, TEXT("Low health: %d"), Health);
-
-    FString FileName = TEXT("data.uasset");
-    DebugPrint(LogFile, EDebugLevel::Error, TEXT("Failed to load: %s"), *FileName);
-
-    // Skip file logging (empty string)
-    DebugPrint(TEXT(""), EDebugLevel::Info, TEXT("Only to UE Output Log"));
-}
-
-Output in UE Output Log:
-SULogDebugPrint: [2025.283.143052] MyActor.cpp:45: INFO: System initialized
-SULogDebugPrint: Warning: [2025.283.143053] MyActor.cpp:48: WARNING: Low health: 100
-SULogDebugPrint: Error: [2025.283.143054] MyActor.cpp:51: ERROR: Failed to load: data.uasset
-
-*/
-
-// DEFINE_LOG_CATEGORY(SULogDebugPrint);
-
 bool USUDebugPrint::LogMessage(const FString &LogFile, EDebugLevel Level, const FString &Content, const FString &Context)
 {
     const FString Timestamp = GetFormattedTimestamp();
