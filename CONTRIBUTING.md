@@ -68,7 +68,7 @@ feat!: rename Blueprint node categories
 
 ## Development Setup
 
-1. Fork and clone the repository into the `Plugins` folder of an Unreal Engine C++ project (UE 5.4–5.8 for `main`)
+1. Fork and clone the repository into the `Plugins` folder of an Unreal Engine C++ project (UE 5.4–5.9 for `main`)
 2. Create a new branch for your feature or fix: `git checkout -b feat/your-feature origin/main`
 3. Make your changes and build the project from your IDE (or let the editor build the plugin on launch)
 4. Test your changes in the editor, and in a packaged build for changes to the runtime Blueprint library

@@ -41,7 +41,7 @@ was requested by a user.
 
 ## Engine Support
 
-Targeting **UE 5.4 and later** on `main`; release builds cover 5.4–5.8. Older engines are
+Targeting **UE 5.4 and later** on `main`; release builds cover 5.4–5.9. Older engines are
 served by the frozen `UE-5.3-to-5.4`, `UE-5.1-to-5.2` and `All-Versions-Prior-to-5.1`
 branches, which don't get new features. Extending `main` back to 5.3 (the likely version for
 a project that locked its engine in late 2023) is worth trying later; it needs UE 5.3
