@@ -14,23 +14,23 @@ using namespace ScooterUtilsSettingsTransfer;
 
 namespace
 {
-	FString MakeFile(const FString &Settings)
+	FString MakeFile(const FString& Settings)
 	{
 		return FString::Printf(TEXT("{\"Plugin\": \"ScooterUtils\", \"FormatVersion\": 1, \"Settings\": {%s}}"), *Settings);
 	}
 
-	UScooterUtilsTransferTestObject *MakeSettings()
+	UScooterUtilsTransferTestObject* MakeSettings()
 	{
 		return NewObject<UScooterUtilsTransferTestObject>();
 	}
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferRoundTripTest, "ScooterUtils.SettingsTransfer.RoundTrip",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferRoundTripTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferRoundTripTest::RunTest(const FString& Parameters)
 {
-	UScooterUtilsTransferTestObject *Source = MakeSettings();
+	UScooterUtilsTransferTestObject* Source = MakeSettings();
 	Source->bOverrideScale = true;
 	Source->Scale = 0.8f;
 	Source->Whole = -12;
@@ -49,7 +49,7 @@ bool FScooterUtilsTransferRoundTripTest::RunTest(const FString &Parameters)
 	TestFalse("Machine state is not exported", Json.Contains(TEXT("bMachineState")));
 	TestFalse("Properties that aren't settings are not exported", Json.Contains(TEXT("NotConfig")));
 
-	UScooterUtilsTransferTestObject *Target = MakeSettings();
+	UScooterUtilsTransferTestObject* Target = MakeSettings();
 	FImport Import;
 	FText Error;
 	if (!TestTrue("The exported file is accepted", Parse(Json, *Target, Import, Error)))
@@ -80,11 +80,11 @@ bool FScooterUtilsTransferRoundTripTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferToleranceTest, "ScooterUtils.SettingsTransfer.UnknownAndMissingKeys",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferToleranceTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferToleranceTest::RunTest(const FString& Parameters)
 {
-	UScooterUtilsTransferTestObject *Target = MakeSettings();
+	UScooterUtilsTransferTestObject* Target = MakeSettings();
 	Target->Name = "Kept";
 	Target->Chord = FInputChord(EModifierKey::Control, EKeys::B);
 	Target->Entries.SetNum(1);
@@ -112,9 +112,9 @@ bool FScooterUtilsTransferToleranceTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferMalformedTest, "ScooterUtils.SettingsTransfer.RejectsMalformed",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferMalformedTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferMalformedTest::RunTest(const FString& Parameters)
 {
 	const FString LongName = FString::ChrN(2000, TEXT('x'));
 	const TArray<TPair<FString, FString>> Files = {
@@ -140,9 +140,9 @@ bool FScooterUtilsTransferMalformedTest::RunTest(const FString &Parameters)
 		{TEXT("overlong option"), MakeFile(FString::Printf(TEXT("\"Option\": \"%s\""), *LongName))},
 		{TEXT("overlong key name"), MakeFile(FString::Printf(TEXT("\"Chord\": {\"Key\": \"%s\"}"), *LongName))}};
 
-	const UScooterUtilsTransferTestObject *Target = MakeSettings();
+	const UScooterUtilsTransferTestObject* Target = MakeSettings();
 	const FString Before = Export(*Target);
-	for (const TPair<FString, FString> &File : Files)
+	for (const TPair<FString, FString>& File : Files)
 	{
 		FImport Import;
 		FText Error;
@@ -159,11 +159,11 @@ bool FScooterUtilsTransferMalformedTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferApplyTest, "ScooterUtils.SettingsTransfer.AppliesLikePreferences",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferApplyTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferApplyTest::RunTest(const FString& Parameters)
 {
-	const auto Notifications = [this](UScooterUtilsTransferTestObject *Target, const TCHAR *Settings)
+	const auto Notifications = [this](UScooterUtilsTransferTestObject* Target, const TCHAR* Settings)
 	{
 		FImport Import;
 		FText Error;
@@ -173,7 +173,7 @@ bool FScooterUtilsTransferApplyTest::RunTest(const FString &Parameters)
 		return Target->Notified;
 	};
 
-	UScooterUtilsTransferTestObject *Target = MakeSettings();
+	UScooterUtilsTransferTestObject* Target = MakeSettings();
 	TestTrue("Only changes are reported", Notifications(Target, TEXT("\"Whole\": 5, \"Name\": \"New\"")) == TArray<FName>({"Name"}));
 	TestTrue("A value whose override is off isn't reported", Notifications(Target, TEXT("\"Scale\": 2")).IsEmpty());
 	TestEqual("but is stored", Target->Scale, 2.0f);
@@ -187,14 +187,14 @@ bool FScooterUtilsTransferApplyTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferConfirmTest, "ScooterUtils.SettingsTransfer.ConfirmsCommands",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferConfirmTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferConfirmTest::RunTest(const FString& Parameters)
 {
-	UScooterUtilsTransferTestObject *Target = MakeSettings();
+	UScooterUtilsTransferTestObject* Target = MakeSettings();
 	Target->Commands = {TEXT("stat fps")};
 
-	const auto Import = [this, Target](const TCHAR *Settings)
+	const auto Import = [this, Target](const TCHAR* Settings)
 	{
 		FImport Result;
 		FText Error;
@@ -221,11 +221,11 @@ bool FScooterUtilsTransferConfirmTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferRealSettingsTest, "ScooterUtils.SettingsTransfer.CoversRealSettings",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferRealSettingsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferRealSettingsTest::RunTest(const FString& Parameters)
 {
-	const UScooterUtilsSettings *Settings = GetDefault<UScooterUtilsSettings>();
+	const UScooterUtilsSettings* Settings = GetDefault<UScooterUtilsSettings>();
 	FImport Import;
 	FText Error;
 	if (!TestTrue("The real settings can be read back", Parse(Export(*Settings), *Settings, Import, Error)))
@@ -237,7 +237,7 @@ bool FScooterUtilsTransferRealSettingsTest::RunTest(const FString &Parameters)
 
 	for (TFieldIterator<FProperty> It(Settings->GetClass()); It; ++It)
 	{
-		const TUniquePtr<FImportedValue> *Value = Import.Values.FindByPredicate([&It](const TUniquePtr<FImportedValue> &Candidate)
+		const TUniquePtr<FImportedValue>* Value = Import.Values.FindByPredicate([&It](const TUniquePtr<FImportedValue>& Candidate)
 																				{ return Candidate->Property == *It; });
 		TestEqual(FString::Printf(TEXT("%s is transferred if it should be"), *It->GetName()), Value != nullptr, IsTransferable(*It));
 		if (Value)
@@ -246,27 +246,27 @@ bool FScooterUtilsTransferRealSettingsTest::RunTest(const FString &Parameters)
 		}
 	}
 
-	const UClass *Class = Settings->GetClass();
+	const UClass* Class = Settings->GetClass();
 	TestFalse("The .uplugin's own state stays on its machine", IsTransferable(Class->FindPropertyByName("bPluginEnabledByDefault")));
 	TestTrue("Startup commands need consent", Class->FindPropertyByName("StartupConsoleCommands")->HasMetaData(TEXT("ScooterUtilsConfirmImport")));
 	return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsTransferMenuTest, "ScooterUtils.SettingsTransfer.MenuActions",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsTransferMenuTest::RunTest(const FString &Parameters)
+bool FScooterUtilsTransferMenuTest::RunTest(const FString& Parameters)
 {
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Export Settings is in the menu", Menu->ContainsEntry("ExportScooterUtilsSettings"));
 	TestTrue("Import Settings is in the menu", Menu->ContainsEntry("ImportScooterUtilsSettings"));
 	return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsConfirmRunnableSettingsTest, "ScooterUtils.SettingsTransfer.ConfirmsEverythingThatRuns",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsConfirmRunnableSettingsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsConfirmRunnableSettingsTest::RunTest(const FString& Parameters)
 {
 	const FString Json = TEXT(R"({"Plugin": "ScooterUtils", "FormatVersion": 1, "Settings": {
 		"StartupConsoleCommands": ["stat unit"],
@@ -274,7 +274,7 @@ bool FScooterUtilsConfirmRunnableSettingsTest::RunTest(const FString &Parameters
 		"FavoriteLaunchOptions": [{"Name": "Fast", "Arguments": "-ExecCmds=quit"}],
 		"MaxFPS": 61}})");
 
-	const UScooterUtilsSettings *Current = GetDefault<UScooterUtilsSettings>();
+	const UScooterUtilsSettings* Current = GetDefault<UScooterUtilsSettings>();
 	ScooterUtilsSettingsTransfer::FImport Import;
 	FText Error;
 	if (!TestTrue("The file is valid", ScooterUtilsSettingsTransfer::Parse(Json, *Current, Import, Error)))
@@ -284,7 +284,7 @@ bool FScooterUtilsConfirmRunnableSettingsTest::RunTest(const FString &Parameters
 	}
 
 	TMap<FName, FString> Shown;
-	for (const ScooterUtilsSettingsTransfer::FConfirmation &Confirmation : ScooterUtilsSettingsTransfer::GetConfirmations(Import, *Current))
+	for (const ScooterUtilsSettingsTransfer::FConfirmation& Confirmation : ScooterUtilsSettingsTransfer::GetConfirmations(Import, *Current))
 	{
 		Shown.Add(Confirmation.PropertyName, FString::Join(Confirmation.Lines, TEXT("\n")));
 	}

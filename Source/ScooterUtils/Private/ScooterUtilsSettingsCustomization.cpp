@@ -16,9 +16,9 @@ TSharedRef<IDetailCustomization> FScooterUtilsSettingsCustomization::MakeInstanc
 	return MakeShared<FScooterUtilsSettingsCustomization>();
 }
 
-void FScooterUtilsSettingsCustomization::CustomizeDetails(IDetailLayoutBuilder &DetailBuilder)
+void FScooterUtilsSettingsCustomization::CustomizeDetails(IDetailLayoutBuilder& DetailBuilder)
 {
-	IDetailCategoryBuilder &AboutCategory = DetailBuilder.EditCategory("About Scooter Utilities");
+	IDetailCategoryBuilder& AboutCategory = DetailBuilder.EditCategory("About Scooter Utilities");
 
 	AboutCategory.AddProperty(DetailBuilder.GetProperty(GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, ScooterUtilsVersion)));
 	AboutCategory.AddProperty(DetailBuilder.GetProperty(GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, ScooterUtilsCopyright)));

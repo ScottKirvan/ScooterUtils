@@ -43,10 +43,10 @@ namespace
 		}
 	}
 
-	void PopulateScriptMenu(UToolMenu *Menu)
+	void PopulateScriptMenu(UToolMenu* Menu)
 	{
-		FToolMenuSection &Section = Menu->AddSection("ScooterUtilsScripts", LOCTEXT("ScriptsSection", "Scripts"));
-		for (const FScooterUtilsScriptEntry &Entry : FScooterUtilsRunScript::GetEntries(GetDefault<UScooterUtilsSettings>()->Scripts, FScooterUtilsRunScript::GetPlaceholders()))
+		FToolMenuSection& Section = Menu->AddSection("ScooterUtilsScripts", LOCTEXT("ScriptsSection", "Scripts"));
+		for (const FScooterUtilsScriptEntry& Entry : FScooterUtilsRunScript::GetEntries(GetDefault<UScooterUtilsSettings>()->Scripts, FScooterUtilsRunScript::GetPlaceholders()))
 		{
 			const bool bExists = Entry.bExists;
 			Section.AddMenuEntry(
@@ -60,18 +60,20 @@ namespace
 													{ return bExists; })));
 		}
 
+		// clang-format off
 		Menu->AddSection("ScooterUtilsEditScripts").AddMenuEntry(
 			"EditScripts",
 			LOCTEXT("EditScripts", "Edit Scripts..."),
 			LOCTEXT("EditScriptsTooltip", "Set up your list of scripts in Editor Preferences"),
 			FSlateIcon(FAppStyle::GetAppStyleSetName(), "Icons.Edit"),
 			FUIAction(FExecuteAction::CreateStatic(&ScooterUtilsEditorUI::OpenSettings)));
+		// clang-format on
 	}
 }
 
 TMap<FString, FString> FScooterUtilsRunScript::GetPlaceholders()
 {
-	auto GetFolder = [](const FString &Path)
+	auto GetFolder = [](const FString& Path)
 	{
 		FString Folder = FPaths::ConvertRelativePathToFull(Path);
 		// A trailing slash would escape the closing quote in "{ProjectDir}" once Windows turns it into a backslash.
@@ -86,11 +88,11 @@ TMap<FString, FString> FScooterUtilsRunScript::GetPlaceholders()
 	};
 }
 
-TArray<FScooterUtilsScriptEntry> FScooterUtilsRunScript::GetEntries(const TArray<FScooterUtilsScript> &Scripts, const TMap<FString, FString> &Placeholders)
+TArray<FScooterUtilsScriptEntry> FScooterUtilsRunScript::GetEntries(const TArray<FScooterUtilsScript>& Scripts, const TMap<FString, FString>& Placeholders)
 {
 	auto FillIn = [&Placeholders](FString Text)
 	{
-		for (const TPair<FString, FString> &Placeholder : Placeholders)
+		for (const TPair<FString, FString>& Placeholder : Placeholders)
 		{
 			Text.ReplaceInline(*Placeholder.Key, *Placeholder.Value);
 		}
@@ -119,7 +121,7 @@ TArray<FScooterUtilsScriptEntry> FScooterUtilsRunScript::GetEntries(const TArray
 	return Entries;
 }
 
-FScooterUtilsScriptCommand FScooterUtilsRunScript::GetCommand(const FString &ScriptFile, const FString &Arguments)
+FScooterUtilsScriptCommand FScooterUtilsRunScript::GetCommand(const FString& ScriptFile, const FString& Arguments)
 {
 	const FString Extension = FPaths::GetExtension(ScriptFile).ToLower();
 #if PLATFORM_WINDOWS
@@ -149,8 +151,8 @@ FScooterUtilsScriptCommand FScooterUtilsRunScript::GetCommand(const FString &Scr
 void FScooterUtilsRunScript::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(RunScriptOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->FindOrAddSection("ScooterUtilsTools", LOCTEXT("ToolsSection", "Tools"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->FindOrAddSection("ScooterUtilsTools", LOCTEXT("ToolsSection", "Tools"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddSubMenu(
 		"RunScript",
 		LOCTEXT("RunScript", "Run Script"),

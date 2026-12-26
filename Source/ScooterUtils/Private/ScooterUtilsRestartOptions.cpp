@@ -22,9 +22,9 @@ namespace
 		FUnrealEdMisc::Get().RestartEditor(false, CommandLine);
 	}
 
-	void AddEntries(FToolMenuSection &Section, const TArray<FScooterUtilsRestartEntry> &Entries)
+	void AddEntries(FToolMenuSection& Section, const TArray<FScooterUtilsRestartEntry>& Entries)
 	{
-		for (const FScooterUtilsRestartEntry &Entry : Entries)
+		for (const FScooterUtilsRestartEntry& Entry : Entries)
 		{
 			Section.AddMenuEntry(
 				Entry.Name,
@@ -35,13 +35,13 @@ namespace
 		}
 	}
 
-	void PopulateRestartMenu(UToolMenu *Menu)
+	void PopulateRestartMenu(UToolMenu* Menu)
 	{
 		const FString CommandLine = ScooterUtilsCommandLine::RemoveProject(FCommandLine::Get(), FApp::GetProjectName());
 
 		AddEntries(Menu->AddSection("ScooterUtilsRestartOptions", LOCTEXT("RestartSection", "Restart")), FScooterUtilsRestartOptions::GetBuiltInEntries(CommandLine));
 
-		FToolMenuSection &Favorites = Menu->AddSection("ScooterUtilsRestartFavorites", LOCTEXT("FavoritesSection", "Favorite Launch Options"));
+		FToolMenuSection& Favorites = Menu->AddSection("ScooterUtilsRestartFavorites", LOCTEXT("FavoritesSection", "Favorite Launch Options"));
 		AddEntries(Favorites, FScooterUtilsRestartOptions::GetFavoriteEntries(CommandLine, GetDefault<UScooterUtilsSettings>()->FavoriteLaunchOptions));
 		Favorites.AddMenuEntry(
 			"EditLaunchOptions",
@@ -52,7 +52,7 @@ namespace
 	}
 }
 
-TArray<FScooterUtilsRestartEntry> FScooterUtilsRestartOptions::GetBuiltInEntries(const FString &CommandLine)
+TArray<FScooterUtilsRestartEntry> FScooterUtilsRestartOptions::GetBuiltInEntries(const FString& CommandLine)
 {
 	using namespace ScooterUtilsCommandLine;
 
@@ -91,23 +91,22 @@ TArray<FScooterUtilsRestartEntry> FScooterUtilsRestartOptions::GetBuiltInEntries
 	return Entries;
 }
 
-TArray<FScooterUtilsRestartEntry> FScooterUtilsRestartOptions::GetFavoriteEntries(const FString &CommandLine, const TArray<FScooterUtilsLaunchOption> &Favorites)
+TArray<FScooterUtilsRestartEntry> FScooterUtilsRestartOptions::GetFavoriteEntries(const FString& CommandLine, const TArray<FScooterUtilsLaunchOption>& Favorites)
 {
 	TArray<FScooterUtilsRestartEntry> Entries;
 	for (int32 Index = 0; Index < Favorites.Num(); ++Index)
 	{
-		const FScooterUtilsLaunchOption &Favorite = Favorites[Index];
+		const FScooterUtilsLaunchOption& Favorite = Favorites[Index];
 		const FString Arguments = Favorite.Arguments.TrimStartAndEnd();
 		if (Arguments.IsEmpty())
 		{
 			continue;
 		}
 		const FString Label = Favorite.Name.TrimStartAndEnd();
-		Entries.Add({
-			FName("FavoriteLaunchOption", Index + 1),
-			FText::FromString(Label.IsEmpty() ? Arguments : Label),
-			FText::Format(LOCTEXT("FavoriteTooltip", "Restart with {0}"), FText::FromString(Arguments)),
-			ScooterUtilsCommandLine::AddOptions(CommandLine, Arguments)});
+		Entries.Add({FName("FavoriteLaunchOption", Index + 1),
+					 FText::FromString(Label.IsEmpty() ? Arguments : Label),
+					 FText::Format(LOCTEXT("FavoriteTooltip", "Restart with {0}"), FText::FromString(Arguments)),
+					 ScooterUtilsCommandLine::AddOptions(CommandLine, Arguments)});
 	}
 	return Entries;
 }
@@ -115,8 +114,8 @@ TArray<FScooterUtilsRestartEntry> FScooterUtilsRestartOptions::GetFavoriteEntrie
 void FScooterUtilsRestartOptions::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(RestartOptionsOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->FindOrAddSection("ScooterUtilsSession", LOCTEXT("SessionSection", "Session"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->FindOrAddSection("ScooterUtilsSession", LOCTEXT("SessionSection", "Session"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddSubMenu(
 		"RestartWithOptions",
 		LOCTEXT("RestartWithOptions", "Restart with Options"),

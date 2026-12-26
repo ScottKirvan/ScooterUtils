@@ -22,6 +22,6 @@ public:
 	virtual void OnShutdownModule() override;
 
 	/** Restart choices for an editor that was started with the given command line. */
-	static TArray<FScooterUtilsRestartEntry> GetBuiltInEntries(const FString &CommandLine);
-	static TArray<FScooterUtilsRestartEntry> GetFavoriteEntries(const FString &CommandLine, const TArray<FScooterUtilsLaunchOption> &Favorites);
+	static TArray<FScooterUtilsRestartEntry> GetBuiltInEntries(const FString& CommandLine);
+	static TArray<FScooterUtilsRestartEntry> GetFavoriteEntries(const FString& CommandLine, const TArray<FScooterUtilsLaunchOption>& Favorites);
 };

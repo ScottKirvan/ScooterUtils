@@ -12,7 +12,7 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterBookmarksListTest, "ScooterUtils.Bookmarks.AddAndRemove",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterBookmarksListTest::RunTest(const FString &Parameters)
+bool FScooterBookmarksListTest::RunTest(const FString& Parameters)
 {
 	TArray<FString> Bookmarks;
 	TestTrue("A folder is added", ScooterUtilsBookmarks::Add(Bookmarks, "/Engine/BasicShapes"));
@@ -33,7 +33,7 @@ bool FScooterBookmarksListTest::RunTest(const FString &Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterBookmarksMenuTest, "ScooterUtils.Bookmarks.MissingFolders",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterBookmarksMenuTest::RunTest(const FString &Parameters)
+bool FScooterBookmarksMenuTest::RunTest(const FString& Parameters)
 {
 	const TArray<FString> Bookmarks = {"/Engine/BasicShapes", "/Game/__ScooterUtilsNoSuchFolder", "/ScooterUtilsNoSuchPlugin/Meshes", ""};
 	const TArray<ScooterUtilsBookmarks::FItem> Items = ScooterUtilsBookmarks::GetItems(Bookmarks);
@@ -46,7 +46,7 @@ bool FScooterBookmarksMenuTest::RunTest(const FString &Parameters)
 	TestFalse("A folder of a missing plugin can't", Items[2].bExists);
 
 	const FName MenuName("ScooterUtilsTest.Bookmarks");
-	UToolMenu *Menu = UToolMenus::Get()->RegisterMenu(MenuName);
+	UToolMenu* Menu = UToolMenus::Get()->RegisterMenu(MenuName);
 	FScooterUtilsBookmarksMenu::AddBookmarkEntries(Menu, Bookmarks);
 	TestEqual("Missing folders are still listed", Menu->FindSection("Bookmarks")->Blocks.Num(), 3);
 	UToolMenus::Get()->RemoveMenu(MenuName);
@@ -56,19 +56,19 @@ bool FScooterBookmarksMenuTest::RunTest(const FString &Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterBookmarksRegisteredTest, "ScooterUtils.Bookmarks.Menus",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterBookmarksRegisteredTest::RunTest(const FString &Parameters)
+bool FScooterBookmarksRegisteredTest::RunTest(const FString& Parameters)
 {
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("The Scooter Utils menu has the bookmarks", Menu->ContainsEntry("ContentBrowserBookmarks"));
 
 	TestNotNull("The folder context menu is extended", UToolMenus::Get()->ExtendMenu("ContentBrowser.FolderContextMenu")->FindSection("ScooterUtilsBookmarksDynamic"));
 
-	const auto HasFolderEntry = [](const FString &Folder, const TArray<FString> &Bookmarks, FName Entry)
+	const auto HasFolderEntry = [](const FString& Folder, const TArray<FString>& Bookmarks, FName Entry)
 	{
-		UContentBrowserFolderContext *Context = NewObject<UContentBrowserFolderContext>();
+		UContentBrowserFolderContext* Context = NewObject<UContentBrowserFolderContext>();
 		Context->SelectedPackagePaths = {Folder};
 		const FName MenuName("ScooterUtilsTest.FolderContextMenu");
-		UToolMenu *FolderMenu = UToolMenus::Get()->RegisterMenu(MenuName);
+		UToolMenu* FolderMenu = UToolMenus::Get()->RegisterMenu(MenuName);
 		FolderMenu->Context = FToolMenuContext(Context);
 		FScooterUtilsBookmarksMenu::AddFolderContextEntry(FolderMenu, Bookmarks);
 		const bool bHasEntry = FolderMenu->ContainsEntry(Entry);

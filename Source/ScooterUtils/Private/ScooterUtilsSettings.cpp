@@ -11,7 +11,7 @@
 #include "Interfaces/IPluginManager.h"
 #include "Misc/MessageDialog.h"
 
-UScooterUtilsSettings::UScooterUtilsSettings(const FObjectInitializer &ObjectInitializer) : Super(ObjectInitializer)
+UScooterUtilsSettings::UScooterUtilsSettings(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
 {
 	bOverrideUEApplicationScale = false;
 	ApplicationScale = 1.0f;
@@ -29,7 +29,7 @@ UScooterUtilsSettings::UScooterUtilsSettings(const FObjectInitializer &ObjectIni
 	bShowToolbarButton = true;
 }
 
-bool UScooterUtilsSettings::RenameConfigKey(const FString &Filename, const FString &Section, const FString &OldKey, const FString &NewKey)
+bool UScooterUtilsSettings::RenameConfigKey(const FString& Filename, const FString& Section, const FString& OldKey, const FString& NewKey)
 {
 	FString Value;
 	if (!GConfig->GetString(*Section, *OldKey, Value, Filename))
@@ -71,7 +71,7 @@ void UScooterUtilsSettings::PostInitProperties()
 
 #if WITH_EDITOR
 
-void UScooterUtilsSettings::PostEditChangeProperty(struct FPropertyChangedEvent &PropertyChangedEvent)
+void UScooterUtilsSettings::PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent)
 {
 	Super::PostEditChangeProperty(PropertyChangedEvent);
 
@@ -160,7 +160,7 @@ void UScooterUtilsSettings::UpdateMaxFPS()
 
 void UScooterUtilsSettings::UpdateViewportFPS()
 {
-	if (FCommonViewportClient *Viewport = ScooterUtilsStartupCommands::GetTargetViewport())
+	if (FCommonViewportClient* Viewport = ScooterUtilsStartupCommands::GetTargetViewport())
 	{
 		ScooterUtilsStartupCommands::SetStatShown(ScooterUtilsStartupCommands::GetTargetWorld(), Viewport, TEXT("FPS"), bShowViewportFPS);
 	}

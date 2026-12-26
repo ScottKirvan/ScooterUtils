@@ -29,7 +29,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogScooterUtilsSettingsTransfer, Log, All);
 namespace
 {
 	const FName SettingsTransferMenuOwner("ScooterUtilsSettingsTransfer");
-	const TCHAR *FileTypes = TEXT("ScooterUtils settings (*.json)|*.json");
+	const TCHAR* FileTypes = TEXT("ScooterUtils settings (*.json)|*.json");
 
 	enum class EImportChoice : uint8
 	{
@@ -38,18 +38,18 @@ namespace
 		WithoutCommands
 	};
 
-	const void *GetParentWindowHandle()
+	const void* GetParentWindowHandle()
 	{
 		return FSlateApplication::Get().FindBestParentWindowHandleForDialogs(nullptr);
 	}
 
-	void ShowError(const FText &Message)
+	void ShowError(const FText& Message)
 	{
 		UE_LOG(LogScooterUtilsSettingsTransfer, Error, TEXT("%s"), *Message.ToString());
 		FMessageDialog::Open(EAppMsgType::Ok, Message);
 	}
 
-	void ShowSuccess(const FText &Message)
+	void ShowSuccess(const FText& Message)
 	{
 		UE_LOG(LogScooterUtilsSettingsTransfer, Log, TEXT("%s"), *Message.ToString());
 		FNotificationInfo Info(Message);
@@ -57,13 +57,13 @@ namespace
 		FSlateNotificationManager::Get().AddNotification(Info);
 	}
 
-	EImportChoice AskAboutCommands(const TArray<ScooterUtilsSettingsTransfer::FConfirmation> &Confirmations)
+	EImportChoice AskAboutCommands(const TArray<ScooterUtilsSettingsTransfer::FConfirmation>& Confirmations)
 	{
 		TArray<FString> Lines;
-		for (const ScooterUtilsSettingsTransfer::FConfirmation &Confirmation : Confirmations)
+		for (const ScooterUtilsSettingsTransfer::FConfirmation& Confirmation : Confirmations)
 		{
 			Lines.Add(FString::Printf(TEXT("%s (%d):"), *Confirmation.DisplayName.ToString(), Confirmation.Lines.Num()));
-			for (const FString &Line : Confirmation.Lines)
+			for (const FString& Line : Confirmation.Lines)
 			{
 				Lines.Add(TEXT("    ") + Line);
 			}
@@ -78,7 +78,7 @@ namespace
 											   .SupportsMaximize(false)
 											   .SupportsMinimize(false);
 
-		const auto MakeButton = [&Choice, &Window](const FText &Label, EImportChoice ButtonChoice)
+		const auto MakeButton = [&Choice, &Window](const FText& Label, EImportChoice ButtonChoice)
 		{
 			return SNew(SButton)
 				.Text(Label)
@@ -90,6 +90,7 @@ namespace
 		};
 		const TSharedRef<SButton> CancelButton = MakeButton(LOCTEXT("Cancel", "Cancel"), EImportChoice::Cancel);
 
+		// clang-format off
 		Window->SetContent(
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().Padding(16.0f, 16.0f, 16.0f, 8.0f)
@@ -106,6 +107,7 @@ namespace
 				 + SHorizontalBox::Slot().AutoWidth()[MakeButton(LOCTEXT("ImportAll", "Import Everything"), EImportChoice::Everything)]
 				 + SHorizontalBox::Slot().AutoWidth().Padding(8.0f, 0.0f)[MakeButton(LOCTEXT("ImportWithout", "Import Without These"), EImportChoice::WithoutCommands)]
 				 + SHorizontalBox::Slot().AutoWidth()[CancelButton]]);
+		// clang-format on
 		Window->SetWidgetToFocusOnActivate(CancelButton);
 
 		FSlateApplication::Get().AddModalWindow(Window, FGlobalTabmanager::Get()->GetRootWindow());
@@ -116,7 +118,7 @@ namespace
 void FScooterUtilsSettingsTransferMenu::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(SettingsTransferMenuOwner);
-	FToolMenuSection &Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsSettingsTransfer", LOCTEXT("Section", "Export and Import"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	FToolMenuSection& Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsSettingsTransfer", LOCTEXT("Section", "Export and Import"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddMenuEntry(
 		"ExportScooterUtilsSettings",
 		LOCTEXT("Export", "Export Settings..."),
@@ -138,7 +140,7 @@ void FScooterUtilsSettingsTransferMenu::OnShutdownModule()
 
 void FScooterUtilsSettingsTransferMenu::ExportSettings()
 {
-	IDesktopPlatform *DesktopPlatform = FDesktopPlatformModule::Get();
+	IDesktopPlatform* DesktopPlatform = FDesktopPlatformModule::Get();
 	TArray<FString> Files;
 	if (!DesktopPlatform || !DesktopPlatform->SaveFileDialog(GetParentWindowHandle(), LOCTEXT("ExportTitle", "Export ScooterUtils Settings").ToString(), FPlatformProcess::UserDir(), TEXT("ScooterUtilsSettings.json"), FileTypes, EFileDialogFlags::None, Files) || Files.Num() == 0)
 	{
@@ -159,14 +161,14 @@ void FScooterUtilsSettingsTransferMenu::ImportSettings()
 {
 	using namespace ScooterUtilsSettingsTransfer;
 
-	IDesktopPlatform *DesktopPlatform = FDesktopPlatformModule::Get();
+	IDesktopPlatform* DesktopPlatform = FDesktopPlatformModule::Get();
 	TArray<FString> Files;
 	if (!DesktopPlatform || !DesktopPlatform->OpenFileDialog(GetParentWindowHandle(), LOCTEXT("ImportTitle", "Import ScooterUtils Settings").ToString(), FPlatformProcess::UserDir(), FString(), FileTypes, EFileDialogFlags::None, Files) || Files.Num() == 0)
 	{
 		return;
 	}
 
-	UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+	UScooterUtilsSettings* Settings = GetMutableDefault<UScooterUtilsSettings>();
 	const FText Path = FText::FromString(FPaths::ConvertRelativePathToFull(Files[0]));
 	FString Json;
 	if (!FFileHelper::LoadFileToString(Json, *Files[0]))
@@ -194,7 +196,7 @@ void FScooterUtilsSettingsTransferMenu::ImportSettings()
 		}
 		if (Choice == EImportChoice::WithoutCommands)
 		{
-			for (const FConfirmation &Confirmation : Confirmations)
+			for (const FConfirmation& Confirmation : Confirmations)
 			{
 				Skipped.Add(Confirmation.PropertyName);
 			}

@@ -14,14 +14,14 @@ namespace
 {
 	const FString TestSection = TEXT("ScooterUtilsAutomationTest");
 
-	EGlobalConfigResult SetString(const FString &Section, const FString &Key, const FString &Value, EGlobalConfigScope Scope, FString &OutReason)
+	EGlobalConfigResult SetString(const FString& Section, const FString& Key, const FString& Value, EGlobalConfigScope Scope, FString& OutReason)
 	{
 		FString OutSection, OutKey, OutValue;
 		EGlobalConfigScope OutScope;
 		return UScooterUtilsBPLibrary::SetGlobalConfigFileString(Section, Key, Value, Scope, OutSection, OutKey, OutValue, OutScope, OutReason);
 	}
 
-	FString GetString(const FString &Key, EGlobalConfigScope Scope, EGlobalConfigResult &OutResult)
+	FString GetString(const FString& Key, EGlobalConfigScope Scope, EGlobalConfigResult& OutResult)
 	{
 		FString OutSection, OutKey, OutReason;
 		EGlobalConfigScope OutScope;
@@ -69,9 +69,9 @@ namespace
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsGlobalConfigInputTest, "ScooterUtils.GlobalConfig.InvalidInput",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsGlobalConfigInputTest::RunTest(const FString &Parameters)
+bool FScooterUtilsGlobalConfigInputTest::RunTest(const FString& Parameters)
 {
 	FString Reason;
 	TestEqual("Blank section", SetString(TEXT("  "), TEXT("Key"), TEXT("1"), EGlobalConfigScope::Project, Reason), EGlobalConfigResult::InvalidInput);
@@ -88,9 +88,9 @@ bool FScooterUtilsGlobalConfigInputTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsGlobalConfigProjectTest, "ScooterUtils.GlobalConfig.ProjectScope",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsGlobalConfigProjectTest::RunTest(const FString &Parameters)
+bool FScooterUtilsGlobalConfigProjectTest::RunTest(const FString& Parameters)
 {
 	const FProjectConfigGuard Guard;
 	FString Reason;
@@ -112,9 +112,9 @@ bool FScooterUtilsGlobalConfigProjectTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsGlobalConfigUserTest, "ScooterUtils.GlobalConfig.UserScope",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsGlobalConfigUserTest::RunTest(const FString &Parameters)
+bool FScooterUtilsGlobalConfigUserTest::RunTest(const FString& Parameters)
 {
 	FString Reason;
 	TestEqual("Saved", SetString(TestSection, TEXT("Name"), TEXT("Some text"), EGlobalConfigScope::UserGlobal, Reason), EGlobalConfigResult::Success);

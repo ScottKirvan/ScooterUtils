@@ -31,23 +31,23 @@ namespace ScooterUtilsCopyToProjectMenu
 		return ISourceControlModule::Get().IsEnabled();
 	}
 
-	void SaveIfDuplicateWould(ScooterUtilsCopyToProject::FResult &Result)
+	void SaveIfDuplicateWould(ScooterUtilsCopyToProject::FResult& Result)
 	{
-		const TArray<UPackage *> Packages = Result.GetPackages();
+		const TArray<UPackage*> Packages = Result.GetPackages();
 		if (Packages.Num() == 0 || !SavesImmediately())
 		{
 			return;
 		}
 
-		TArray<UPackage *> Unsaved;
+		TArray<UPackage*> Unsaved;
 		FEditorFileUtils::PromptForCheckoutAndSave(Packages, /*bCheckDirty=*/false, /*bPromptToSave=*/false, &Unsaved);
-		for (const UPackage *Package : Unsaved)
+		for (const UPackage* Package : Unsaved)
 		{
 			Result.Warnings.Add(FText::Format(LOCTEXT("NotSaved", "{0} was copied, but could not be saved."), FText::FromName(Package->GetFName())));
 		}
 	}
 
-	void Report(const ScooterUtilsCopyToProject::FResult &Result, const FString &Folder)
+	void Report(const ScooterUtilsCopyToProject::FResult& Result, const FString& Folder)
 	{
 		const int32 NumProblems = Result.Failures.Num() + Result.Warnings.Num();
 		FNotificationInfo Info(FText::Format(LOCTEXT("Copied", "Copied {0} {0}|plural(one=asset,other=assets) to {1}"),
@@ -58,20 +58,20 @@ namespace ScooterUtilsCopyToProjectMenu
 		{
 			FMessageLog Log(MessageLogName);
 			Log.NewPage(LOCTEXT("LogPage", "Copy to Project"));
-			for (const FText &Failure : Result.Failures)
+			for (const FText& Failure : Result.Failures)
 			{
 				Log.Error(Failure);
 				UE_LOG(LogScooterUtilsCopyToProject, Error, TEXT("%s"), *Failure.ToString());
 			}
-			for (const FText &Warning : Result.Warnings)
+			for (const FText& Warning : Result.Warnings)
 			{
 				Log.Warning(Warning);
 				UE_LOG(LogScooterUtilsCopyToProject, Warning, TEXT("%s"), *Warning.ToString());
 			}
 
 			Info.SubText = NumProblems == 1
-							   ? (Result.Failures.Num() ? Result.Failures[0] : Result.Warnings[0])
-							   : FText::Format(LOCTEXT("Problems", "{0} problems. See the Message Log."), NumProblems);
+				? (Result.Failures.Num() ? Result.Failures[0] : Result.Warnings[0])
+				: FText::Format(LOCTEXT("Problems", "{0} problems. See the Message Log."), NumProblems);
 			Info.ExpireDuration = 15.0f;
 			Info.Hyperlink = FSimpleDelegate::CreateLambda([]()
 														   { FMessageLog(MessageLogName).Open(EMessageSeverity::Info, true); });
@@ -99,7 +99,8 @@ namespace ScooterUtilsCopyToProjectMenu
 		ScooterUtilsCopyToProject::FResult Result = ScooterUtilsCopyToProject::CopyAssets(
 			Assets, Folder, Dependencies, [&Folder](int32 NumAssets)
 			{ return FMessageDialog::Open(EAppMsgType::OkCancel, FScooterUtilsCopyToProjectMenu::GetConfirmationText(NumAssets, Folder, SavesImmediately()),
-										  LOCTEXT("ConfirmTitle", "Copy to Project with Dependencies")) == EAppReturnType::Ok; });
+										  LOCTEXT("ConfirmTitle", "Copy to Project with Dependencies"))
+				  == EAppReturnType::Ok; });
 		if (Result.bCancelled)
 		{
 			return;
@@ -107,10 +108,10 @@ namespace ScooterUtilsCopyToProjectMenu
 		SaveIfDuplicateWould(Result);
 		Report(Result, Folder);
 
-		TArray<UObject *> Copies;
-		for (const FAssetData &Asset : Assets)
+		TArray<UObject*> Copies;
+		for (const FAssetData& Asset : Assets)
 		{
-			if (UObject *Copy = Result.FindCopyOf(Asset.GetSoftObjectPath()))
+			if (UObject* Copy = Result.FindCopyOf(Asset.GetSoftObjectPath()))
 			{
 				Copies.Add(Copy);
 			}
@@ -123,17 +124,17 @@ namespace ScooterUtilsCopyToProjectMenu
 	}
 }
 
-FText FScooterUtilsCopyToProjectMenu::GetConfirmationText(int32 NumAssets, const FString &Folder, bool bSavesImmediately)
+FText FScooterUtilsCopyToProjectMenu::GetConfirmationText(int32 NumAssets, const FString& Folder, bool bSavesImmediately)
 {
 	const FText Question = FText::Format(LOCTEXT("Confirm", "With their dependencies, {0} assets will be copied to {1}."), NumAssets, FText::FromString(Folder));
 	return bSavesImmediately
-			   ? FText::Format(LOCTEXT("ConfirmSaved", "{0}\n\nRevision control is on, so the copies will be saved immediately."), Question)
-			   : Question;
+		? FText::Format(LOCTEXT("ConfirmSaved", "{0}\n\nRevision control is on, so the copies will be saved immediately."), Question)
+		: Question;
 }
 
-void FScooterUtilsCopyToProjectMenu::AddEntries(UToolMenu *Menu)
+void FScooterUtilsCopyToProjectMenu::AddEntries(UToolMenu* Menu)
 {
-	const UContentBrowserAssetContextMenuContext *Context = Menu->FindContext<UContentBrowserAssetContextMenuContext>();
+	const UContentBrowserAssetContextMenuContext* Context = Menu->FindContext<UContentBrowserAssetContextMenuContext>();
 	if (!Context)
 	{
 		return;
@@ -144,7 +145,7 @@ void FScooterUtilsCopyToProjectMenu::AddEntries(UToolMenu *Menu)
 		return;
 	}
 
-	FToolMenuSection &Section = Menu->FindOrAddSection("CommonAssetActions");
+	FToolMenuSection& Section = Menu->FindOrAddSection("CommonAssetActions");
 	const FSlateIcon Icon(FAppStyle::GetAppStyleSetName(), "GenericCommands.Duplicate");
 	Section.AddMenuEntry(
 		"ScooterUtilsCopyToProject",

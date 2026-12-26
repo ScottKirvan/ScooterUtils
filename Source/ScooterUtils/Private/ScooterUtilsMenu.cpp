@@ -26,10 +26,10 @@ class ScooterUtilsMenuCommands : public TCommands<ScooterUtilsMenuCommands>
 public:
 	ScooterUtilsMenuCommands()
 		: TCommands<ScooterUtilsMenuCommands>(
-			  TEXT("ScooterUtilsMenu"),				  // Context name for fast lookup
+			  TEXT("ScooterUtilsMenu"), // Context name for fast lookup
 			  FText::FromString("Scooter Utils"), // Context name for displaying
-			  NAME_None,							  // No parent context
-			  FAppStyle::GetAppStyleSetName()		  // Icon Style Set
+			  NAME_None, // No parent context
+			  FAppStyle::GetAppStyleSetName() // Icon Style Set
 		  )
 	{
 	}
@@ -37,10 +37,10 @@ public:
 	virtual void RegisterCommands() override
 	{
 		// Get the hotkey from settings
-		const UScooterUtilsSettings *Settings = GetDefault<UScooterUtilsSettings>();
+		const UScooterUtilsSettings* Settings = GetDefault<UScooterUtilsSettings>();
 		FInputChord RestartHotkey = Settings && Settings->bEnableRestartEditorHotkey
-										? Settings->RestartEditorHotkey
-										: FInputChord();
+			? Settings->RestartEditorHotkey
+			: FInputChord();
 
 		UI_COMMAND(MenuRestartEditor, "Restart Editor...", "Restart the editor, re-opening the current project. - ScooterUtils", EUserInterfaceActionType::Button, RestartHotkey);
 		UI_COMMAND(MenuShowExplorer, "Show Project in Explorer", "Find this project on disk. - ScooterUtils", EUserInterfaceActionType::Button, FInputChord());
@@ -53,7 +53,7 @@ public:
 
 void ScooterUtilsMenu::MapCommands()
 {
-	const auto &Commands = ScooterUtilsMenuCommands::Get();
+	const auto& Commands = ScooterUtilsMenuCommands::Get();
 
 	CommandList->MapAction(Commands.MenuRestartEditor, FExecuteAction::CreateSP(this, &ScooterUtilsMenu::MenuRestartEditor), FCanExecuteAction());
 	CommandList->MapAction(Commands.MenuShowExplorer, FExecuteAction::CreateSP(this, &ScooterUtilsMenu::MenuShowExplorer), FCanExecuteAction());
@@ -67,7 +67,7 @@ void ScooterUtilsMenu::OnStartupModule()
 	SettingsChangedHandle = GetMutableDefault<UScooterUtilsSettings>()->OnSettingChanged().AddRaw(this, &ScooterUtilsMenu::OnSettingsChanged);
 
 	// The level editor handles its own key presses; the main frame handles any key press no other window used.
-	FLevelEditorModule &LevelEditorModule = FModuleManager::LoadModuleChecked<FLevelEditorModule>("LevelEditor");
+	FLevelEditorModule& LevelEditorModule = FModuleManager::LoadModuleChecked<FLevelEditorModule>("LevelEditor");
 	LevelEditorModule.GetGlobalLevelEditorActions()->Append(CommandList.ToSharedRef());
 	IMainFrameModule::Get().GetMainFrameCommandBindings()->Append(CommandList.ToSharedRef());
 
@@ -90,9 +90,9 @@ void ScooterUtilsMenu::OnShutdownModule()
 
 void ScooterUtilsMenu::OnSettingsChanged(FName PropertyName)
 {
-	if (PropertyName != GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bEnableRestartEditorHotkey) &&
-		PropertyName != GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, RestartEditorHotkey) &&
-		PropertyName != GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bShowToolbarButton))
+	if (PropertyName != GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bEnableRestartEditorHotkey)
+		&& PropertyName != GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, RestartEditorHotkey)
+		&& PropertyName != GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bShowToolbarButton))
 	{
 		return;
 	}
@@ -103,25 +103,25 @@ void ScooterUtilsMenu::OnSettingsChanged(FName PropertyName)
 		return;
 	}
 
-	const UScooterUtilsSettings *Settings = GetDefault<UScooterUtilsSettings>();
+	const UScooterUtilsSettings* Settings = GetDefault<UScooterUtilsSettings>();
 	const FInputChord RestartHotkey = Settings->bEnableRestartEditorHotkey
-										  ? Settings->RestartEditorHotkey
-										  : FInputChord();
+		? Settings->RestartEditorHotkey
+		: FInputChord();
 	ScooterUtilsMenuCommands::Get().MenuRestartEditor->SetActiveChord(RestartHotkey, EMultipleKeyBindingIndex::Primary);
 }
 
 void ScooterUtilsMenu::UpdateToolbarButton()
 {
-	UToolMenus *ToolMenus = UToolMenus::Get();
+	UToolMenus* ToolMenus = UToolMenus::Get();
 	UToolMenus::UnregisterOwner(ToolbarOwner);
 
-	const UScooterUtilsSettings *Settings = GetDefault<UScooterUtilsSettings>();
+	const UScooterUtilsSettings* Settings = GetDefault<UScooterUtilsSettings>();
 	if (Settings->bShowToolbarButton)
 	{
 		FToolMenuOwnerScoped Owner(ToolbarOwner);
-		if (UToolMenu *ToolbarMenu = ToolMenus->ExtendMenu("LevelEditor.LevelEditorToolBar.PlayToolBar"))
+		if (UToolMenu* ToolbarMenu = ToolMenus->ExtendMenu("LevelEditor.LevelEditorToolBar.PlayToolBar"))
 		{
-			FToolMenuSection &Section = ToolbarMenu->FindOrAddSection("ScooterUtils", FText::FromString("Scooter Utils"));
+			FToolMenuSection& Section = ToolbarMenu->FindOrAddSection("ScooterUtils", FText::FromString("Scooter Utils"));
 			Section.AddEntry(FToolMenuEntry::InitComboButton(
 				"ScooterUtilsCombo",
 				FUIAction(),
@@ -137,15 +137,15 @@ void ScooterUtilsMenu::UpdateToolbarButton()
 
 void ScooterUtilsMenu::RegisterMenus()
 {
-	const ScooterUtilsMenuCommands &Commands = ScooterUtilsMenuCommands::Get();
+	const ScooterUtilsMenuCommands& Commands = ScooterUtilsMenuCommands::Get();
 	FToolMenuOwnerScoped Owner(MenuOwner);
 
-	UToolMenu *Menu = UToolMenus::Get()->RegisterMenu(MenuName);
-	FToolMenuSection &Actions = Menu->AddSection("ScooterUtilsActions", LOCTEXT("ActionsSection", "Actions"));
+	UToolMenu* Menu = UToolMenus::Get()->RegisterMenu(MenuName);
+	FToolMenuSection& Actions = Menu->AddSection("ScooterUtilsActions", LOCTEXT("ActionsSection", "Actions"));
 	Actions.AddMenuEntryWithCommandList(Commands.MenuRestartEditor, CommandList);
 	Actions.AddMenuEntryWithCommandList(Commands.MenuShowExplorer, CommandList);
 
-	FToolMenuSection &Settings = Menu->AddSection("ScooterUtilsSettings", LOCTEXT("SettingsSection", "Settings"));
+	FToolMenuSection& Settings = Menu->AddSection("ScooterUtilsSettings", LOCTEXT("SettingsSection", "Settings"));
 	Settings.AddMenuEntry(
 		"OpenPluginSettings",
 		LOCTEXT("OpenPluginSettings", "Scooter Utils Settings..."),
@@ -161,8 +161,8 @@ void ScooterUtilsMenu::RegisterMenus()
 		FUIAction(FExecuteAction::CreateStatic(&ScooterUtilsAbout::Show)));
 
 	// Every editor window's File menu inherits from this one.
-	UToolMenu *FileMenu = UToolMenus::Get()->ExtendMenu("MainFrame.MainMenu.File");
-	FToolMenuSection &FileSection = FileMenu->AddSection("ScooterUtils", LOCTEXT("FileMenuSection", "Scooter Utils"), FToolMenuInsert("FileSave", EToolMenuInsertType::After));
+	UToolMenu* FileMenu = UToolMenus::Get()->ExtendMenu("MainFrame.MainMenu.File");
+	FToolMenuSection& FileSection = FileMenu->AddSection("ScooterUtils", LOCTEXT("FileMenuSection", "Scooter Utils"), FToolMenuInsert("FileSave", EToolMenuInsertType::After));
 	FileSection.AddMenuEntryWithCommandList(Commands.MenuRestartEditor, CommandList);
 	FileSection.AddMenuEntryWithCommandList(Commands.MenuShowExplorer, CommandList);
 	FileSection.AddSubMenu(

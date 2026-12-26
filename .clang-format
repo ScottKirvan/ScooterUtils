@@ -1,0 +1,21 @@
+# Unreal's style (Type* Name, tabs, braces on their own line). ColumnLimit 0 leaves line breaks alone, which keeps Slate code readable.
+Language: Cpp
+BasedOnStyle: LLVM
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBraces: Allman
+ColumnLimit: 0
+IndentWidth: 4
+TabWidth: 4
+UseTab: Always
+PointerAlignment: Left
+SortIncludes: Never
+IncludeBlocks: Preserve
+NamespaceIndentation: All
+FixNamespaceComments: false
+ReflowComments: false
+BreakBeforeBinaryOperators: NonAssignment
+AlignOperands: DontAlign
+AlignTrailingComments: false

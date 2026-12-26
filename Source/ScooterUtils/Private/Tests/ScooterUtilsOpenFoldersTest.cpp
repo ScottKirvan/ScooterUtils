@@ -10,12 +10,12 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsFolderPathsTest, "ScooterUtils.OpenFolders.Paths",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsFolderPathsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsFolderPathsTest::RunTest(const FString& Parameters)
 {
 	TMap<FName, FString> Paths;
-	for (const FScooterUtilsFolder &Folder : FScooterUtilsOpenFolders::GetFolders())
+	for (const FScooterUtilsFolder& Folder : FScooterUtilsOpenFolders::GetFolders())
 	{
 		TestFalse(Folder.Name.ToString() + " is absolute", FPaths::IsRelative(Folder.Path));
 		Paths.Add(Folder.Name, Folder.Path);
@@ -31,21 +31,21 @@ bool FScooterUtilsFolderPathsTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsLogFileTest, "ScooterUtils.OpenFolders.LogFile",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsLogFileTest::RunTest(const FString &Parameters)
+bool FScooterUtilsLogFileTest::RunTest(const FString& Parameters)
 {
 	return TestTrue("This session's log file exists", IFileManager::Get().FileExists(*FScooterUtilsOpenFolders::GetLogFile()));
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsOpenMenuTest, "ScooterUtils.OpenFolders.Menu",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsOpenMenuTest::RunTest(const FString &Parameters)
+bool FScooterUtilsOpenMenuTest::RunTest(const FString& Parameters)
 {
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Open Folder is in the menu", Menu->ContainsEntry("OpenFolder"));
-	UToolMenu *SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "OpenFolder");
+	UToolMenu* SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "OpenFolder");
 	TestTrue("Open Folder lists the folders", SubMenu && SubMenu->ContainsEntry("OpenLogsFolder"));
 	TestTrue("Open Log File is in the menu", Menu->ContainsEntry("OpenLogFile"));
 	TestTrue("The documentation link is in the menu", Menu->ContainsEntry("OpenUserDocs"));

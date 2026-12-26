@@ -81,6 +81,8 @@ read the `Test Completed` lines in the log. Things learned the hard way:
 
 - Engines on the workstation: UE 5.4–5.9 under `C:\bin\Epic Games\UE_5.x`. The host project is
   `ScooterUtils_base`, with this repo checked out at `Plugins/ScooterUtils`.
+- C++ code is formatted with clang-format and the repo's `.clang-format`. A copy comes with Visual Studio, in
+  `VC\Tools\Llvm\bin`. Put `// clang-format off` around code it joins into one very long line.
 - `.github/scripts/package-plugin.ps1 -Engine 5.8` packages the plugin, and `-Install` puts it in the engine.
 - `RunUAT BuildPlugin` needs a short `-Package` path (e.g. `D:\sub\<name>`); deep paths exceed
   Windows' 260-character limit and fail with `OtherCompilationError`.

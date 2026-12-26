@@ -18,7 +18,7 @@ public:
 class FScooterUtilsModule : public IModuleInterface
 {
 public:
-	static constexpr const TCHAR *SettingsSectionName = TEXT("sk_UE_Utils");
+	static constexpr const TCHAR* SettingsSectionName = TEXT("sk_UE_Utils");
 
 	/** IModuleInterface implementation */
 	virtual void StartupModule() override;
@@ -26,7 +26,7 @@ public:
 
 	virtual void AddModuleListeners();
 
-	static inline FScooterUtilsModule &Get()
+	static inline FScooterUtilsModule& Get()
 	{
 		return FModuleManager::LoadModuleChecked<FScooterUtilsModule>("ScooterUtils");
 	}

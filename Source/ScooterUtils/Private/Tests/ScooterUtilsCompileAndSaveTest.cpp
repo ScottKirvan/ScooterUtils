@@ -31,21 +31,21 @@ namespace
 	// Before UE 5.6 the editor can't save to /Temp.
 	const FString TestRoot(TEXT("/ScooterUtilsTests/"));
 
-	UBlueprint *CreateTestBlueprint(const TCHAR *Name)
+	UBlueprint* CreateTestBlueprint(const TCHAR* Name)
 	{
-		UPackage *Package = CreatePackage(*(TestRoot + Name));
+		UPackage* Package = CreatePackage(*(TestRoot + Name));
 		return FKismetEditorUtilities::CreateBlueprint(AActor::StaticClass(), Package, Name, BPTYPE_Normal);
 	}
 
 	/** Makes the construction script call a function that doesn't exist. */
-	void BreakBlueprint(UBlueprint *Blueprint)
+	void BreakBlueprint(UBlueprint* Blueprint)
 	{
-		UEdGraph *Graph = FBlueprintEditorUtils::FindUserConstructionScript(Blueprint);
-		TArray<UK2Node_FunctionEntry *> Entries;
+		UEdGraph* Graph = FBlueprintEditorUtils::FindUserConstructionScript(Blueprint);
+		TArray<UK2Node_FunctionEntry*> Entries;
 		Graph->GetNodesOfClass(Entries);
 
 		FGraphNodeCreator<UK2Node_CallFunction> Creator(*Graph);
-		UK2Node_CallFunction *Call = Creator.CreateNode();
+		UK2Node_CallFunction* Call = Creator.CreateNode();
 		Call->SetFromFunction(AActor::StaticClass()->FindFunctionByName(TEXT("K2_DestroyActor")));
 		Creator.Finalize();
 		Entries[0]->FindPinChecked(UEdGraphSchema_K2::PN_Then)->MakeLinkTo(Call->GetExecPin());
@@ -55,9 +55,9 @@ namespace
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsCompileAndSaveTest, "ScooterUtils.CompileAndSave.OnlySavesWhenCompiled",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
+bool FScooterUtilsCompileAndSaveTest::RunTest(const FString& Parameters)
 {
 	const FScooterUtilsLayoutGuard LayoutGuard;
 
@@ -66,10 +66,10 @@ bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
 
 	// Stays mounted, because the engine validates saved assets a frame later.
 	FPackageName::RegisterMountPoint(TestRoot, FPaths::ProjectSavedDir() / TEXT("ScooterUtilsTests/"));
-	UBlueprint *Blueprint = CreateTestBlueprint(TEXT("BP_CompileAndSave"));
-	UPackage *Package = Blueprint->GetOutermost();
+	UBlueprint* Blueprint = CreateTestBlueprint(TEXT("BP_CompileAndSave"));
+	UPackage* Package = Blueprint->GetOutermost();
 	const FString Filename = FPackageName::LongPackageNameToFilename(Package->GetName(), FPackageName::GetAssetPackageExtension());
-	UAssetEditorSubsystem *AssetEditors = GEditor->GetEditorSubsystem<UAssetEditorSubsystem>();
+	UAssetEditorSubsystem* AssetEditors = GEditor->GetEditorSubsystem<UAssetEditorSubsystem>();
 	ON_SCOPE_EXIT
 	{
 		AssetEditors->CloseAllEditorsForAsset(Blueprint);
@@ -78,7 +78,7 @@ bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
 	};
 
 	AssetEditors->OpenEditorForAsset(Blueprint);
-	FBlueprintEditor *Editor = static_cast<FBlueprintEditor *>(AssetEditors->FindEditorForAsset(Blueprint, true));
+	FBlueprintEditor* Editor = static_cast<FBlueprintEditor*>(AssetEditors->FindEditorForAsset(Blueprint, true));
 	if (!TestNotNull("The Blueprint editor opened", Editor))
 	{
 		return false;
@@ -100,11 +100,11 @@ bool FScooterUtilsCompileAndSaveTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsSaveFailedTest, "ScooterUtils.CompileAndSave.ReportsFailedSave",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsSaveFailedTest::RunTest(const FString &Parameters)
+bool FScooterUtilsSaveFailedTest::RunTest(const FString& Parameters)
 {
-	UBlueprint *Blueprint = CreateTestBlueprint(TEXT("BP_FailedSave"));
+	UBlueprint* Blueprint = CreateTestBlueprint(TEXT("BP_FailedSave"));
 	Blueprint->GetOutermost()->SetDirtyFlag(true);
 	const EScooterUtilsCompileAndSaveResult Result = FScooterUtilsCompileAndSave::CompileAndSave(
 		*Blueprint,
@@ -116,9 +116,9 @@ bool FScooterUtilsSaveFailedTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsCompileAndSaveHotkeyTest, "ScooterUtils.CompileAndSave.Hotkey",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsCompileAndSaveHotkeyTest::RunTest(const FString &Parameters)
+bool FScooterUtilsCompileAndSaveHotkeyTest::RunTest(const FString& Parameters)
 {
 	const TSharedPtr<FUICommandInfo> Command = FInputBindingManager::Get().FindCommandInContext("ScooterUtilsBlueprint", "CompileAndSave");
 	if (!TestTrue("The command is registered", Command.IsValid()))
@@ -127,17 +127,17 @@ bool FScooterUtilsCompileAndSaveHotkeyTest::RunTest(const FString &Parameters)
 	}
 	TestNotNull("The command works in every window", IMainFrameModule::Get().GetMainFrameCommandBindings()->GetActionForCommand(Command));
 
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("The command is in the menu", Menu->ContainsEntry("CompileAndSave"));
 
 	const FInputChord DefaultChord(EModifierKey::Control | EModifierKey::Shift | EModifierKey::Alt, EKeys::F7);
 	TArray<TSharedPtr<FBindingContext>> Contexts;
 	FInputBindingManager::Get().GetKnownInputContexts(Contexts);
-	for (const TSharedPtr<FBindingContext> &Context : Contexts)
+	for (const TSharedPtr<FBindingContext>& Context : Contexts)
 	{
 		TArray<TSharedPtr<FUICommandInfo>> Commands;
 		FInputBindingManager::Get().GetCommandInfosFromContext(Context->GetContextName(), Commands);
-		for (const TSharedPtr<FUICommandInfo> &Other : Commands)
+		for (const TSharedPtr<FUICommandInfo>& Other : Commands)
 		{
 			if (Other != Command && (Other->GetDefaultChord(EMultipleKeyBindingIndex::Primary) == DefaultChord || Other->GetDefaultChord(EMultipleKeyBindingIndex::Secondary) == DefaultChord))
 			{

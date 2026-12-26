@@ -26,7 +26,7 @@ namespace
 	}
 }
 
-UWorld *ScooterUtilsStartupCommands::GetTargetWorld()
+UWorld* ScooterUtilsStartupCommands::GetTargetWorld()
 {
 	if (!GEditor)
 	{
@@ -36,7 +36,7 @@ UWorld *ScooterUtilsStartupCommands::GetTargetWorld()
 }
 
 // Same choice the editor makes for a stat command typed in the console.
-FCommonViewportClient *ScooterUtilsStartupCommands::GetTargetViewport()
+FCommonViewportClient* ScooterUtilsStartupCommands::GetTargetViewport()
 {
 	if (!GEditor)
 	{
@@ -54,7 +54,7 @@ FCommonViewportClient *ScooterUtilsStartupCommands::GetTargetViewport()
 	{
 		return GCurrentLevelEditingViewportClient;
 	}
-	for (FLevelEditorViewportClient *Client : GEditor->GetLevelViewportClients())
+	for (FLevelEditorViewportClient* Client : GEditor->GetLevelViewportClients())
 	{
 		if (Client && Client->IsLevelEditorClient())
 		{
@@ -64,9 +64,9 @@ FCommonViewportClient *ScooterUtilsStartupCommands::GetTargetViewport()
 	return nullptr;
 }
 
-FString ScooterUtilsStartupCommands::GetStatName(const FString &Command)
+FString ScooterUtilsStartupCommands::GetStatName(const FString& Command)
 {
-	const TCHAR *Stream = *Command;
+	const TCHAR* Stream = *Command;
 	FString StatName;
 	if (FParse::Command(&Stream, TEXT("stat")))
 	{
@@ -76,22 +76,22 @@ FString ScooterUtilsStartupCommands::GetStatName(const FString &Command)
 	return StatName;
 }
 
-bool ScooterUtilsStartupCommands::ClosesEditor(const FString &Command)
+bool ScooterUtilsStartupCommands::ClosesEditor(const FString& Command)
 {
-	const TCHAR *Stream = *Command;
+	const TCHAR* Stream = *Command;
 	return FParse::Command(&Stream, TEXT("quit")) || FParse::Command(&Stream, TEXT("exit")) || FParse::Command(&Stream, TEXT("quit_editor"));
 }
 
-bool ScooterUtilsStartupCommands::IsStatShown(FCommonViewportClient *Viewport, const FString &StatName)
+bool ScooterUtilsStartupCommands::IsStatShown(FCommonViewportClient* Viewport, const FString& StatName)
 {
-	TGuardValue<FCommonViewportClient *> StatViewport(GStatProcessingViewportClient, Viewport);
+	TGuardValue<FCommonViewportClient*> StatViewport(GStatProcessingViewportClient, Viewport);
 	bool bShownHere = false;
 	bool bShownElsewhere = false;
 	FCoreDelegates::StatCheckEnabled.Broadcast(*StatName, bShownHere, bShownElsewhere);
 	return bShownHere;
 }
 
-void ScooterUtilsStartupCommands::SetStatShown(UWorld *World, FCommonViewportClient *Viewport, const FString &StatName, bool bShow)
+void ScooterUtilsStartupCommands::SetStatShown(UWorld* World, FCommonViewportClient* Viewport, const FString& StatName, bool bShow)
 {
 	if (bShow)
 	{
@@ -109,10 +109,10 @@ void ScooterUtilsStartupCommands::SetStatShown(UWorld *World, FCommonViewportCli
 	}
 }
 
-TArray<FString> ScooterUtilsStartupCommands::Run(const TArray<FString> &Commands, UWorld *World, FCommonViewportClient *Viewport)
+TArray<FString> ScooterUtilsStartupCommands::Run(const TArray<FString>& Commands, UWorld* World, FCommonViewportClient* Viewport)
 {
 	TArray<FString> Ran;
-	for (const FString &Entry : Commands)
+	for (const FString& Entry : Commands)
 	{
 		const FString Command = Entry.TrimStartAndEnd();
 		if (Command.IsEmpty())
@@ -147,7 +147,7 @@ TArray<FString> ScooterUtilsStartupCommands::Run(const TArray<FString> &Commands
 		else
 		{
 			UE_LOG(LogScooterUtilsStartupCommands, Log, TEXT("Running '%s'"), *Command);
-			const TCHAR *Arguments = *Command;
+			const TCHAR* Arguments = *Command;
 			FParse::Command(&Arguments, TEXT("stat"));
 			GEngine->ExecEngineStat(World, Viewport, Arguments);
 		}
@@ -181,7 +181,7 @@ void FScooterUtilsStartupCommands::OnStartupModule()
 	EndFrameHandle = FCoreDelegates::OnEndFrame.AddSP(this, &FScooterUtilsStartupCommands::OnEndFrame);
 
 	FToolMenuOwnerScoped Owner(StartupCommandsMenuOwner);
-	FToolMenuSection &Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsStartupCommands", LOCTEXT("Section", "Console"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	FToolMenuSection& Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsStartupCommands", LOCTEXT("Section", "Console"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddMenuEntry(
 		"RunStartupCommands",
 		LOCTEXT("RunNow", "Run Startup Console Commands"),
@@ -201,11 +201,11 @@ void FScooterUtilsStartupCommands::OnEndFrame()
 	if (Gate.Tick(ScooterUtilsStartupCommands::GetTargetWorld() != nullptr, ScooterUtilsStartupCommands::GetTargetViewport() != nullptr, FPlatformTime::Seconds()))
 	{
 		FCoreDelegates::OnEndFrame.Remove(EndFrameHandle);
-		UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+		UScooterUtilsSettings* Settings = GetMutableDefault<UScooterUtilsSettings>();
 		if (Settings->GetShowViewportFPS())
 		{
 			Settings->UpdateViewportFPS();
-			FCommonViewportClient *Viewport = ScooterUtilsStartupCommands::GetTargetViewport();
+			FCommonViewportClient* Viewport = ScooterUtilsStartupCommands::GetTargetViewport();
 			UE_LOG(LogScooterUtilsStartupCommands, Log, TEXT("Show Viewport FPS: %s"), Viewport && ScooterUtilsStartupCommands::IsStatShown(Viewport, TEXT("FPS")) ? TEXT("on") : TEXT("no viewport is open to show it in"));
 		}
 		if (bRunCommands)

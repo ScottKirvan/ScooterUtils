@@ -25,7 +25,7 @@ namespace
 
 	FInputChord GetCompileAndSaveChord()
 	{
-		const UScooterUtilsSettings *Settings = GetDefault<UScooterUtilsSettings>();
+		const UScooterUtilsSettings* Settings = GetDefault<UScooterUtilsSettings>();
 		return Settings->bEnableCompileAndSaveHotkey ? Settings->CompileAndSaveHotkey : FInputChord();
 	}
 }
@@ -50,7 +50,7 @@ public:
 	TSharedPtr<FUICommandInfo> CompileAndSave;
 };
 
-EScooterUtilsCompileAndSaveResult FScooterUtilsCompileAndSave::CompileAndSave(const UBlueprint &Blueprint, TFunctionRef<void()> Compile, TFunctionRef<void()> Save)
+EScooterUtilsCompileAndSaveResult FScooterUtilsCompileAndSave::CompileAndSave(const UBlueprint& Blueprint, TFunctionRef<void()> Compile, TFunctionRef<void()> Save)
 {
 	Compile();
 	if (!Blueprint.IsUpToDate())
@@ -62,7 +62,7 @@ EScooterUtilsCompileAndSaveResult FScooterUtilsCompileAndSave::CompileAndSave(co
 	return Blueprint.GetOutermost()->IsDirty() ? EScooterUtilsCompileAndSaveResult::SaveFailed : EScooterUtilsCompileAndSaveResult::Saved;
 }
 
-EScooterUtilsCompileAndSaveResult FScooterUtilsCompileAndSave::CompileAndSave(FBlueprintEditor &Editor)
+EScooterUtilsCompileAndSaveResult FScooterUtilsCompileAndSave::CompileAndSave(FBlueprintEditor& Editor)
 {
 	return CompileAndSave(
 		*Editor.GetBlueprintObj(),
@@ -79,9 +79,9 @@ EScooterUtilsCompileAndSaveResult FScooterUtilsCompileAndSave::CompileAndSave(FB
 		});
 }
 
-FBlueprintEditor *FScooterUtilsCompileAndSave::FindActiveEditor()
+FBlueprintEditor* FScooterUtilsCompileAndSave::FindActiveEditor()
 {
-	UAssetEditorSubsystem *AssetEditors = GEditor ? GEditor->GetEditorSubsystem<UAssetEditorSubsystem>() : nullptr;
+	UAssetEditorSubsystem* AssetEditors = GEditor ? GEditor->GetEditorSubsystem<UAssetEditorSubsystem>() : nullptr;
 	if (!AssetEditors)
 	{
 		return nullptr;
@@ -91,14 +91,14 @@ FBlueprintEditor *FScooterUtilsCompileAndSave::FindActiveEditor()
 	const TSharedPtr<FTabManager> ActiveTabManager = ActiveTab.IsValid() ? ActiveTab->GetTabManagerPtr() : nullptr;
 	const TSharedPtr<SWindow> ActiveWindow = FSlateApplication::Get().GetActiveTopLevelRegularWindow();
 
-	FBlueprintEditor *InActiveWindow = nullptr;
-	for (UObject *Asset : AssetEditors->GetAllEditedAssets())
+	FBlueprintEditor* InActiveWindow = nullptr;
+	for (UObject* Asset : AssetEditors->GetAllEditedAssets())
 	{
 		if (!Cast<UBlueprint>(Asset))
 		{
 			continue;
 		}
-		FAssetEditorToolkit *Toolkit = static_cast<FAssetEditorToolkit *>(AssetEditors->FindEditorForAsset(Asset, false));
+		FAssetEditorToolkit* Toolkit = static_cast<FAssetEditorToolkit*>(AssetEditors->FindEditorForAsset(Asset, false));
 		if (!Toolkit || !Toolkit->IsBlueprintEditor())
 		{
 			continue;
@@ -111,7 +111,7 @@ FBlueprintEditor *FScooterUtilsCompileAndSave::FindActiveEditor()
 			continue;
 		}
 
-		FBlueprintEditor *Editor = static_cast<FBlueprintEditor *>(Toolkit);
+		FBlueprintEditor* Editor = static_cast<FBlueprintEditor*>(Toolkit);
 		if (TabManager == ActiveTabManager)
 		{
 			return Editor;
@@ -126,13 +126,13 @@ FBlueprintEditor *FScooterUtilsCompileAndSave::FindActiveEditor()
 
 bool FScooterUtilsCompileAndSave::CanExecute()
 {
-	const FBlueprintEditor *Editor = FindActiveEditor();
+	const FBlueprintEditor* Editor = FindActiveEditor();
 	return Editor && Editor->IsCompilingEnabled();
 }
 
 void FScooterUtilsCompileAndSave::Execute()
 {
-	FBlueprintEditor *Editor = FindActiveEditor();
+	FBlueprintEditor* Editor = FindActiveEditor();
 	if (!Editor)
 	{
 		return;
@@ -167,8 +167,8 @@ void FScooterUtilsCompileAndSave::OnStartupModule()
 	GetMutableDefault<UScooterUtilsSettings>()->OnSettingChanged().AddSP(this, &FScooterUtilsCompileAndSave::OnSettingsChanged);
 
 	FToolMenuOwnerScoped Owner(CompileAndSaveOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->FindOrAddSection("ScooterUtilsTools", LOCTEXT("ToolsSection", "Tools"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->FindOrAddSection("ScooterUtilsTools", LOCTEXT("ToolsSection", "Tools"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddMenuEntryWithCommandList(Command, CommandList);
 }
 
@@ -180,8 +180,8 @@ void FScooterUtilsCompileAndSave::OnShutdownModule()
 
 void FScooterUtilsCompileAndSave::OnSettingsChanged(FName PropertyName)
 {
-	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bEnableCompileAndSaveHotkey) ||
-		PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, CompileAndSaveHotkey))
+	if (PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, bEnableCompileAndSaveHotkey)
+		|| PropertyName == GET_MEMBER_NAME_CHECKED(UScooterUtilsSettings, CompileAndSaveHotkey))
 	{
 		FScooterUtilsBlueprintCommands::Get().CompileAndSave->SetActiveChord(GetCompileAndSaveChord(), EMultipleKeyBindingIndex::Primary);
 	}

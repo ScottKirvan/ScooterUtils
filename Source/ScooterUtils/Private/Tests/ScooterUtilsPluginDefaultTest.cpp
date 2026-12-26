@@ -13,12 +13,12 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsPluginDefaultReadTest, "ScooterUtils.PluginDefault.MatchesEngine",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsPluginDefaultReadTest::RunTest(const FString &Parameters)
+bool FScooterUtilsPluginDefaultReadTest::RunTest(const FString& Parameters)
 {
 	int32 Checked = 0;
-	for (const TSharedRef<IPlugin> &Plugin : IPluginManager::Get().GetDiscoveredPlugins())
+	for (const TSharedRef<IPlugin>& Plugin : IPluginManager::Get().GetDiscoveredPlugins())
 	{
 		if (Plugin->GetLoadedFrom() == EPluginLoadedFrom::Engine && Plugin->GetDescriptor().EnabledByDefault == EPluginEnabledByDefault::Unspecified)
 		{
@@ -41,9 +41,9 @@ bool FScooterUtilsPluginDefaultReadTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsPluginDefaultWriteTest, "ScooterUtils.PluginDefault.Write",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsPluginDefaultWriteTest::RunTest(const FString &Parameters)
+bool FScooterUtilsPluginDefaultWriteTest::RunTest(const FString& Parameters)
 {
 	const FString Path = FPaths::CreateTempFilename(*FPaths::ProjectIntermediateDir(), TEXT("ScooterUtilsTest"), TEXT(".uplugin"));
 	auto GetContents = [&Path]()
@@ -61,7 +61,7 @@ bool FScooterUtilsPluginDefaultWriteTest::RunTest(const FString &Parameters)
 	TestTrue("Turned on", ScooterUtilsPluginDefault::Write(Path, true, Error));
 	TestTrue("The new value is saved", GetContents().Contains(TEXT("\"EnabledByDefault\": true")));
 
-	IPlatformFile &PlatformFile = FPlatformFileManager::Get().GetPlatformFile();
+	IPlatformFile& PlatformFile = FPlatformFileManager::Get().GetPlatformFile();
 	PlatformFile.SetReadOnly(*Path, true);
 	TestFalse("A read-only file fails", ScooterUtilsPluginDefault::Write(Path, false, Error));
 	TestTrue("and says why", Error.ToString().Contains(TEXT("read-only")));

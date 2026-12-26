@@ -50,13 +50,13 @@ void FScooterUtilsModule::StartupModule()
 	{
 		FScooterUtilsStyle::Initialize();
 
-		FPropertyEditorModule &PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
+		FPropertyEditorModule& PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
 		PropertyModule.RegisterCustomClassLayout(
 			UScooterUtilsSettings::StaticClass()->GetFName(),
 			FOnGetDetailCustomizationInstance::CreateStatic(&FScooterUtilsSettingsCustomization::MakeInstance));
 	}
 
-	ISettingsModule *SettingsModule = FModuleManager::GetModulePtr<ISettingsModule>("Settings");
+	ISettingsModule* SettingsModule = FModuleManager::GetModulePtr<ISettingsModule>("Settings");
 
 	if (SettingsModule != nullptr)
 	{
@@ -112,12 +112,12 @@ void FScooterUtilsModule::ShutdownModule()
 
 	FScooterUtilsStyle::Shutdown();
 
-	if (FPropertyEditorModule *PropertyModule = FModuleManager::GetModulePtr<FPropertyEditorModule>("PropertyEditor"))
+	if (FPropertyEditorModule* PropertyModule = FModuleManager::GetModulePtr<FPropertyEditorModule>("PropertyEditor"))
 	{
 		PropertyModule->UnregisterCustomClassLayout(UScooterUtilsSettings::StaticClass()->GetFName());
 	}
 
-	ISettingsModule *SettingsModule = FModuleManager::GetModulePtr<ISettingsModule>("Settings");
+	ISettingsModule* SettingsModule = FModuleManager::GetModulePtr<ISettingsModule>("Settings");
 
 	if (SettingsModule != nullptr)
 	{
@@ -128,7 +128,7 @@ void FScooterUtilsModule::ShutdownModule()
 void FScooterUtilsModule::StartListeners()
 {
 	AddModuleListeners();
-	for (const TSharedRef<IScooterUtilsModuleListenerInterface> &Listener : ModuleListeners)
+	for (const TSharedRef<IScooterUtilsModuleListenerInterface>& Listener : ModuleListeners)
 	{
 		Listener->OnStartupModule();
 	}

@@ -19,14 +19,14 @@ struct FScooterUtilsViewportOverrides
 	TOptional<float> CameraSpeed;
 	TOptional<bool> CameraAspectRatioBars;
 
-	static FScooterUtilsViewportOverrides FromSettings(const UScooterUtilsSettings &Settings);
+	static FScooterUtilsViewportOverrides FromSettings(const UScooterUtilsSettings& Settings);
 	static bool IsOverrideProperty(FName PropertyName);
 
 	/** Applies everything the engine keeps in one place for the whole project. */
-	void ApplyTo(ULevelEditorViewportSettings &ViewportSettings) const;
+	void ApplyTo(ULevelEditorViewportSettings& ViewportSettings) const;
 
 	/** Applies everything the engine keeps per viewport. */
-	void ApplyTo(FLevelEditorViewportClient &Viewport) const;
+	void ApplyTo(FLevelEditorViewportClient& Viewport) const;
 };
 
 /** Applies the overrides when the editor starts, when they change, and to viewports opened later. */
@@ -42,7 +42,7 @@ private:
 	void OnViewportsChanged();
 
 	/** Level viewports that already have the overrides. Only compared, never dereferenced. */
-	TSet<const FLevelEditorViewportClient *> SeenViewports;
+	TSet<const FLevelEditorViewportClient*> SeenViewports;
 	bool bApplyToProject = true;
 	bool bViewportsChanged = true;
 	bool bWatchingViewports = false;

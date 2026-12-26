@@ -9,7 +9,7 @@
 
 #define LOCTEXT_NAMESPACE "ScooterUtilsPluginDefault"
 
-bool ScooterUtilsPluginDefault::Read(const IPlugin &Plugin)
+bool ScooterUtilsPluginDefault::Read(const IPlugin& Plugin)
 {
 	return Plugin.IsEnabledByDefault(true);
 }
@@ -20,7 +20,7 @@ FString ScooterUtilsPluginDefault::GetDescriptorPath()
 	return Plugin.IsValid() ? FPaths::ConvertRelativePathToFull(Plugin->GetDescriptorFileName()) : FString();
 }
 
-bool ScooterUtilsPluginDefault::Write(const FString &DescriptorPath, bool bEnabled, FText &OutError)
+bool ScooterUtilsPluginDefault::Write(const FString& DescriptorPath, bool bEnabled, FText& OutError)
 {
 	const FText Path = FText::FromString(DescriptorPath);
 

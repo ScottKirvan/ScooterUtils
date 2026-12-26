@@ -26,8 +26,8 @@ public:
 	virtual void OnStartupModule() override;
 	virtual void OnShutdownModule() override;
 
-	static TArray<FScooterUtilsProjectEntry> GetEntries(const TArray<FFilePath> &Projects, const FString &CurrentProjectFile);
+	static TArray<FScooterUtilsProjectEntry> GetEntries(const TArray<FFilePath>& Projects, const FString& CurrentProjectFile);
 
 	/** Whether a project is set to open with a different engine than this one. */
-	static bool UsesOtherEngine(const FString &ProjectFile, FString &OutEngine);
+	static bool UsesOtherEngine(const FString& ProjectFile, FString& OutEngine);
 };

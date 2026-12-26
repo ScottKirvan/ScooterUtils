@@ -62,7 +62,7 @@ namespace ScooterUtilsCopyToProjectTest
 
 		~FTestContent()
 		{
-			TArray<UPackage *> Packages;
+			TArray<UPackage*> Packages;
 			for (TObjectIterator<UPackage> It; It; ++It)
 			{
 				if (It->GetName().StartsWith(Root + TEXT("/")) || It->GetName().StartsWith(Destination + TEXT("/")))
@@ -70,18 +70,18 @@ namespace ScooterUtilsCopyToProjectTest
 					Packages.Add(*It);
 				}
 			}
-			for (UPackage *Package : Packages)
+			for (UPackage* Package : Packages)
 			{
-				TArray<UObject *> Objects;
+				TArray<UObject*> Objects;
 				GetObjectsWithPackage(Package, Objects);
-				for (UObject *Object : Objects)
+				for (UObject* Object : Objects)
 				{
-					if (UWorld *World = Cast<UWorld>(Object))
+					if (UWorld* World = Cast<UWorld>(Object))
 					{
 						World->CleanupWorld();
 					}
 				}
-				for (UObject *Object : Objects)
+				for (UObject* Object : Objects)
 				{
 					if (Object->IsAsset())
 					{
@@ -100,16 +100,16 @@ namespace ScooterUtilsCopyToProjectTest
 			IFileManager::Get().DeleteDirectory(*Directory, false, true);
 		}
 
-		UPackage *NewPackage(const FString &Name) const
+		UPackage* NewPackage(const FString& Name) const
 		{
-			UPackage *Package = CreatePackage(*(Root / Name));
+			UPackage* Package = CreatePackage(*(Root / Name));
 			Package->FullyLoad();
 			return Package;
 		}
 
-		void Save(UObject *Asset) const
+		void Save(UObject* Asset) const
 		{
-			UPackage *Package = Asset->GetPackage();
+			UPackage* Package = Asset->GetPackage();
 			FSavePackageArgs Args;
 			Args.TopLevelFlags = RF_Public | RF_Standalone;
 			const FString Extension = Asset->IsA<UWorld>() ? FPackageName::GetMapPackageExtension() : FPackageName::GetAssetPackageExtension();
@@ -117,24 +117,24 @@ namespace ScooterUtilsCopyToProjectTest
 			IAssetRegistry::GetChecked().ScanPathsSynchronous({Root}, true);
 		}
 
-		FAssetData Find(const UObject *Asset) const
+		FAssetData Find(const UObject* Asset) const
 		{
 			return IAssetRegistry::GetChecked().GetAssetByObjectPath(FSoftObjectPath(Asset));
 		}
 
-		UTexture2D *MakeTexture(const FString &Name) const
+		UTexture2D* MakeTexture(const FString& Name) const
 		{
-			UTexture2D *Texture = NewObject<UTexture2D>(NewPackage(Name), *Name, RF_Public | RF_Standalone);
+			UTexture2D* Texture = NewObject<UTexture2D>(NewPackage(Name), *Name, RF_Public | RF_Standalone);
 			const FColor Pixel = FColor::Red;
-			Texture->Source.Init(1, 1, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8 *>(&Pixel));
+			Texture->Source.Init(1, 1, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8*>(&Pixel));
 			Save(Texture);
 			return Texture;
 		}
 
-		UMaterial *MakeMaterial(const FString &Name, UTexture *Texture) const
+		UMaterial* MakeMaterial(const FString& Name, UTexture* Texture) const
 		{
-			UMaterial *Material = NewObject<UMaterial>(NewPackage(Name), *Name, RF_Public | RF_Standalone);
-			UMaterialExpressionTextureSample *Sample = NewObject<UMaterialExpressionTextureSample>(Material);
+			UMaterial* Material = NewObject<UMaterial>(NewPackage(Name), *Name, RF_Public | RF_Standalone);
+			UMaterialExpressionTextureSample* Sample = NewObject<UMaterialExpressionTextureSample>(Material);
 			Sample->Texture = Texture;
 			Sample->Material = Material;
 			Material->GetExpressionCollection().AddExpression(Sample);
@@ -144,18 +144,18 @@ namespace ScooterUtilsCopyToProjectTest
 			return Material;
 		}
 
-		UBlueprint *MakeBlueprint(const FString &Name, UClass *Parent) const
+		UBlueprint* MakeBlueprint(const FString& Name, UClass* Parent) const
 		{
-			UBlueprint *Blueprint = FKismetEditorUtilities::CreateBlueprint(Parent, NewPackage(Name), *Name, BPTYPE_Normal,
+			UBlueprint* Blueprint = FKismetEditorUtilities::CreateBlueprint(Parent, NewPackage(Name), *Name, BPTYPE_Normal,
 																			UBlueprint::StaticClass(), UBlueprintGeneratedClass::StaticClass());
 			FKismetEditorUtilities::CompileBlueprint(Blueprint);
 			Save(Blueprint);
 			return Blueprint;
 		}
 
-		UWorld *MakeMap(const FString &Name, UClass *ActorClass) const
+		UWorld* MakeMap(const FString& Name, UClass* ActorClass) const
 		{
-			UWorld *World = UWorld::CreateWorld(EWorldType::Inactive, false, *Name, NewPackage(Name));
+			UWorld* World = UWorld::CreateWorld(EWorldType::Inactive, false, *Name, NewPackage(Name));
 			World->SetFlags(RF_Public | RF_Standalone);
 			World->SpawnActor<AActor>(ActorClass);
 			Save(World);
@@ -168,35 +168,35 @@ namespace ScooterUtilsCopyToProjectTest
 		const FString Directory;
 	};
 
-	UTexture *GetTexture(const UMaterial *Material)
+	UTexture* GetTexture(const UMaterial* Material)
 	{
 		return Material ? CastChecked<UMaterialExpressionTextureSample>(Material->GetExpressions()[0])->Texture.Get() : nullptr;
 	}
 
-	void SetObjectVariable(UBlueprint *Blueprint, FName Name, UObject *Value)
+	void SetObjectVariable(UBlueprint* Blueprint, FName Name, UObject* Value)
 	{
-		UClass *Class = Blueprint->GeneratedClass;
-		FObjectPropertyBase *Property = FindFProperty<FObjectPropertyBase>(Class, Name);
+		UClass* Class = Blueprint->GeneratedClass;
+		FObjectPropertyBase* Property = FindFProperty<FObjectPropertyBase>(Class, Name);
 		check(Property);
 		Property->SetObjectPropertyValue_InContainer(Class->GetDefaultObject(), Value);
 	}
 
-	UObject *GetObjectVariable(const UBlueprint *Blueprint, FName Name)
+	UObject* GetObjectVariable(const UBlueprint* Blueprint, FName Name)
 	{
-		const FObjectPropertyBase *Property = FindFProperty<FObjectPropertyBase>(Blueprint->GeneratedClass, Name);
+		const FObjectPropertyBase* Property = FindFProperty<FObjectPropertyBase>(Blueprint->GeneratedClass, Name);
 		return Property ? Property->GetObjectPropertyValue_InContainer(Blueprint->GeneratedClass->GetDefaultObject()) : nullptr;
 	}
 
-	FEdGraphPinType PinType(FName Category, UClass *Class)
+	FEdGraphPinType PinType(FName Category, UClass* Class)
 	{
 		return FEdGraphPinType(Category, NAME_None, Class, EPinContainerType::None, false, FEdGraphTerminalType());
 	}
 
 	template <typename NodeType>
-	NodeType *AddNode(UBlueprint *Blueprint, TFunctionRef<void(NodeType &)> Setup = [](NodeType &) {})
+	NodeType* AddNode(UBlueprint* Blueprint, TFunctionRef<void(NodeType&)> Setup = [](NodeType&) {})
 	{
-		UEdGraph *Graph = FBlueprintEditorUtils::FindEventGraph(Blueprint);
-		NodeType *Node = NewObject<NodeType>(Graph);
+		UEdGraph* Graph = FBlueprintEditorUtils::FindEventGraph(Blueprint);
+		NodeType* Node = NewObject<NodeType>(Graph);
 		Graph->AddNode(Node);
 		Node->CreateNewGuid();
 		Setup(*Node);
@@ -204,31 +204,31 @@ namespace ScooterUtilsCopyToProjectTest
 		return Node;
 	}
 
-	UK2Node_VariableSet *FindSetNode(const UBlueprint *Blueprint)
+	UK2Node_VariableSet* FindSetNode(const UBlueprint* Blueprint)
 	{
-		TArray<UK2Node_VariableSet *> Nodes;
+		TArray<UK2Node_VariableSet*> Nodes;
 		FBlueprintEditorUtils::GetAllNodesOfClass(Blueprint, Nodes);
 		return Nodes.Num() > 0 ? Nodes[0] : nullptr;
 	}
 
-	void TestNoProblems(FAutomationTestBase &Test, const FResult &Result)
+	void TestNoProblems(FAutomationTestBase& Test, const FResult& Result)
 	{
-		for (const FText &Failure : Result.Failures)
+		for (const FText& Failure : Result.Failures)
 		{
 			Test.AddError(Failure.ToString());
 		}
-		for (const FText &Warning : Result.Warnings)
+		for (const FText& Warning : Result.Warnings)
 		{
 			Test.AddError(Warning.ToString());
 		}
 	}
 
-	bool HasCopyEntries(const FAssetData &Asset)
+	bool HasCopyEntries(const FAssetData& Asset)
 	{
-		UContentBrowserAssetContextMenuContext *Context = NewObject<UContentBrowserAssetContextMenuContext>();
+		UContentBrowserAssetContextMenuContext* Context = NewObject<UContentBrowserAssetContextMenuContext>();
 		Context->SelectedAssets = {Asset};
 		const FName MenuName("ScooterUtilsTest.AssetContextMenu");
-		UToolMenu *Menu = UToolMenus::Get()->RegisterMenu(MenuName);
+		UToolMenu* Menu = UToolMenus::Get()->RegisterMenu(MenuName);
 		Menu->Context = FToolMenuContext(Context);
 		FScooterUtilsCopyToProjectMenu::AddEntries(Menu);
 		const bool bHasEntries = Menu->ContainsEntry("ScooterUtilsCopyToProject") && Menu->ContainsEntry("ScooterUtilsCopyToProjectWithDependencies");
@@ -237,23 +237,23 @@ namespace ScooterUtilsCopyToProjectTest
 	}
 }
 
-#define SCOOTER_COPY_TEST(ClassName, TestName)                                     \
+#define SCOOTER_COPY_TEST(ClassName, TestName)                                          \
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(ClassName, "ScooterUtils.CopyToProject." TestName, \
 									 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
 SCOOTER_COPY_TEST(FScooterCopyMaterialWithTextureTest, "CopiedMaterialUsesCopiedTexture")
-bool FScooterCopyMaterialWithTextureTest::RunTest(const FString &Parameters)
+bool FScooterCopyMaterialWithTextureTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
-	UMaterial *Material = Content.MakeMaterial("M_Test", Texture);
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
+	UMaterial* Material = Content.MakeMaterial("M_Test", Texture);
 
 	const FResult Result = CopyAssets({Content.Find(Material)}, Content.Destination, EDependencies::Copy);
 	TestNoProblems(*this, Result);
 
-	const UMaterial *MaterialCopy = Cast<UMaterial>(Result.FindCopyOf(Material));
-	const UTexture *TextureCopy = Cast<UTexture>(Result.FindCopyOf(Texture));
+	const UMaterial* MaterialCopy = Cast<UMaterial>(Result.FindCopyOf(Material));
+	const UTexture* TextureCopy = Cast<UTexture>(Result.FindCopyOf(Texture));
 	if (!TestNotNull("The material was copied", MaterialCopy) || !TestNotNull("The texture was copied", TextureCopy))
 	{
 		return false;
@@ -270,12 +270,12 @@ bool FScooterCopyMaterialWithTextureTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyWithoutDependenciesTest, "WithoutDependenciesKeepsOriginalTexture")
-bool FScooterCopyWithoutDependenciesTest::RunTest(const FString &Parameters)
+bool FScooterCopyWithoutDependenciesTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
-	UMaterial *Material = Content.MakeMaterial("M_Test", Texture);
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
+	UMaterial* Material = Content.MakeMaterial("M_Test", Texture);
 
 	const FResult Result = CopyAssets({Content.Find(Material)}, Content.Destination, EDependencies::Ignore);
 	TestNoProblems(*this, Result);
@@ -285,11 +285,11 @@ bool FScooterCopyWithoutDependenciesTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyCountTest, "AssetsToCopyAreCountedOnce")
-bool FScooterCopyCountTest::RunTest(const FString &Parameters)
+bool FScooterCopyCountTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Shared");
+	UTexture2D* Texture = Content.MakeTexture("T_Shared");
 	const FAssetData First = Content.Find(Content.MakeMaterial("M_First", Texture));
 	const FAssetData Second = Content.Find(Content.MakeMaterial("M_Second", Texture));
 
@@ -309,9 +309,9 @@ bool FScooterCopyCountTest::RunTest(const FString &Parameters)
 		IAssetRegistry::GetChecked().RemovePath(ProjectFolder);
 	};
 	const FString ProjectPackage = ProjectFolder / TEXT("T_Project");
-	UTexture2D *ProjectTexture = NewObject<UTexture2D>(CreatePackage(*ProjectPackage), "T_Project", RF_Public | RF_Standalone);
+	UTexture2D* ProjectTexture = NewObject<UTexture2D>(CreatePackage(*ProjectPackage), "T_Project", RF_Public | RF_Standalone);
 	const FColor Pixel = FColor::Red;
-	ProjectTexture->Source.Init(1, 1, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8 *>(&Pixel));
+	ProjectTexture->Source.Init(1, 1, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8*>(&Pixel));
 	Content.Save(ProjectTexture);
 	const FAssetData UsesProject = Content.Find(Content.MakeMaterial("M_UsesProject", ProjectTexture));
 	TArray<FName> Dependencies;
@@ -322,11 +322,11 @@ bool FScooterCopyCountTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyConfirmTest, "ConfirmsBeforeCopyingDependencies")
-bool FScooterCopyConfirmTest::RunTest(const FString &Parameters)
+bool FScooterCopyConfirmTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
 	const FAssetData TextureAsset = Content.Find(Texture);
 	const FAssetData MaterialAsset = Content.Find(Content.MakeMaterial("M_Test", Texture));
 
@@ -364,20 +364,20 @@ bool FScooterCopyConfirmTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyRemainingReferencesTest, "RemainingReferencesAreFound")
-bool FScooterCopyRemainingReferencesTest::RunTest(const FString &Parameters)
+bool FScooterCopyRemainingReferencesTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
-	UMaterial *Material = Content.MakeMaterial("M_Test", Texture);
-	UBlueprint *Blueprint = Content.MakeBlueprint("BP_Actor", AActor::StaticClass());
-	UBlueprint *Child = Content.MakeBlueprint("BP_Child", Blueprint->GeneratedClass);
-	UWorld *World = Content.MakeMap("L_Test", Blueprint->GeneratedClass);
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
+	UMaterial* Material = Content.MakeMaterial("M_Test", Texture);
+	UBlueprint* Blueprint = Content.MakeBlueprint("BP_Actor", AActor::StaticClass());
+	UBlueprint* Child = Content.MakeBlueprint("BP_Child", Blueprint->GeneratedClass);
+	UWorld* World = Content.MakeMap("L_Test", Blueprint->GeneratedClass);
 
-	const auto CountUnlinked = [&Content](TConstArrayView<UObject *> Sources)
+	const auto CountUnlinked = [&Content](TConstArrayView<UObject*> Sources)
 	{
 		TArray<FAssetData> Assets;
-		for (const UObject *Source : Sources)
+		for (const UObject* Source : Sources)
 		{
 			Assets.Add(Content.Find(Source));
 		}
@@ -391,11 +391,11 @@ bool FScooterCopyRemainingReferencesTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyNeverOverwritesTest, "NameCollisionNeverOverwrites")
-bool FScooterCopyNeverOverwritesTest::RunTest(const FString &Parameters)
+bool FScooterCopyNeverOverwritesTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
 	const FAssetData Asset = Content.Find(Texture);
 
 	const TWeakObjectPtr<UObject> First = CopyAssets({Asset}, Content.Destination, EDependencies::Ignore).FindCopyOf(Texture);
@@ -416,19 +416,19 @@ bool FScooterCopyNeverOverwritesTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyBlueprintTest, "CopiedBlueprintUsesCopiedParentAndAssets")
-bool FScooterCopyBlueprintTest::RunTest(const FString &Parameters)
+bool FScooterCopyBlueprintTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
-	UBlueprint *Parent = Content.MakeBlueprint("BP_Parent", AActor::StaticClass());
-	UBlueprint *Child = Content.MakeBlueprint("BP_Child", Parent->GeneratedClass);
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
+	UBlueprint* Parent = Content.MakeBlueprint("BP_Parent", AActor::StaticClass());
+	UBlueprint* Child = Content.MakeBlueprint("BP_Child", Parent->GeneratedClass);
 	FBlueprintEditorUtils::AddMemberVariable(Child, "Hard", PinType(UEdGraphSchema_K2::PC_Object, UTexture2D::StaticClass()));
 	FBlueprintEditorUtils::AddMemberVariable(Child, "Soft", PinType(UEdGraphSchema_K2::PC_SoftObject, UTexture2D::StaticClass()));
 	FKismetEditorUtilities::CompileBlueprint(Child);
 	SetObjectVariable(Child, "Hard", Texture);
 	SetObjectVariable(Child, "Soft", Texture);
-	AddNode<UK2Node_VariableSet>(Child, [](UK2Node_VariableSet &Node)
+	AddNode<UK2Node_VariableSet>(Child, [](UK2Node_VariableSet& Node)
 								 { Node.VariableReference.SetSelfMember("Soft"); })
 		->FindPinChecked(FName("Soft"))
 		->DefaultValue = Texture->GetPathName();
@@ -438,9 +438,9 @@ bool FScooterCopyBlueprintTest::RunTest(const FString &Parameters)
 	const FResult Result = CopyAssets({Content.Find(Child)}, Content.Destination, EDependencies::Copy);
 	TestNoProblems(*this, Result);
 
-	const UBlueprint *ParentCopy = Cast<UBlueprint>(Result.FindCopyOf(Parent));
-	const UBlueprint *ChildCopy = Cast<UBlueprint>(Result.FindCopyOf(Child));
-	const UObject *TextureCopy = Result.FindCopyOf(Texture);
+	const UBlueprint* ParentCopy = Cast<UBlueprint>(Result.FindCopyOf(Parent));
+	const UBlueprint* ChildCopy = Cast<UBlueprint>(Result.FindCopyOf(Child));
+	const UObject* TextureCopy = Result.FindCopyOf(Texture);
 	if (!TestTrue("The Blueprint, its parent and its texture were copied", ParentCopy && ChildCopy && TextureCopy))
 	{
 		return false;
@@ -449,7 +449,7 @@ bool FScooterCopyBlueprintTest::RunTest(const FString &Parameters)
 	TestTrue("The copy's class derives from the copied parent", ChildCopy->GeneratedClass->GetSuperClass() == ParentCopy->GeneratedClass);
 	TestTrue("A reference points at the copy", GetObjectVariable(ChildCopy, "Hard") == TextureCopy);
 	TestTrue("A soft reference points at the copy", GetObjectVariable(ChildCopy, "Soft") == TextureCopy);
-	if (const UK2Node_VariableSet *Node = FindSetNode(ChildCopy); TestNotNull("The node was copied", Node))
+	if (const UK2Node_VariableSet* Node = FindSetNode(ChildCopy); TestNotNull("The node was copied", Node))
 	{
 		TestEqual("A reference in a node's default value points at the copy", Node->FindPinChecked(FName("Soft"))->DefaultValue, TextureCopy->GetPathName());
 	}
@@ -461,29 +461,29 @@ bool FScooterCopyBlueprintTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyCircularTest, "BlueprintsThatUseEachOther")
-bool FScooterCopyCircularTest::RunTest(const FString &Parameters)
+bool FScooterCopyCircularTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UBlueprint *Manager = Content.MakeBlueprint("BP_Manager", AActor::StaticClass());
-	UBlueprint *Brush = Content.MakeBlueprint("BP_Brush", AActor::StaticClass());
+	UBlueprint* Manager = Content.MakeBlueprint("BP_Manager", AActor::StaticClass());
+	UBlueprint* Brush = Content.MakeBlueprint("BP_Brush", AActor::StaticClass());
 	FBlueprintEditorUtils::AddMemberVariable(Brush, "Manager", PinType(UEdGraphSchema_K2::PC_Object, Manager->GeneratedClass));
 	FBlueprintEditorUtils::SetBlueprintOnlyEditableFlag(Brush, "Manager", false);
 	FBlueprintEditorUtils::SetBlueprintVariableMetaData(Brush, "Manager", nullptr, FBlueprintMetadata::MD_ExposeOnSpawn, TEXT("true"));
 	FKismetEditorUtilities::CompileBlueprint(Brush);
 
 	// The manager spawns a brush and tells it that it's its manager.
-	const UEdGraphSchema_K2 *Schema = GetDefault<UEdGraphSchema_K2>();
-	UK2Node_CustomEvent *Event = AddNode<UK2Node_CustomEvent>(Manager, [](UK2Node_CustomEvent &Node)
+	const UEdGraphSchema_K2* Schema = GetDefault<UEdGraphSchema_K2>();
+	UK2Node_CustomEvent* Event = AddNode<UK2Node_CustomEvent>(Manager, [](UK2Node_CustomEvent& Node)
 															  { Node.CustomFunctionName = "SpawnBrush"; });
-	UK2Node_Self *Self = AddNode<UK2Node_Self>(Manager);
-	UK2Node_SpawnActorFromClass *Spawn = AddNode<UK2Node_SpawnActorFromClass>(Manager);
+	UK2Node_Self* Self = AddNode<UK2Node_Self>(Manager);
+	UK2Node_SpawnActorFromClass* Spawn = AddNode<UK2Node_SpawnActorFromClass>(Manager);
 	Spawn->GetClassPin()->DefaultObject = Brush->GeneratedClass;
 	Spawn->PinDefaultValueChanged(Spawn->GetClassPin());
 	Schema->SplitPin(Spawn->FindPinChecked(FName("SpawnTransform")));
-	UEdGraphPin *ManagerPin = Spawn->FindPin(FName("Manager"));
-	const bool bConnected = ManagerPin && Schema->TryCreateConnection(Self->FindPinChecked(UEdGraphSchema_K2::PN_Self), ManagerPin) &&
-							Schema->TryCreateConnection(Event->FindPinChecked(UEdGraphSchema_K2::PN_Then), Spawn->GetExecPin());
+	UEdGraphPin* ManagerPin = Spawn->FindPin(FName("Manager"));
+	const bool bConnected = ManagerPin && Schema->TryCreateConnection(Self->FindPinChecked(UEdGraphSchema_K2::PN_Self), ManagerPin)
+		&& Schema->TryCreateConnection(Event->FindPinChecked(UEdGraphSchema_K2::PN_Then), Spawn->GetExecPin());
 	FKismetEditorUtilities::CompileBlueprint(Manager);
 	Content.Save(Manager);
 	Content.Save(Brush);
@@ -492,16 +492,16 @@ bool FScooterCopyCircularTest::RunTest(const FString &Parameters)
 		return false;
 	}
 
-	for (const UBlueprint *Selected : {Manager, Brush})
+	for (const UBlueprint* Selected : {Manager, Brush})
 	{
 		const FResult Result = CopyAssets({Content.Find(Selected)}, Content.Destination, EDependencies::Copy);
 		TestNoProblems(*this, Result);
-		const UBlueprint *ManagerCopy = Cast<UBlueprint>(Result.FindCopyOf(Manager));
-		const UBlueprint *BrushCopy = Cast<UBlueprint>(Result.FindCopyOf(Brush));
+		const UBlueprint* ManagerCopy = Cast<UBlueprint>(Result.FindCopyOf(Manager));
+		const UBlueprint* BrushCopy = Cast<UBlueprint>(Result.FindCopyOf(Brush));
 		if (TestTrue("Both were copied", ManagerCopy && BrushCopy))
 		{
 			TestTrue("The copied brush uses the copied manager", FindFProperty<FObjectPropertyBase>(BrushCopy->GeneratedClass, "Manager")->PropertyClass == ManagerCopy->GeneratedClass);
-			TArray<UK2Node_SpawnActorFromClass *> SpawnNodes;
+			TArray<UK2Node_SpawnActorFromClass*> SpawnNodes;
 			FBlueprintEditorUtils::GetAllNodesOfClass(ManagerCopy, SpawnNodes);
 			TestTrue("The copied manager spawns the copied brush", SpawnNodes.Num() == 1 && SpawnNodes[0]->GetClassPin()->DefaultObject == BrushCopy->GeneratedClass);
 		}
@@ -510,12 +510,12 @@ bool FScooterCopyCircularTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopySubmixTest, "SubmixCopyLeavesParentClean")
-bool FScooterCopySubmixTest::RunTest(const FString &Parameters)
+bool FScooterCopySubmixTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	USoundSubmix *Parent = NewObject<USoundSubmix>(Content.NewPackage("SM_Parent"), "SM_Parent", RF_Public | RF_Standalone);
-	USoundSubmix *Child = NewObject<USoundSubmix>(Content.NewPackage("SM_Child"), "SM_Child", RF_Public | RF_Standalone);
+	USoundSubmix* Parent = NewObject<USoundSubmix>(Content.NewPackage("SM_Parent"), "SM_Parent", RF_Public | RF_Standalone);
+	USoundSubmix* Child = NewObject<USoundSubmix>(Content.NewPackage("SM_Child"), "SM_Child", RF_Public | RF_Standalone);
 	Child->SetParentSubmix(Parent, false);
 	Content.Save(Parent);
 	Content.Save(Child);
@@ -527,26 +527,26 @@ bool FScooterCopySubmixTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyMapTest, "CopiedMapUsesCopiedBlueprints")
-bool FScooterCopyMapTest::RunTest(const FString &Parameters)
+bool FScooterCopyMapTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UBlueprint *Blueprint = Content.MakeBlueprint("BP_Actor", AActor::StaticClass());
-	UWorld *World = Content.MakeMap("L_Test", Blueprint->GeneratedClass);
-	const AActor *Actor = World->PersistentLevel->Actors.Last();
+	UBlueprint* Blueprint = Content.MakeBlueprint("BP_Actor", AActor::StaticClass());
+	UWorld* World = Content.MakeMap("L_Test", Blueprint->GeneratedClass);
+	const AActor* Actor = World->PersistentLevel->Actors.Last();
 	const FString Label = Actor->GetActorLabel();
 
 	const FResult Result = CopyAssets({Content.Find(World)}, Content.Destination, EDependencies::Copy);
 	TestNoProblems(*this, Result);
 
-	const UWorld *WorldCopy = Cast<UWorld>(Result.FindCopyOf(World));
-	const UBlueprint *BlueprintCopy = Cast<UBlueprint>(Result.FindCopyOf(Blueprint));
+	const UWorld* WorldCopy = Cast<UWorld>(Result.FindCopyOf(World));
+	const UBlueprint* BlueprintCopy = Cast<UBlueprint>(Result.FindCopyOf(Blueprint));
 	if (!TestTrue("The map and its Blueprint were copied", WorldCopy && BlueprintCopy))
 	{
 		return false;
 	}
 	int32 NumCopied = 0;
-	for (const AActor *Copied : WorldCopy->PersistentLevel->Actors)
+	for (const AActor* Copied : WorldCopy->PersistentLevel->Actors)
 	{
 		NumCopied += Copied && Copied->GetClass() == BlueprintCopy->GeneratedClass && Copied->GetActorLabel() == Label;
 	}
@@ -557,18 +557,18 @@ bool FScooterCopyMapTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyDataTableTest, "CopiedDataTableUsesCopiedStructAndAssets")
-bool FScooterCopyDataTableTest::RunTest(const FString &Parameters)
+bool FScooterCopyDataTableTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
-	UUserDefinedStruct *Struct = FStructureEditorUtils::CreateUserDefinedStruct(Content.NewPackage("S_Row"), "S_Row", RF_Public | RF_Standalone);
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
+	UUserDefinedStruct* Struct = FStructureEditorUtils::CreateUserDefinedStruct(Content.NewPackage("S_Row"), "S_Row", RF_Public | RF_Standalone);
 	FStructureEditorUtils::AddVariable(Struct, PinType(UEdGraphSchema_K2::PC_Object, UTexture2D::StaticClass()));
 	const FGuid Variable = FStructureEditorUtils::GetVarDesc(Struct).Last().VarGuid;
 	FStructureEditorUtils::ChangeVariableDefaultValue(Struct, Variable, Texture->GetPathName());
 	Content.Save(Struct);
 
-	const auto FindTextureProperty = [](const UScriptStruct *Row) -> const FObjectPropertyBase *
+	const auto FindTextureProperty = [](const UScriptStruct* Row) -> const FObjectPropertyBase*
 	{
 		for (TFieldIterator<FObjectPropertyBase> It(Row); It; ++It)
 		{
@@ -577,7 +577,7 @@ bool FScooterCopyDataTableTest::RunTest(const FString &Parameters)
 		return nullptr;
 	};
 
-	UDataTable *Table = NewObject<UDataTable>(Content.NewPackage("DT_Test"), "DT_Test", RF_Public | RF_Standalone);
+	UDataTable* Table = NewObject<UDataTable>(Content.NewPackage("DT_Test"), "DT_Test", RF_Public | RF_Standalone);
 	Table->RowStruct = Struct;
 	Table->CreateTableFromJSONString(FString::Printf(TEXT("[{\"Name\":\"Row\",\"%s\":\"%s\"}]"),
 													 *FindTextureProperty(Struct)->GetAuthoredName(), *FSoftObjectPath(Texture).ToString()));
@@ -586,17 +586,17 @@ bool FScooterCopyDataTableTest::RunTest(const FString &Parameters)
 	const FResult Result = CopyAssets({Content.Find(Table)}, Content.Destination, EDependencies::Copy);
 	TestNoProblems(*this, Result);
 
-	const UDataTable *TableCopy = Cast<UDataTable>(Result.FindCopyOf(Table));
-	const UObject *TextureCopy = Result.FindCopyOf(Texture);
+	const UDataTable* TableCopy = Cast<UDataTable>(Result.FindCopyOf(Table));
+	const UObject* TextureCopy = Result.FindCopyOf(Texture);
 	if (!TestTrue("The table, its struct and its texture were copied", TableCopy && TextureCopy && Result.FindCopyOf(Struct)))
 	{
 		return false;
 	}
 	TestTrue("The copy uses the copied struct", TableCopy->RowStruct == Result.FindCopyOf(Struct));
-	const FStructVariableDescription *CopiedVariable = FStructureEditorUtils::GetVarDescByGuid(Cast<UUserDefinedStruct>(Result.FindCopyOf(Struct)), Variable);
+	const FStructVariableDescription* CopiedVariable = FStructureEditorUtils::GetVarDescByGuid(Cast<UUserDefinedStruct>(Result.FindCopyOf(Struct)), Variable);
 	TestTrue("The copied struct's default value is the copied texture", CopiedVariable && CopiedVariable->DefaultValue.Contains(TextureCopy->GetPathName()));
-	const uint8 *Row = TableCopy->FindRowUnchecked("Row");
-	const uint8 *OriginalRow = Table->FindRowUnchecked("Row");
+	const uint8* Row = TableCopy->FindRowUnchecked("Row");
+	const uint8* OriginalRow = Table->FindRowUnchecked("Row");
 	if (TestTrue("The rows were copied", Row && OriginalRow))
 	{
 		TestTrue("The copy's row uses the copied texture", FindTextureProperty(TableCopy->RowStruct)->GetObjectPropertyValue_InContainer(Row) == TextureCopy);
@@ -606,18 +606,18 @@ bool FScooterCopyDataTableTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyEngineContentTest, "EngineContent")
-bool FScooterCopyEngineContentTest::RunTest(const FString &Parameters)
+bool FScooterCopyEngineContentTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UStaticMesh *Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
-	UMaterial *Grid = LoadObject<UMaterial>(nullptr, TEXT("/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"));
+	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+	UMaterial* Grid = LoadObject<UMaterial>(nullptr, TEXT("/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"));
 	const bool bGridWasRooted = Grid->IsRooted();
 
 	const FResult Result = CopyAssets({FAssetData(Cube), FAssetData(Grid)}, Content.Destination, EDependencies::Copy);
 	TestNoProblems(*this, Result);
 
-	const UStaticMesh *CubeCopy = Cast<UStaticMesh>(Result.FindCopyOf(Cube));
+	const UStaticMesh* CubeCopy = Cast<UStaticMesh>(Result.FindCopyOf(Cube));
 	if (!TestNotNull("The mesh was copied", CubeCopy) || !TestNotNull("The material was copied", Result.FindCopyOf(Grid)))
 	{
 		return false;
@@ -630,11 +630,11 @@ bool FScooterCopyEngineContentTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyRefusesTest, "OnlyEngineAndPluginAssetsIntoGame")
-bool FScooterCopyRefusesTest::RunTest(const FString &Parameters)
+bool FScooterCopyRefusesTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	const FTestContent Content;
-	UTexture2D *Texture = Content.MakeTexture("T_Test");
+	UTexture2D* Texture = Content.MakeTexture("T_Test");
 	const FAssetData Asset = Content.Find(Texture);
 
 	TestTrue("Plugin assets can be copied", IsCopyable(Asset));
@@ -657,7 +657,7 @@ bool FScooterCopyRefusesTest::RunTest(const FString &Parameters)
 }
 
 SCOOTER_COPY_TEST(FScooterCopyMenuTest, "ContextMenu")
-bool FScooterCopyMenuTest::RunTest(const FString &Parameters)
+bool FScooterCopyMenuTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCopyToProjectTest;
 	// Generating the real menu would run other plugins' extensions, which need a real Content Browser.

@@ -36,7 +36,7 @@ class UScooterUtilsTransferTestObject : public UObject
 	GENERATED_BODY()
 
 public:
-	virtual void PostEditChangeProperty(FPropertyChangedEvent &Event) override
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& Event) override
 	{
 		Super::PostEditChangeProperty(Event);
 		Notified.Add(Event.GetMemberPropertyName());

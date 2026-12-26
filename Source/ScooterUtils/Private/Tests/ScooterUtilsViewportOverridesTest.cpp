@@ -12,7 +12,7 @@
 
 namespace
 {
-	float GetCameraSpeed(const ULevelEditorViewportSettings &Settings)
+	float GetCameraSpeed(const ULevelEditorViewportSettings& Settings)
 	{
 #if UE_VERSION_OLDER_THAN(5, 7, 0)
 		constexpr float Steps[] = {0.033f, 0.1f, 0.33f, 1.0f, 3.0f, 8.0f, 16.0f, 32.0f};
@@ -24,12 +24,12 @@ namespace
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsViewportOverridesProjectTest, "ScooterUtils.ViewportOverrides.ProjectSettings",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsViewportOverridesProjectTest::RunTest(const FString &Parameters)
+bool FScooterUtilsViewportOverridesProjectTest::RunTest(const FString& Parameters)
 {
 	// A separate object, so the project's real viewport settings are never touched.
-	ULevelEditorViewportSettings *Project = NewObject<ULevelEditorViewportSettings>();
+	ULevelEditorViewportSettings* Project = NewObject<ULevelEditorViewportSettings>();
 	TArray<FName> Notified;
 	Project->OnSettingChanged().AddLambda([&Notified](FName PropertyName)
 										  { Notified.Add(PropertyName); });
@@ -74,12 +74,12 @@ bool FScooterUtilsViewportOverridesProjectTest::RunTest(const FString &Parameter
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsViewportOverridesRealtimeTest, "ScooterUtils.ViewportOverrides.Realtime",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsViewportOverridesRealtimeTest::RunTest(const FString &Parameters)
+bool FScooterUtilsViewportOverridesRealtimeTest::RunTest(const FString& Parameters)
 {
-	FLevelEditorViewportClient *Viewport = nullptr;
-	for (FLevelEditorViewportClient *Client : GEditor->GetLevelViewportClients())
+	FLevelEditorViewportClient* Viewport = nullptr;
+	for (FLevelEditorViewportClient* Client : GEditor->GetLevelViewportClients())
 	{
 		if (Client && Client->IsLevelEditorClient() && Client->IsPerspective())
 		{
@@ -116,9 +116,9 @@ bool FScooterUtilsViewportOverridesRealtimeTest::RunTest(const FString &Paramete
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsViewportOverridesAspectRatioBarsTest, "ScooterUtils.ViewportOverrides.CameraAspectRatioBars",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsViewportOverridesAspectRatioBarsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsViewportOverridesAspectRatioBarsTest::RunTest(const FString& Parameters)
 {
 	FLevelEditorViewportClient Viewport(nullptr);
 	for (const bool bValue : {true, false})
@@ -142,11 +142,11 @@ bool FScooterUtilsViewportOverridesAspectRatioBarsTest::RunTest(const FString &P
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsViewportOverridesOptInTest, "ScooterUtils.ViewportOverrides.OptIn",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsViewportOverridesOptInTest::RunTest(const FString &Parameters)
+bool FScooterUtilsViewportOverridesOptInTest::RunTest(const FString& Parameters)
 {
-	UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+	UScooterUtilsSettings* Settings = GetMutableDefault<UScooterUtilsSettings>();
 	const TGuardValue<bool> Preview(Settings->bOverridePreviewSelectedCameras, false);
 	const TGuardValue<bool> Arcball(Settings->bOverrideArcballRotate, false);
 	const TGuardValue<bool> Screen(Settings->bOverrideScreenRotate, false);

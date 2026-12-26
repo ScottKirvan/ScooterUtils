@@ -10,12 +10,12 @@ namespace ScooterUtilsBuildInfo
 	FText GetVersionHeading();
 
 	/** "<branch> · <yyyy-MM-dd HH:mm> UTC", or only the time when the branch isn't known. */
-	FString FormatBuildLine(const FString &Branch, const FString &BuiltAtUtc);
+	FString FormatBuildLine(const FString& Branch, const FString& BuiltAtUtc);
 
 	FString GetBuildLine();
 
 	/** One line that identifies this build in a bug report. */
-	FString FormatBuildString(const FString &Version, const FString &Branch, const FString &BuiltAtUtc, const FString &EngineVersion, const FString &OperatingSystem);
+	FString FormatBuildString(const FString& Version, const FString& Branch, const FString& BuiltAtUtc, const FString& EngineVersion, const FString& OperatingSystem);
 
 	FString GetBuildString();
 }

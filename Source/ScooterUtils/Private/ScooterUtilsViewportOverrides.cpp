@@ -10,7 +10,7 @@
 
 namespace
 {
-	void SetCameraSpeed(ULevelEditorViewportSettings &ViewportSettings, float Speed)
+	void SetCameraSpeed(ULevelEditorViewportSettings& ViewportSettings, float Speed)
 	{
 #if UE_VERSION_OLDER_THAN(5, 7, 0)
 		// Before 5.7 the speed is one of eight steps times a scalar of at least 1.
@@ -28,7 +28,7 @@ namespace
 	}
 }
 
-FScooterUtilsViewportOverrides FScooterUtilsViewportOverrides::FromSettings(const UScooterUtilsSettings &Settings)
+FScooterUtilsViewportOverrides FScooterUtilsViewportOverrides::FromSettings(const UScooterUtilsSettings& Settings)
 {
 	FScooterUtilsViewportOverrides Overrides;
 	if (Settings.bOverridePreviewSelectedCameras)
@@ -76,7 +76,7 @@ bool FScooterUtilsViewportOverrides::IsOverrideProperty(FName PropertyName)
 	return Names.Contains(PropertyName);
 }
 
-void FScooterUtilsViewportOverrides::ApplyTo(ULevelEditorViewportSettings &ViewportSettings) const
+void FScooterUtilsViewportOverrides::ApplyTo(ULevelEditorViewportSettings& ViewportSettings) const
 {
 	// The level viewport and the 5.8 gizmo settings keep up through this event.
 	const auto Notify = [&ViewportSettings](FName PropertyName)
@@ -105,7 +105,7 @@ void FScooterUtilsViewportOverrides::ApplyTo(ULevelEditorViewportSettings &Viewp
 	}
 }
 
-void FScooterUtilsViewportOverrides::ApplyTo(FLevelEditorViewportClient &Viewport) const
+void FScooterUtilsViewportOverrides::ApplyTo(FLevelEditorViewportClient& Viewport) const
 {
 	if (Realtime.IsSet() && Viewport.IsPerspective())
 	{
@@ -173,8 +173,8 @@ void FScooterUtilsViewportOverridesListener::OnEndFrame()
 		Overrides.ApplyTo(*GetMutableDefault<ULevelEditorViewportSettings>());
 	}
 
-	TSet<const FLevelEditorViewportClient *> OpenViewports;
-	for (FLevelEditorViewportClient *Viewport : GEditor->GetLevelViewportClients())
+	TSet<const FLevelEditorViewportClient*> OpenViewports;
+	for (FLevelEditorViewportClient* Viewport : GEditor->GetLevelViewportClients())
 	{
 		// Camera previews are level viewport clients too, but without a level editor.
 		if (Viewport && Viewport->IsLevelEditorClient())

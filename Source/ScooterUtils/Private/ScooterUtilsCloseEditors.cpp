@@ -26,8 +26,8 @@ void FScooterUtilsCloseEditors::CloseAll()
 void FScooterUtilsCloseEditors::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(CloseEditorsOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->FindOrAddSection("ScooterUtilsTools", LOCTEXT("ToolsSection", "Tools"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->FindOrAddSection("ScooterUtilsTools", LOCTEXT("ToolsSection", "Tools"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddMenuEntry(
 		"CloseAllAssetEditors",
 		LOCTEXT("CloseAllAssetEditors", "Close All Asset Editors"),
