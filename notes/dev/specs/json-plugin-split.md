@@ -99,30 +99,31 @@ Engine evidence (UE 5.8 source):
 
 ## Closing the Gap
 
-The case to handle is a user who updates ScooterUtils without enabling the new plugin.
-`ScooterUtils.uplugin` lists ScooterJSON under `Plugins` with `"Optional": true`, so
-ScooterUtils still loads when it isn't installed. `[Proposed — unconfirmed]`
+The case to handle is a user who updates ScooterUtils without enabling the new plugin. The docs and
+release notes tell them to enable it.
 
-**The optional reference doesn't enable ScooterJSON in every project.** Outside Shipping
-builds, the engine only follows an optional reference to a plugin that the running target was
-built with (`AllowedOptionalDependencies` in `PluginManager.cpp`, read from `BuildPlugins` in
-the target receipt; present in UE 5.4–5.8). Checked in UE 5.8:
+**`ScooterUtils.uplugin` doesn't list ScooterJSON.** It used to, with `"Optional": true`, but Unreal
+treats even an optional reference as a dependency. Found in UE 5.8:
 
-| Project | ScooterJSON installed in | Enabled? |
-|---------|--------------------------|----------|
-| Any | The project's `Plugins` folder | Yes, because project plugins are on by default |
-| Blueprint-only | The engine | **No.** The engine's own receipt doesn't list it, so the reference is ignored without a message |
-| C++, after building the editor target | The engine | Yes. The project's receipt lists it once UnrealBuildTool has followed the reference |
-| Any | Nowhere | ScooterUtils loads normally |
+- Once the project's editor target had been built with ScooterJSON, turning on ScooterUtils loaded
+  ScooterJSON too, even when the project turned it off (`ConfigureEnabledPluginForTarget` in
+  `PluginManager.cpp`).
+- Turning off ScooterJSON in the **Plugins** window asked to turn off ScooterUtils as well, and
+  refusing cancelled the change (`SPluginTile.cpp`).
 
-The engine-installed rows were simulated with `"EnabledByDefault": false` in a project copy,
-which gives the same default. A Blueprint-only user who installs both plugins from Fab must
-therefore enable ScooterJSON by hand. Ways to close that, undecided unless noted:
+Nothing in ScooterUtils uses ScooterJSON, so each plugin is now turned on and off by itself:
+
+| ScooterJSON installed in | On by default? |
+|--------------------------|----------------|
+| The project's `Plugins` folder | Yes, because project plugins are |
+| The engine, for example from Fab | No. It has to be enabled in each project |
+
+Other ways to turn it on for engine installs, undecided unless noted:
 
 1. `"EnabledByDefault": true` in `ScooterJSON.uplugin`. `BuildPlugin` strips it from packaged
    plugins, so it wouldn't help a Fab install.
-2. A required dependency. It does enable ScooterJSON in that project, but ScooterUtils then
-   fails to load when ScooterJSON isn't installed.
+2. A required dependency. Decided against: ScooterUtils then fails to load when ScooterJSON isn't
+   installed, and the two can't be turned off separately.
 3. A startup notice in ScooterUtils when ScooterJSON isn't enabled. Decided against.
 
 ### Without the New Plugin
@@ -188,7 +189,7 @@ warnings or lost connections, and every output is identical.
 
 Both are now in UE_ScooterJSON's `notes/TODO.md`:
 
-1. How to enable ScooterJSON for Blueprint-only users who install it in the engine (see
+1. How to enable ScooterJSON for users who install it in the engine (see
    [Closing the Gap](#closing-the-gap)).
 2. Whether the nodes keep the **Scooter Utilities** Blueprint category in their new home. They
    do for now. `[Proposed — unconfirmed]`
