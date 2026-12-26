@@ -21,10 +21,10 @@
 #include "ScooterUtilsSettingsCustomization.h"
 #include "PropertyEditorModule.h"
 #include "Framework/Application/SlateApplication.h"
-#include "Editor/UnrealEdEngine.h"
-#include "UnrealEdGlobals.h"
 
 #define LOCTEXT_NAMESPACE "FScooterUtilsModule"
+
+DEFINE_LOG_CATEGORY(LogScooterUtils);
 
 void FScooterUtilsModule::AddModuleListeners()
 {
@@ -46,8 +46,6 @@ void FScooterUtilsModule::AddModuleListeners()
 void FScooterUtilsModule::StartupModule()
 {
 	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
-	MyHandle = FCoreDelegates::OnEndFrame.AddRaw(this, &FScooterUtilsModule::EditorIsFullyLoaded);
-
 	if (FSlateApplication::IsInitialized())
 	{
 		FScooterUtilsStyle::Initialize();
@@ -86,11 +84,7 @@ void FScooterUtilsModule::StartupModule()
 
 	if (!IsRunningCommandlet())
 	{
-		AddModuleListeners();
-		for (int32 i = 0; i < ModuleListeners.Num(); ++i)
-		{
-			ModuleListeners[i]->OnStartupModule();
-		}
+		StartListeners();
 	}
 	/* for future reference when I get to working on plugin management -
 	   from: PluginBrowserModule.cpp
@@ -111,6 +105,11 @@ void FScooterUtilsModule::ShutdownModule()
 	// This function may be called during shutdown to clean up your module.  For modules that support dynamic reloading,
 	// we call this function before unloading the module.
 
+	if (UObjectInitialized())
+	{
+		StopListeners();
+	}
+
 	FScooterUtilsStyle::Shutdown();
 
 	if (FPropertyEditorModule *PropertyModule = FModuleManager::GetModulePtr<FPropertyEditorModule>("PropertyEditor"))
@@ -126,25 +125,22 @@ void FScooterUtilsModule::ShutdownModule()
 	}
 }
 
-void FScooterUtilsModule::EditorIsFullyLoaded() const
+void FScooterUtilsModule::StartListeners()
 {
-	if (GEngine && GUnrealEd)
+	AddModuleListeners();
+	for (const TSharedRef<IScooterUtilsModuleListenerInterface> &Listener : ModuleListeners)
 	{
-		FCoreDelegates::OnEndFrame.Remove(MyHandle);
-		if (GetMutableDefault<UScooterUtilsSettings>()->GetShowViewportFPS())
-		{
-			ShowViewportFPS();
-		}
-	}
-	else
-	{
-		UE_LOG(LogTemp, Warning, TEXT("FPS in Viewport: GEngine or GUnrealEd is still do not exist for whatever reason..."));
+		Listener->OnStartupModule();
 	}
 }
-void FScooterUtilsModule::ShowViewportFPS()
+
+void FScooterUtilsModule::StopListeners()
 {
-	const FString FPS = "FPS";
-	GEngine->ExecEngineStat(GUnrealEd->GetWorld(), GUnrealEd->GetWorld()->GetGameViewport(), *FPS);
+	for (int32 Index = ModuleListeners.Num() - 1; Index >= 0; --Index)
+	{
+		ModuleListeners[Index]->OnShutdownModule();
+	}
+	ModuleListeners.Empty();
 }
 
 #undef LOCTEXT_NAMESPACE

@@ -45,8 +45,10 @@ lists as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
 
 ## Startup Console Commands
 
-- `ScooterUtilsStartupCommands` runs the list from the second end-of-frame with a world and a viewport.
-  **Show Viewport FPS** blindly toggles its stat in the first, so anything that sets stats must come later.
+- `ScooterUtilsStartupCommands` applies **Show Viewport FPS**, then runs the list, at the first end-of-frame
+  with a world and a viewport.
+- Unreal's `stat` commands are toggles, and it reopens viewports with the stats they had. Set a stat with
+  `SetStatShown`, never by running the command.
 - Decide whether a stat is on with `IsStatShown`, which asks the engine's own `StatCheckEnabled`. While the
   editor is in the background every viewport has a "not realtime" override, and stats count as off.
 - To try startup behavior without touching the real settings, copy `EditorSettings.ini` and pass

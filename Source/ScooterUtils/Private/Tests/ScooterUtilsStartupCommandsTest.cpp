@@ -2,6 +2,7 @@
 
 #include "ScooterUtilsStartupCommands.h"
 #include "ScooterUtilsMenu.h"
+#include "ScooterUtilsSettings.h"
 #include "Editor.h"
 #include "HAL/IConsoleManager.h"
 #include "LevelEditorViewport.h"
@@ -62,8 +63,7 @@ bool FScooterUtilsStartupCommandsGateTest::RunTest(const FString &Parameters)
 		FStartupGate Gate;
 		TestFalse("No world", Gate.Tick(false, false, 100.0));
 		TestFalse("No viewport yet", Gate.Tick(true, false, 101.0));
-		TestFalse("First ready frame belongs to Show Viewport FPS", Gate.Tick(true, true, 102.0));
-		TestTrue("Second ready frame runs the commands", Gate.Tick(true, true, 103.0));
+		TestTrue("First ready frame runs the commands", Gate.Tick(true, true, 102.0));
 		TestFalse("Only once", Gate.Tick(true, true, 104.0));
 	}
 	{
@@ -112,7 +112,7 @@ bool FScooterUtilsStartupCommandsStatTest::RunTest(const FString &Parameters)
 	Viewport->RemoveRealtimeOverride(Background, false);
 	TestTrue("Run while in the background: on when back", IsStatShown(Viewport, "unit"));
 
-	GEngine->ExecEngineStat(World, Viewport, TEXT("FPS"));
+	SetStatShown(World, Viewport, "FPS", true);
 	TestTrue("Show Viewport FPS turned the stat on", IsStatShown(Viewport, "fps"));
 	Run({"stat fps"}, World, Viewport);
 	TestTrue("Also listed: still on", IsStatShown(Viewport, "fps"));
@@ -127,6 +127,43 @@ bool FScooterUtilsStartupCommandsStatTest::RunTest(const FString &Parameters)
 	{
 		Run({"stat fps"}, World, Viewport);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsShowViewportFPSTest, "ScooterUtils.ShowViewportFPS.FollowsSetting",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FScooterUtilsShowViewportFPSTest::RunTest(const FString &Parameters)
+{
+	using namespace ScooterUtilsStartupCommands;
+	FCommonViewportClient *Viewport = GetTargetViewport();
+	if (!TestNotNull("A viewport is open", Viewport))
+	{
+		return false;
+	}
+	UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+	const bool bSetting = Settings->GetShowViewportFPS();
+	const bool bWasShown = IsStatShown(Viewport, "FPS");
+
+	Settings->SetShowViewportFPS(true);
+	TestTrue("On", IsStatShown(Viewport, "FPS"));
+	Settings->SetShowViewportFPS(true);
+	TestTrue("Still on when it was already showing", IsStatShown(Viewport, "FPS"));
+	Settings->SetShowViewportFPS(false);
+	TestFalse("Off", IsStatShown(Viewport, "FPS"));
+	Settings->SetShowViewportFPS(false);
+	TestFalse("Still off when it was already hidden", IsStatShown(Viewport, "FPS"));
+
+	FLevelEditorViewportClient *LevelViewport = FindLevelViewport();
+	Settings->SetShowViewportFPS(true);
+	const FText Background = FText::FromString("ScooterUtilsTest");
+	LevelViewport->AddRealtimeOverride(false, Background);
+	SetStatShown(LevelViewport->GetWorld(), LevelViewport, "FPS", false);
+	LevelViewport->RemoveRealtimeOverride(Background, false);
+	TestFalse("Turned off while in the background", LevelViewport->IsStatEnabled("FPS"));
+
+	Settings->SetShowViewportFPS(bSetting);
+	SetStatShown(GetTargetWorld(), Viewport, "FPS", bWasShown);
 	return true;
 }
 

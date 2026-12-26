@@ -31,12 +31,10 @@ public:
 		return FModuleManager::LoadModuleChecked<FScooterUtilsModule>("ScooterUtils");
 	}
 
-	void EditorIsFullyLoaded() const;
-	FDelegateHandle MyHandle;
-
 protected:
-	TArray<TSharedRef<IScooterUtilsModuleListenerInterface>> ModuleListeners;
+	void StartListeners();
+	/** Shuts the listeners down in reverse order, so each one can still use those started before it. */
+	void StopListeners();
 
-private:
-	static void ShowViewportFPS();
+	TArray<TSharedRef<IScooterUtilsModuleListenerInterface>> ModuleListeners;
 };
