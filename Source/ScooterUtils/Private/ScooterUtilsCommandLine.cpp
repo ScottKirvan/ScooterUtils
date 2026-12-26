@@ -11,10 +11,10 @@ namespace
 	const FString LiveCodingKey(TEXT("livecoding"));
 	const FString MapKey(TEXT("map"));
 
-	TArray<FString> Tokenize(const FString &CommandLine)
+	TArray<FString> Tokenize(const FString& CommandLine)
 	{
 		TArray<FString> Tokens;
-		const TCHAR *Stream = *CommandLine;
+		const TCHAR* Stream = *CommandLine;
 		while (true)
 		{
 			while (FChar::IsWhitespace(*Stream))
@@ -37,18 +37,18 @@ namespace
 		}
 	}
 
-	FString Join(const TArray<FString> &Tokens)
+	FString Join(const TArray<FString>& Tokens)
 	{
 		return FString::Join(Tokens, TEXT(" "));
 	}
 
-	bool IsSwitch(const FString &Token)
+	bool IsSwitch(const FString& Token)
 	{
 		return Token.TrimQuotes().StartsWith(TEXT("-"));
 	}
 
 	/** Two tokens with the same key can't both be on a command line. */
-	FString GetKey(const FString &Token)
+	FString GetKey(const FString& Token)
 	{
 		static const TSet<FString> RhiNames = {TEXT("dx11"), TEXT("d3d11"), TEXT("dx12"), TEXT("d3d12"), TEXT("vulkan"), TEXT("opengl"), TEXT("platformrhi")};
 		static const TSet<FString> FeatureLevelNames = {TEXT("sm5"), TEXT("sm6"), TEXT("es31"), TEXT("featureleveles31"), TEXT("featureleveles3_1")};
@@ -83,18 +83,18 @@ namespace
 		return bHasValue ? TEXT("-") + Name + TEXT("=") : TEXT("-") + Name;
 	}
 
-	void RemoveKeys(TArray<FString> &Tokens, TSet<FString> Keys)
+	void RemoveKeys(TArray<FString>& Tokens, TSet<FString> Keys)
 	{
 		// A forced feature level was chosen for the RHI it came with, e.g. -sm6 doesn't work on DX11.
 		if (Keys.Contains(RhiKey))
 		{
 			Keys.Add(FeatureLevelKey);
 		}
-		Tokens.RemoveAll([&Keys](const FString &Token)
+		Tokens.RemoveAll([&Keys](const FString& Token)
 						 { return Keys.Contains(GetKey(Token)); });
 	}
 
-	TArray<FString> TokenizeWithoutProject(const FString &CommandLine, const FString &ProjectName)
+	TArray<FString> TokenizeWithoutProject(const FString& CommandLine, const FString& ProjectName)
 	{
 		TArray<FString> Tokens = Tokenize(CommandLine);
 
@@ -109,7 +109,7 @@ namespace
 		{
 			Tokens.RemoveAt(0);
 		}
-		Tokens.RemoveAll([](const FString &Token)
+		Tokens.RemoveAll([](const FString& Token)
 						 {
 			const FString Unquoted = Token.TrimQuotes();
 			return Unquoted.StartsWith(TEXT("-project="))
@@ -118,29 +118,29 @@ namespace
 	}
 }
 
-FString ScooterUtilsCommandLine::RemoveProject(const FString &CommandLine, const FString &ProjectName)
+FString ScooterUtilsCommandLine::RemoveProject(const FString& CommandLine, const FString& ProjectName)
 {
 	return Join(TokenizeWithoutProject(CommandLine, ProjectName));
 }
 
-FString ScooterUtilsCommandLine::RemoveProjectAndMap(const FString &CommandLine, const FString &ProjectName)
+FString ScooterUtilsCommandLine::RemoveProjectAndMap(const FString& CommandLine, const FString& ProjectName)
 {
 	TArray<FString> Tokens = TokenizeWithoutProject(CommandLine, ProjectName);
 	RemoveKeys(Tokens, {MapKey});
 	return Join(Tokens);
 }
 
-FString ScooterUtilsCommandLine::AddOptions(const FString &CommandLine, const FString &Options)
+FString ScooterUtilsCommandLine::AddOptions(const FString& CommandLine, const FString& Options)
 {
 	const TArray<FString> NewTokens = TokenizeWithoutProject(Options, FString());
 	TSet<FString> NewKeys;
 	TArray<FString> Added;
-	for (const FString &Token : NewTokens)
+	for (const FString& Token : NewTokens)
 	{
 		const FString Key = GetKey(Token);
 		if (IsSwitch(Token))
 		{
-			Added.RemoveAll([&Key](const FString &Other)
+			Added.RemoveAll([&Key](const FString& Other)
 							{ return GetKey(Other) == Key; });
 		}
 		NewKeys.Add(Key);
@@ -153,16 +153,16 @@ FString ScooterUtilsCommandLine::AddOptions(const FString &CommandLine, const FS
 	return Join(Tokens);
 }
 
-FString ScooterUtilsCommandLine::RemoveOption(const FString &CommandLine, const FString &Option)
+FString ScooterUtilsCommandLine::RemoveOption(const FString& CommandLine, const FString& Option)
 {
 	TArray<FString> Tokens = Tokenize(CommandLine);
 	RemoveKeys(Tokens, {GetKey(Option)});
 	return Join(Tokens);
 }
 
-bool ScooterUtilsCommandLine::HasOption(const FString &CommandLine, const FString &Option)
+bool ScooterUtilsCommandLine::HasOption(const FString& CommandLine, const FString& Option)
 {
 	const FString Key = GetKey(Option);
-	return Tokenize(CommandLine).ContainsByPredicate([&Key](const FString &Token)
+	return Tokenize(CommandLine).ContainsByPredicate([&Key](const FString& Token)
 													 { return GetKey(Token) == Key; });
 }

@@ -86,7 +86,7 @@ public:
 	SLATE_EVENT(FSimpleDelegate, OnClose)
 	SLATE_END_ARGS()
 
-	void Construct(const FArguments &InArgs)
+	void Construct(const FArguments& InArgs)
 	{
 		OnClose = InArgs._OnClose;
 		bRolling = !IsReducedMotionOn();
@@ -111,17 +111,17 @@ public:
 											  .HeightOverride(ViewHeight)
 												  [SNew(SOverlay)
 												   + SOverlay::Slot()
-														 [SAssignNew(ScrollBox, SScrollBox)
-															  .ScrollBarVisibility(bRolling ? EVisibility::Collapsed : EVisibility::Visible)
-															  .OnUserScrolled(this, &SScooterUtilsCreditsDialog::HandleUserScrolled)
-														  + SScrollBox::Slot()
-																[MakeSpacer(1.0f)]
-														  + SScrollBox::Slot()
-																[SAssignNew(Track, SBox)
-																	 .RenderOpacity(bRolling ? 0.0f : 1.0f)
-																		 [MakeTrack()]]
-														  + SScrollBox::Slot()
-																[MakeSpacer(0.5f)]]
+													   [SAssignNew(ScrollBox, SScrollBox)
+															.ScrollBarVisibility(bRolling ? EVisibility::Collapsed : EVisibility::Visible)
+															.OnUserScrolled(this, &SScooterUtilsCreditsDialog::HandleUserScrolled)
+														+ SScrollBox::Slot()
+															[MakeSpacer(1.0f)]
+														+ SScrollBox::Slot()
+															[SAssignNew(Track, SBox)
+																 .RenderOpacity(bRolling ? 0.0f : 1.0f)
+																	 [MakeTrack()]]
+														+ SScrollBox::Slot()
+															[MakeSpacer(0.5f)]]
 												   + SOverlay::Slot()
 														 .VAlign(VAlign_Top)
 															 [MakeEdgeFade(true)]
@@ -147,7 +147,7 @@ public:
 
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 
-	virtual FReply OnKeyDown(const FGeometry &MyGeometry, const FKeyEvent &InKeyEvent) override
+	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override
 	{
 		if (InKeyEvent.GetKey() == EKeys::Escape)
 		{
@@ -161,7 +161,7 @@ public:
 		return SCompoundWidget::OnKeyDown(MyGeometry, InKeyEvent);
 	}
 
-	virtual FReply OnPreviewMouseButtonDown(const FGeometry &MyGeometry, const FPointerEvent &MouseEvent) override
+	virtual FReply OnPreviewMouseButtonDown(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent) override
 	{
 		if (ScrollBox->GetTickSpaceGeometry().IsUnderLocation(MouseEvent.GetScreenSpacePosition()))
 		{
@@ -170,7 +170,7 @@ public:
 		return FReply::Unhandled();
 	}
 
-	virtual void OnFocusChanging(const FWeakWidgetPath &PreviousFocusPath, const FWidgetPath &NewWidgetPath, const FFocusEvent &InFocusEvent) override
+	virtual void OnFocusChanging(const FWeakWidgetPath& PreviousFocusPath, const FWidgetPath& NewWidgetPath, const FFocusEvent& InFocusEvent) override
 	{
 		if (NewWidgetPath.ContainsWidget(ScrollBox.Get()))
 		{
@@ -202,7 +202,7 @@ private:
 	TSharedRef<SWidget> MakeTrack()
 	{
 		TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
-		for (const ScooterUtilsCredits::FSection &Section : ScooterUtilsCredits::GetSections())
+		for (const ScooterUtilsCredits::FSection& Section : ScooterUtilsCredits::GetSections())
 		{
 			List->AddSlot()
 				.AutoHeight()
@@ -212,7 +212,7 @@ private:
 						 .Text(Section.Title)
 						 .Font(FCoreStyle::GetDefaultFontStyle("Regular", 9))
 						 .ColorAndOpacity(FSlateColor::UseSubduedForeground())];
-			for (const ScooterUtilsCredits::FEntry &Entry : Section.Entries)
+			for (const ScooterUtilsCredits::FEntry& Entry : Section.Entries)
 			{
 				List->AddSlot()
 					.AutoHeight()
@@ -239,7 +239,7 @@ private:
 		return List;
 	}
 
-	TSharedRef<SWidget> MakeMutedText(const FText &Text)
+	TSharedRef<SWidget> MakeMutedText(const FText& Text)
 	{
 		return SNew(STextBlock)
 			.Text(Text)
@@ -304,7 +304,7 @@ TSharedRef<SWidget> ScooterUtilsCredits::MakeDialog(FSimpleDelegate OnClose)
 		.OnClose(OnClose);
 }
 
-void ScooterUtilsCredits::Show(const TSharedRef<SWidget> &Parent)
+void ScooterUtilsCredits::Show(const TSharedRef<SWidget>& Parent)
 {
 	TSharedRef<SWindow> Window = SNew(SWindow)
 									 .Title(LOCTEXT("WindowTitle", "ScooterUtils Credits"))

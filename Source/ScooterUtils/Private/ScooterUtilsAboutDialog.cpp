@@ -26,7 +26,7 @@
 
 namespace
 {
-	const TCHAR *GitHubUrl = TEXT("https://github.com/ScottKirvan/ScooterUtils");
+	const TCHAR* GitHubUrl = TEXT("https://github.com/ScottKirvan/ScooterUtils");
 	constexpr float CopiedMessageSeconds = 2.0f;
 }
 
@@ -59,12 +59,12 @@ public:
 	SLATE_EVENT(FSimpleDelegate, OnClose)
 	SLATE_END_ARGS()
 
-	void Construct(const FArguments &InArgs)
+	void Construct(const FArguments& InArgs)
 	{
 		OnClose = InArgs._OnClose;
 
 		TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox);
-		for (const ScooterUtilsAbout::FLinkRow &Row : ScooterUtilsAbout::GetLinkRows())
+		for (const ScooterUtilsAbout::FLinkRow& Row : ScooterUtilsAbout::GetLinkRows())
 		{
 			Rows->AddSlot()
 				.AutoHeight()
@@ -73,7 +73,7 @@ public:
 		}
 
 		TSharedRef<SHorizontalBox> Footer = SNew(SHorizontalBox);
-		for (const ScooterUtilsAbout::FFooterLink &Link : ScooterUtilsAbout::GetFooterLinks())
+		for (const ScooterUtilsAbout::FFooterLink& Link : ScooterUtilsAbout::GetFooterLinks())
 		{
 			Footer->AddSlot()
 				.AutoWidth()
@@ -126,7 +126,7 @@ public:
 
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 
-	virtual FReply OnKeyDown(const FGeometry &MyGeometry, const FKeyEvent &InKeyEvent) override
+	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override
 	{
 		if (InKeyEvent.GetKey() == EKeys::Escape)
 		{
@@ -161,7 +161,7 @@ private:
 								.ColorAndOpacity(FSlateColor::UseSubduedForeground())]];
 	}
 
-	TSharedRef<SWidget> MakeFooterButton(const ScooterUtilsAbout::FFooterLink &Link)
+	TSharedRef<SWidget> MakeFooterButton(const ScooterUtilsAbout::FFooterLink& Link)
 	{
 		return SNew(SBox)
 			.WidthOverride(44.0f)
@@ -188,9 +188,9 @@ private:
 							  .ColorAndOpacity(FSlateColor::UseSubduedForeground())]];
 	}
 
-	TSharedRef<SWidget> MakeLinkRow(const ScooterUtilsAbout::FLinkRow &Link)
+	TSharedRef<SWidget> MakeLinkRow(const ScooterUtilsAbout::FLinkRow& Link)
 	{
-		const FButtonStyle *ButtonStyle = Link.bPrimary
+		const FButtonStyle* ButtonStyle = Link.bPrimary
 			? &FAppStyle::Get().GetWidgetStyle<FButtonStyle>("FlatButton.Success")
 			: &FAppStyle::Get().GetWidgetStyle<FButtonStyle>("Button");
 		const FName TextStyle = Link.bPrimary ? FName("FlatButton.DefaultTextStyle") : FName("ButtonText");
@@ -278,15 +278,15 @@ void ScooterUtilsAbout::Show()
 	}
 
 	TSharedRef<SWindow> Window = SNew(SWindow)
-				 .Title(LOCTEXT("WindowTitle", "About ScooterUtils"))
-				 .SizingRule(ESizingRule::Autosized)
-				 .AutoCenter(EAutoCenter::PreferredWorkArea)
-				 .SupportsMaximize(false)
-				 .SupportsMinimize(false);
+									 .Title(LOCTEXT("WindowTitle", "About ScooterUtils"))
+									 .SizingRule(ESizingRule::Autosized)
+									 .AutoCenter(EAutoCenter::PreferredWorkArea)
+									 .SupportsMaximize(false)
+									 .SupportsMinimize(false);
 
 	TWeakPtr<SWindow> WeakWindow = Window;
 	TSharedRef<SWidget> Dialog = MakeDialog(FSimpleDelegate::CreateLambda([WeakWindow]()
-														{
+																		  {
 					if (TSharedPtr<SWindow> PinnedWindow = WeakWindow.Pin())
 					{
 						PinnedWindow->RequestDestroyWindow();

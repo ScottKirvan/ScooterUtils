@@ -43,5 +43,5 @@ namespace ScooterUtilsCredits
 	TSharedRef<SWidget> MakeDialog(FSimpleDelegate OnClose);
 
 	/** Opens the credits on top of the window that contains Parent. */
-	void Show(const TSharedRef<SWidget> &Parent);
+	void Show(const TSharedRef<SWidget>& Parent);
 }

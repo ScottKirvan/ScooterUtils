@@ -31,6 +31,6 @@ public:
 
 	/** Values for the {placeholders} in script paths and arguments. */
 	static TMap<FString, FString> GetPlaceholders();
-	static TArray<FScooterUtilsScriptEntry> GetEntries(const TArray<FScooterUtilsScript> &Scripts, const TMap<FString, FString> &Placeholders);
-	static FScooterUtilsScriptCommand GetCommand(const FString &ScriptFile, const FString &Arguments);
+	static TArray<FScooterUtilsScriptEntry> GetEntries(const TArray<FScooterUtilsScript>& Scripts, const TMap<FString, FString>& Placeholders);
+	static FScooterUtilsScriptCommand GetCommand(const FString& ScriptFile, const FString& Arguments);
 };

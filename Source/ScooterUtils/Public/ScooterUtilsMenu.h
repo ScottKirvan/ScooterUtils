@@ -28,5 +28,5 @@ protected:
 	//************************
 	// UI Command functions
 	void MenuRestartEditor(); // restart editor
-	void MenuShowExplorer();  // open project folder
+	void MenuShowExplorer(); // open project folder
 };

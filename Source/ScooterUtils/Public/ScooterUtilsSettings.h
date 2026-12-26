@@ -26,7 +26,7 @@ public:
 	void UpdateViewportFPS();
 
 	/** Moves a setting saved under an old name to its new one. Returns whether there was an old one. A value already saved under the new name wins. */
-	static bool RenameConfigKey(const FString &Filename, const FString &Section, const FString &OldKey, const FString &NewKey);
+	static bool RenameConfigKey(const FString& Filename, const FString& Section, const FString& OldKey, const FString& NewKey);
 
 private:
 	void UpdatePluginEnabledByDefault(bool bEnabled);
@@ -35,7 +35,7 @@ protected:
 	// UObject overrides
 
 #if WITH_EDITOR
-	virtual void PostEditChangeProperty(struct FPropertyChangedEvent &PropertyChangedEvent) override;
+	virtual void PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent) override;
 #endif // WITH_EDITOR
 
 public:
@@ -215,7 +215,7 @@ public:
 	 * @return The delegate.
 	 */
 	DECLARE_EVENT_OneParam(UEditorStyleSettings, FSettingChangedEvent, FName /*PropertyName*/);
-	FSettingChangedEvent &OnSettingChanged() { return SettingChangedEvent; }
+	FSettingChangedEvent& OnSettingChanged() { return SettingChangedEvent; }
 
 	// Holds an event delegate that is executed when a setting has changed.
 	FSettingChangedEvent SettingChangedEvent;

@@ -46,10 +46,10 @@ namespace
 		FPlatformProcess::LaunchFileInDefaultExternalApplication(*LogFile, nullptr, ELaunchVerb::Open);
 	}
 
-	void PopulateFolderMenu(UToolMenu *Menu)
+	void PopulateFolderMenu(UToolMenu* Menu)
 	{
-		FToolMenuSection &Section = Menu->AddSection("ScooterUtilsFolders");
-		for (const FScooterUtilsFolder &Folder : FScooterUtilsOpenFolders::GetFolders())
+		FToolMenuSection& Section = Menu->AddSection("ScooterUtilsFolders");
+		for (const FScooterUtilsFolder& Folder : FScooterUtilsOpenFolders::GetFolders())
 		{
 			Section.AddMenuEntry(
 				Folder.Name,
@@ -75,7 +75,7 @@ TArray<FScooterUtilsFolder> FScooterUtilsOpenFolders::GetFolders()
 	}
 	Folders.Add({"OpenEngineFolder", LOCTEXT("EngineFolder", "Engine Install"), FPaths::RootDir()});
 
-	for (FScooterUtilsFolder &Folder : Folders)
+	for (FScooterUtilsFolder& Folder : Folders)
 	{
 		Folder.Path = FPaths::ConvertRelativePathToFull(Folder.Path);
 	}
@@ -90,8 +90,8 @@ FString FScooterUtilsOpenFolders::GetLogFile()
 void FScooterUtilsOpenFolders::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(OpenFoldersOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->AddSection("ScooterUtilsOpen", LOCTEXT("OpenSection", "Open"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->AddSection("ScooterUtilsOpen", LOCTEXT("OpenSection", "Open"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddSubMenu(
 		"OpenFolder",
 		LOCTEXT("OpenFolder", "Open Folder"),

@@ -7,14 +7,14 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsRenameConfigKeyTest, "ScooterUtils.Settings.RenamedSettingKeepsValue",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsRenameConfigKeyTest::RunTest(const FString &Parameters)
+bool FScooterUtilsRenameConfigKeyTest::RunTest(const FString& Parameters)
 {
-	const TCHAR *Section = TEXT("ScooterUtilsRenameTest");
+	const TCHAR* Section = TEXT("ScooterUtilsRenameTest");
 	auto Rename = [Section]()
 	{ return UScooterUtilsSettings::RenameConfigKey(GEditorSettingsIni, Section, TEXT("Old"), TEXT("bNew")); };
-	auto Get = [Section](const TCHAR *Key)
+	auto Get = [Section](const TCHAR* Key)
 	{
 		FString Value;
 		return GConfig->GetString(Section, Key, Value, GEditorSettingsIni) ? Value : FString(TEXT("none"));

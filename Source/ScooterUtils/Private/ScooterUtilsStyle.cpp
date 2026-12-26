@@ -52,7 +52,7 @@ void FScooterUtilsStyle::Shutdown()
 	}
 }
 
-const ISlateStyle &FScooterUtilsStyle::Get()
+const ISlateStyle& FScooterUtilsStyle::Get()
 {
 	return *StyleInstance;
 }

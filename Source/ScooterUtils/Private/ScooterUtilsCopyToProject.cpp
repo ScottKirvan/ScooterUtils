@@ -41,7 +41,7 @@ namespace ScooterUtilsCopyToProject
 {
 	namespace Private
 	{
-		using FObjectMap = TMap<UObject *, UObject *>;
+		using FObjectMap = TMap<UObject*, UObject*>;
 		using FSoftObjectMap = TMap<TSoftObjectPtr<UObject>, TSoftObjectPtr<UObject>>;
 
 		struct FCopiedAsset
@@ -56,12 +56,12 @@ namespace ScooterUtilsCopyToProject
 		class FReplaceReferencesInRows : public FArchiveReplaceObjectRef<UObject>
 		{
 		public:
-			FReplaceReferencesInRows(UDataTable &Table, const FObjectMap &Replacements)
+			FReplaceReferencesInRows(UDataTable& Table, const FObjectMap& Replacements)
 				: FArchiveReplaceObjectRef<UObject>(&Table, Replacements, EArchiveReplaceObjectFlags::DelayStart)
 			{
 				if (Table.RowStruct)
 				{
-					for (const TPair<FName, uint8 *> &Row : Table.GetRowMap())
+					for (const TPair<FName, uint8*>& Row : Table.GetRowMap())
 					{
 						Table.RowStruct->SerializeItem(*this, Row.Value, nullptr);
 					}
@@ -69,13 +69,13 @@ namespace ScooterUtilsCopyToProject
 			}
 		};
 
-		bool IsMap(const FAssetData &Asset)
+		bool IsMap(const FAssetData& Asset)
 		{
 			return Asset.AssetClassPath == UWorld::StaticClass()->GetClassPathName();
 		}
 
 		/** Adds the asset's package and, first, the packages it depends on. */
-		void VisitPackage(FName PackageName, const IAssetRegistry &Registry, TSet<FName> &Visited, TArray<FName> &OutPackages)
+		void VisitPackage(FName PackageName, const IAssetRegistry& Registry, TSet<FName>& Visited, TArray<FName>& OutPackages)
 		{
 			// An explicit stack, because dependency chains can be deep.
 			struct FFrame
@@ -89,7 +89,7 @@ namespace ScooterUtilsCopyToProject
 				if (IsCopyablePackage(Package) && !Visited.Contains(Package))
 				{
 					Visited.Add(Package);
-					FFrame &Frame = Stack.AddDefaulted_GetRef();
+					FFrame& Frame = Stack.AddDefaulted_GetRef();
 					Frame.Package = Package;
 					Registry.GetDependencies(Package, Frame.Dependencies);
 				}
@@ -111,10 +111,10 @@ namespace ScooterUtilsCopyToProject
 
 		TArray<FAssetData> AddDependencies(TConstArrayView<FAssetData> Assets)
 		{
-			const IAssetRegistry &Registry = IAssetRegistry::GetChecked();
+			const IAssetRegistry& Registry = IAssetRegistry::GetChecked();
 			TSet<FName> Visited;
 			TArray<FName> Packages;
-			for (const FAssetData &Asset : Assets)
+			for (const FAssetData& Asset : Assets)
 			{
 				VisitPackage(Asset.PackageName, Registry, Visited, Packages);
 			}
@@ -124,7 +124,7 @@ namespace ScooterUtilsCopyToProject
 			{
 				TArray<FAssetData> PackageAssets;
 				Registry.GetAssetsByPackageName(Package, PackageAssets);
-				for (const FAssetData &Asset : PackageAssets)
+				for (const FAssetData& Asset : PackageAssets)
 				{
 					// Copying a map copies its built lighting too.
 					if (IsCopyable(Asset) && Asset.AssetClassPath != UMapBuildDataRegistry::StaticClass()->GetClassPathName())
@@ -136,13 +136,13 @@ namespace ScooterUtilsCopyToProject
 			return Result;
 		}
 
-		FText DescribeFailure(const FAssetData &Asset, const FText &Reason)
+		FText DescribeFailure(const FAssetData& Asset, const FText& Reason)
 		{
 			return FText::Format(LOCTEXT("Failure", "{0} was not copied: {1}"), FText::FromName(Asset.PackageName), Reason);
 		}
 
 		/** The engine shows a modal dialog for some of these, so they're checked before it's asked to duplicate. */
-		bool CanDuplicate(const FAssetData &Asset, const UObject *Source, EDependencies Dependencies, FText &OutReason)
+		bool CanDuplicate(const FAssetData& Asset, const UObject* Source, EDependencies Dependencies, FText& OutReason)
 		{
 			if (!Source)
 			{
@@ -154,14 +154,14 @@ namespace ScooterUtilsCopyToProject
 				OutReason = LOCTEXT("Cooked", "it is cooked, so its editor data is missing.");
 				return false;
 			}
-			if (IsMap(Asset) && Dependencies == EDependencies::Copy &&
-				(ULevel::GetIsLevelPartitionedFromAsset(Asset) || ULevel::GetIsLevelUsingExternalActorsFromAsset(Asset)))
+			if (IsMap(Asset) && Dependencies == EDependencies::Copy
+				&& (ULevel::GetIsLevelPartitionedFromAsset(Asset) || ULevel::GetIsLevelUsingExternalActorsFromAsset(Asset)))
 			{
 				OutReason = LOCTEXT("ExternalActors", "maps that keep their actors in separate files can only be copied without dependencies.");
 				return false;
 			}
 
-			const IAssetTools &AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>("AssetTools").Get();
+			const IAssetTools& AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>("AssetTools").Get();
 			const TSharedPtr<IAssetTypeActions> Actions = AssetTools.GetAssetTypeActionsForClass(Source->GetClass()).Pin();
 			if (Actions.IsValid() && !Actions->CanDuplicate(Asset, &OutReason))
 			{
@@ -178,9 +178,9 @@ namespace ScooterUtilsCopyToProject
 		class FKeepOriginalsClean
 		{
 		public:
-			explicit FKeepOriginalsClean(const FString &CopyPackageName)
+			explicit FKeepOriginalsClean(const FString& CopyPackageName)
 			{
-				Handle = UPackage::PackageMarkedDirtyEvent.AddLambda([this, CopyPackageName](UPackage *Package, bool bWasDirty)
+				Handle = UPackage::PackageMarkedDirtyEvent.AddLambda([this, CopyPackageName](UPackage* Package, bool bWasDirty)
 																	 {
 					if (!bWasDirty && Package->GetName() != CopyPackageName && IsCopyablePackage(Package->GetFName()))
 					{
@@ -191,7 +191,7 @@ namespace ScooterUtilsCopyToProject
 			~FKeepOriginalsClean()
 			{
 				UPackage::PackageMarkedDirtyEvent.Remove(Handle);
-				for (UPackage *Package : Marked)
+				for (UPackage* Package : Marked)
 				{
 					Package->SetDirtyFlag(false);
 				}
@@ -199,10 +199,10 @@ namespace ScooterUtilsCopyToProject
 
 		private:
 			FDelegateHandle Handle;
-			TSet<UPackage *> Marked;
+			TSet<UPackage*> Marked;
 		};
 
-		bool Duplicate(UObject *Source, const FString &PackageName, FCopiedAsset &Out)
+		bool Duplicate(UObject* Source, const FString& PackageName, FCopiedAsset& Out)
 		{
 			ObjectTools::FPackageGroupName Destination;
 			Destination.PackageName = PackageName;
@@ -210,10 +210,10 @@ namespace ScooterUtilsCopyToProject
 
 			// Without the prompt, this deletes an asset that is in the way. MakeUnusedPackageName guarantees there is none.
 			constexpr bool bPromptToOverwrite = false;
-			TSet<UPackage *> RefusedPackages;
+			TSet<UPackage*> RefusedPackages;
 			const FKeepOriginalsClean KeepOriginalsClean(PackageName);
 			const bool bWasSelected = GEditor->GetSelectedObjects()->IsSelected(Source);
-			UObject *Copy = ObjectTools::DuplicateSingleObject(Source, Destination, RefusedPackages, bPromptToOverwrite, &Out.Objects);
+			UObject* Copy = ObjectTools::DuplicateSingleObject(Source, Destination, RefusedPackages, bPromptToOverwrite, &Out.Objects);
 			if (!bWasSelected)
 			{
 				// The engine leaves the original selected.
@@ -229,7 +229,7 @@ namespace ScooterUtilsCopyToProject
 			return true;
 		}
 
-		void AddReplacement(FObjectMap &Map, UObject *Source, UObject *Copy)
+		void AddReplacement(FObjectMap& Map, UObject* Source, UObject* Copy)
 		{
 			if (Source && Copy && Source != Copy)
 			{
@@ -237,7 +237,7 @@ namespace ScooterUtilsCopyToProject
 			}
 		}
 
-		void AddClassReplacement(FObjectMap &Map, UClass *Source, UClass *Copy)
+		void AddClassReplacement(FObjectMap& Map, UClass* Source, UClass* Copy)
 		{
 			if (Source && Copy)
 			{
@@ -250,11 +250,11 @@ namespace ScooterUtilsCopyToProject
 		FObjectMap MapAssets(TConstArrayView<FCopiedAsset> Copied)
 		{
 			FObjectMap Map;
-			for (const FCopiedAsset &Asset : Copied)
+			for (const FCopiedAsset& Asset : Copied)
 			{
 				AddReplacement(Map, Asset.Source.Get(), Asset.Copy.Get());
-				const UBlueprint *Source = Cast<UBlueprint>(Asset.Source.Get());
-				const UBlueprint *Copy = Cast<UBlueprint>(Asset.Copy.Get());
+				const UBlueprint* Source = Cast<UBlueprint>(Asset.Source.Get());
+				const UBlueprint* Copy = Cast<UBlueprint>(Asset.Copy.Get());
 				if (Source && Copy)
 				{
 					AddClassReplacement(Map, Source->GeneratedClass, Copy->GeneratedClass);
@@ -267,9 +267,9 @@ namespace ScooterUtilsCopyToProject
 		FObjectMap MapAllObjects(TConstArrayView<FCopiedAsset> Copied)
 		{
 			FObjectMap Map;
-			for (const FCopiedAsset &Asset : Copied)
+			for (const FCopiedAsset& Asset : Copied)
 			{
-				for (const TPair<TSoftObjectPtr<UObject>, TSoftObjectPtr<UObject>> &Pair : Asset.Objects)
+				for (const TPair<TSoftObjectPtr<UObject>, TSoftObjectPtr<UObject>>& Pair : Asset.Objects)
 				{
 					AddReplacement(Map, Pair.Key.Get(), Pair.Value.Get());
 				}
@@ -282,21 +282,21 @@ namespace ScooterUtilsCopyToProject
 		class FReplacePathsInText
 		{
 		public:
-			explicit FReplacePathsInText(const FObjectMap &Assets)
+			explicit FReplacePathsInText(const FObjectMap& Assets)
 			{
-				for (const TPair<UObject *, UObject *> &Pair : Assets)
+				for (const TPair<UObject*, UObject*>& Pair : Assets)
 				{
 					Paths.Emplace(Pair.Key->GetPathName(), Pair.Value->GetPathName());
 				}
 			}
 
-			void Apply(FString &Text) const
+			void Apply(FString& Text) const
 			{
 				if (!Text.Contains(TEXT("/")))
 				{
 					return;
 				}
-				for (const TPair<FString, FString> &Path : Paths)
+				for (const TPair<FString, FString>& Path : Paths)
 				{
 					int32 Start = 0;
 					while ((Start = Text.Find(Path.Key, ESearchCase::IgnoreCase, ESearchDir::FromStart, Start)) != INDEX_NONE)
@@ -312,22 +312,22 @@ namespace ScooterUtilsCopyToProject
 				}
 			}
 
-			void ApplyToDefaults(UObject *Copy) const
+			void ApplyToDefaults(UObject* Copy) const
 			{
-				if (UUserDefinedStruct *Struct = Cast<UUserDefinedStruct>(Copy))
+				if (UUserDefinedStruct* Struct = Cast<UUserDefinedStruct>(Copy))
 				{
-					for (FStructVariableDescription &Variable : FStructureEditorUtils::GetVarDesc(Struct))
+					for (FStructVariableDescription& Variable : FStructureEditorUtils::GetVarDesc(Struct))
 					{
 						Apply(Variable.DefaultValue);
 					}
 				}
-				TArray<UObject *> Objects;
+				TArray<UObject*> Objects;
 				GetObjectsWithOuter(Copy->GetPackage(), Objects);
-				for (UObject *Object : Objects)
+				for (UObject* Object : Objects)
 				{
-					if (UEdGraphNode *Node = Cast<UEdGraphNode>(Object))
+					if (UEdGraphNode* Node = Cast<UEdGraphNode>(Object))
 					{
-						for (UEdGraphPin *Pin : Node->Pins)
+						for (UEdGraphPin* Pin : Node->Pins)
 						{
 							Apply(Pin->DefaultValue);
 							Apply(Pin->AutogeneratedDefaultValue);
@@ -340,11 +340,11 @@ namespace ScooterUtilsCopyToProject
 			TArray<TPair<FString, FString>> Paths;
 		};
 
-		void ReplaceReferences(UObject *Copy, const FObjectMap &Replacements)
+		void ReplaceReferences(UObject* Copy, const FObjectMap& Replacements)
 		{
-			TArray<UObject *> Objects;
+			TArray<UObject*> Objects;
 			GetObjectsWithOuter(Copy->GetPackage(), Objects);
-			for (UObject *Object : Objects)
+			for (UObject* Object : Objects)
 			{
 				// Compiling rebuilds classes and structs from the asset; rewriting them in place would leave them inconsistent.
 				const bool bIsRoot = Object->GetOuter() == Copy->GetPackage() || Object->GetOuter()->IsA<UStruct>();
@@ -355,11 +355,11 @@ namespace ScooterUtilsCopyToProject
 				}
 			}
 
-			if (UUserDefinedStruct *Struct = Cast<UUserDefinedStruct>(Copy))
+			if (UUserDefinedStruct* Struct = Cast<UUserDefinedStruct>(Copy))
 			{
 				FArchiveReplaceObjectRef<UObject>(Struct->EditorData, Replacements, EArchiveReplaceObjectFlags::IgnoreOuterRef);
 			}
-			if (UDataTable *Table = Cast<UDataTable>(Copy))
+			if (UDataTable* Table = Cast<UDataTable>(Copy))
 			{
 				FReplaceReferencesInRows(*Table, Replacements);
 			}
@@ -368,27 +368,27 @@ namespace ScooterUtilsCopyToProject
 		/** Turns objects made from a copied Blueprint, such as actors placed in a copied map, into objects of the copy. */
 		void ReplaceBlueprintInstances(TConstArrayView<FCopiedAsset> Copied)
 		{
-			TSet<const UPackage *> CopiedPackages;
-			for (const FCopiedAsset &Asset : Copied)
+			TSet<const UPackage*> CopiedPackages;
+			for (const FCopiedAsset& Asset : Copied)
 			{
 				CopiedPackages.Add(Asset.Copy->GetPackage());
 			}
 
-			TMap<UClass *, UClass *> Classes;
-			TSet<UObject *> InstancesToKeep;
-			for (const FCopiedAsset &Asset : Copied)
+			TMap<UClass*, UClass*> Classes;
+			TSet<UObject*> InstancesToKeep;
+			for (const FCopiedAsset& Asset : Copied)
 			{
-				const UBlueprint *Source = Cast<UBlueprint>(Asset.Source.Get());
-				const UBlueprint *Copy = Cast<UBlueprint>(Asset.Copy.Get());
+				const UBlueprint* Source = Cast<UBlueprint>(Asset.Source.Get());
+				const UBlueprint* Copy = Cast<UBlueprint>(Asset.Copy.Get());
 				if (!Source || !Copy || !Source->GeneratedClass || !Copy->GeneratedClass)
 				{
 					continue;
 				}
 
 				bool bHasCopiedInstance = false;
-				TArray<UObject *> Instances;
+				TArray<UObject*> Instances;
 				GetObjectsOfClass(Source->GeneratedClass, Instances, false, RF_NoFlags);
-				for (UObject *Instance : Instances)
+				for (UObject* Instance : Instances)
 				{
 					if (CopiedPackages.Contains(Instance->GetPackage()))
 					{
@@ -417,13 +417,13 @@ namespace ScooterUtilsCopyToProject
 		TArray<FText> CompileBlueprints(TConstArrayView<FCopiedAsset> Copied)
 		{
 			TArray<TStrongObjectPtr<UBlueprint>> Compiled;
-			for (const FCopiedAsset &Asset : Copied)
+			for (const FCopiedAsset& Asset : Copied)
 			{
-				TArray<UObject *> Objects;
+				TArray<UObject*> Objects;
 				GetObjectsWithOuter(Asset.Copy->GetPackage(), Objects);
-				for (UObject *Object : Objects)
+				for (UObject* Object : Objects)
 				{
-					if (UBlueprint *Blueprint = Cast<UBlueprint>(Object))
+					if (UBlueprint* Blueprint = Cast<UBlueprint>(Object))
 					{
 						FBlueprintCompilationManager::QueueForCompilation(Blueprint);
 						Compiled.Emplace(Blueprint);
@@ -434,7 +434,7 @@ namespace ScooterUtilsCopyToProject
 			FBlueprintCompilationManager::FlushCompilationQueueAndReinstance();
 
 			TArray<FText> Errors;
-			for (const TStrongObjectPtr<UBlueprint> &Blueprint : Compiled)
+			for (const TStrongObjectPtr<UBlueprint>& Blueprint : Compiled)
 			{
 				if (Blueprint->Status == BS_Error)
 				{
@@ -449,15 +449,15 @@ namespace ScooterUtilsCopyToProject
 		{
 			TArray<FText> Descriptions;
 			const FObjectMap Assets = MapAssets(Copied);
-			TArray<UObject *> Originals;
+			TArray<UObject*> Originals;
 			Assets.GenerateKeyArray(Originals);
 
-			for (const FCopiedAsset &Asset : Copied)
+			for (const FCopiedAsset& Asset : Copied)
 			{
 				TSet<FName> StillReferenced;
-				TArray<UObject *> Objects;
+				TArray<UObject*> Objects;
 				GetObjectsWithOuter(Asset.Copy->GetPackage(), Objects);
-				for (UObject *Object : Objects)
+				for (UObject* Object : Objects)
 				{
 					if (!IsValid(Object) || Object->HasAnyFlags(RF_Transient))
 					{
@@ -467,9 +467,9 @@ namespace ScooterUtilsCopyToProject
 					{
 						StillReferenced.Add(Object->GetClass()->GetPackage()->GetFName());
 					}
-					TMap<UObject *, int32> Counts;
+					TMap<UObject*, int32> Counts;
 					FFindReferencersArchive(Object, Originals).GetReferenceCounts(Counts);
-					for (const TPair<UObject *, int32> &Count : Counts)
+					for (const TPair<UObject*, int32>& Count : Counts)
 					{
 						StillReferenced.Add(Count.Key->GetPackage()->GetFName());
 					}
@@ -484,7 +484,7 @@ namespace ScooterUtilsCopyToProject
 			return Descriptions;
 		}
 
-		bool ReferencesAnyOf(const FCopiedAsset &Asset, const TSet<FName> &Packages)
+		bool ReferencesAnyOf(const FCopiedAsset& Asset, const TSet<FName>& Packages)
 		{
 			TArray<FName> Dependencies;
 			IAssetRegistry::GetChecked().GetDependencies(Asset.Source->GetPackage()->GetFName(), Dependencies);
@@ -492,24 +492,24 @@ namespace ScooterUtilsCopyToProject
 													{ return Packages.Contains(Dependency); });
 		}
 
-		void PointCopiesAtEachOther(TConstArrayView<FCopiedAsset> Copied, TArray<FText> &OutWarnings)
+		void PointCopiesAtEachOther(TConstArrayView<FCopiedAsset> Copied, TArray<FText>& OutWarnings)
 		{
 			TSet<FName> SourcePackages;
-			for (const FCopiedAsset &Asset : Copied)
+			for (const FCopiedAsset& Asset : Copied)
 			{
 				SourcePackages.Add(Asset.Source->GetPackage()->GetFName());
 			}
 			const TArray<FCopiedAsset> Referencers = TArray<FCopiedAsset>(Copied).FilterByPredicate(
-				[&SourcePackages](const FCopiedAsset &Asset)
+				[&SourcePackages](const FCopiedAsset& Asset)
 				{ return ReferencesAnyOf(Asset, SourcePackages); });
-			const auto NeedsEditNotification = [](const UObject *Copy)
+			const auto NeedsEditNotification = [](const UObject* Copy)
 			{
 				return !Copy->IsA<UBlueprint>() && !Copy->IsA<UWorld>() && !Copy->IsA<UUserDefinedStruct>();
 			};
 
 			const FObjectMap Replacements = MapAllObjects(Copied);
 			const FReplacePathsInText ReplacePathsInText(MapAssets(Copied));
-			for (const FCopiedAsset &Asset : Referencers)
+			for (const FCopiedAsset& Asset : Referencers)
 			{
 				if (NeedsEditNotification(Asset.Copy.Get()))
 				{
@@ -519,9 +519,9 @@ namespace ScooterUtilsCopyToProject
 				ReplacePathsInText.ApplyToDefaults(Asset.Copy.Get());
 			}
 
-			for (const FCopiedAsset &Asset : Referencers)
+			for (const FCopiedAsset& Asset : Referencers)
 			{
-				if (UUserDefinedStruct *Struct = Cast<UUserDefinedStruct>(Asset.Copy.Get()))
+				if (UUserDefinedStruct* Struct = Cast<UUserDefinedStruct>(Asset.Copy.Get()))
 				{
 					FStructureEditorUtils::CompileStructure(Struct);
 				}
@@ -530,7 +530,7 @@ namespace ScooterUtilsCopyToProject
 			ReplaceBlueprintInstances(Copied);
 			OutWarnings.Append(CompileBlueprints(Referencers));
 
-			for (const FCopiedAsset &Asset : Referencers)
+			for (const FCopiedAsset& Asset : Referencers)
 			{
 				if (NeedsEditNotification(Asset.Copy.Get()))
 				{
@@ -543,19 +543,19 @@ namespace ScooterUtilsCopyToProject
 		}
 	}
 
-	UObject *FResult::FindCopyOf(const FSoftObjectPath &Source) const
+	UObject* FResult::FindCopyOf(const FSoftObjectPath& Source) const
 	{
-		const FCopy *Found = Copies.FindByPredicate([&Source](const FCopy &Copy)
+		const FCopy* Found = Copies.FindByPredicate([&Source](const FCopy& Copy)
 													{ return Copy.Source == Source; });
 		return Found ? Found->Object.Get() : nullptr;
 	}
 
-	TArray<UPackage *> FResult::GetPackages() const
+	TArray<UPackage*> FResult::GetPackages() const
 	{
-		TArray<UPackage *> Packages;
-		for (const FCopy &Copy : Copies)
+		TArray<UPackage*> Packages;
+		for (const FCopy& Copy : Copies)
 		{
-			if (const UObject *Object = Copy.Object.Get())
+			if (const UObject* Object = Copy.Object.Get())
 			{
 				Packages.AddUnique(Object->GetPackage());
 			}
@@ -566,9 +566,9 @@ namespace ScooterUtilsCopyToProject
 	TArray<FText> FindRemainingReferences(TConstArrayView<FCopy> Copies)
 	{
 		TArray<Private::FCopiedAsset> Copied;
-		for (const FCopy &Copy : Copies)
+		for (const FCopy& Copy : Copies)
 		{
-			Private::FCopiedAsset &Asset = Copied.AddDefaulted_GetRef();
+			Private::FCopiedAsset& Asset = Copied.AddDefaulted_GetRef();
 			Asset.Source.Reset(Copy.Source.ResolveObject());
 			Asset.Copy.Reset(Copy.Object.Get());
 			if (!Asset.Source.IsValid() || !Asset.Copy.IsValid())
@@ -579,43 +579,43 @@ namespace ScooterUtilsCopyToProject
 		return Private::DescribeRemainingReferences(Copied);
 	}
 
-	bool IsProjectFolder(const FString &FolderPath)
+	bool IsProjectFolder(const FString& FolderPath)
 	{
-		return (FolderPath == TEXT("/Game") || FolderPath.StartsWith(TEXT("/Game/"))) &&
-			   FPackageName::IsValidLongPackageName(FolderPath / TEXT("Asset"));
+		return (FolderPath == TEXT("/Game") || FolderPath.StartsWith(TEXT("/Game/")))
+			&& FPackageName::IsValidLongPackageName(FolderPath / TEXT("Asset"));
 	}
 
 	// Actors and objects saved outside their map only work inside that map.
-	static bool IsPartOfMap(const FString &PackageName)
+	static bool IsPartOfMap(const FString& PackageName)
 	{
-		return PackageName.Contains(FString::Printf(TEXT("/%s/"), FPackagePath::GetExternalActorsFolderName())) ||
-			   PackageName.Contains(FString::Printf(TEXT("/%s/"), FPackagePath::GetExternalObjectsFolderName()));
+		return PackageName.Contains(FString::Printf(TEXT("/%s/"), FPackagePath::GetExternalActorsFolderName()))
+			|| PackageName.Contains(FString::Printf(TEXT("/%s/"), FPackagePath::GetExternalObjectsFolderName()));
 	}
 
 	bool IsCopyablePackage(FName PackageName)
 	{
 		const FString Name = PackageName.ToString();
-		return FPackageName::IsValidLongPackageName(Name, true) &&
-			   !Name.StartsWith(TEXT("/Game/")) &&
-			   !FPackageName::IsScriptPackage(Name) &&
-			   !FPackageName::IsMemoryPackage(Name) &&
-			   !FPackageName::IsTempPackage(Name) &&
-			   !IsPartOfMap(Name);
+		return FPackageName::IsValidLongPackageName(Name, true)
+			&& !Name.StartsWith(TEXT("/Game/"))
+			&& !FPackageName::IsScriptPackage(Name)
+			&& !FPackageName::IsMemoryPackage(Name)
+			&& !FPackageName::IsTempPackage(Name)
+			&& !IsPartOfMap(Name);
 	}
 
-	bool IsCopyable(const FAssetData &Asset)
+	bool IsCopyable(const FAssetData& Asset)
 	{
 		return Asset.IsValid() && !Asset.IsRedirector() && IsCopyablePackage(Asset.PackageName);
 	}
 
-	FString MakeUnusedPackageName(const FString &FolderPath, const FString &AssetName, bool bIsMap)
+	FString MakeUnusedPackageName(const FString& FolderPath, const FString& AssetName, bool bIsMap)
 	{
-		const IAssetRegistry &Registry = IAssetRegistry::GetChecked();
-		const auto IsUsed = [&Registry](const FString &PackageName)
+		const IAssetRegistry& Registry = IAssetRegistry::GetChecked();
+		const auto IsUsed = [&Registry](const FString& PackageName)
 		{
 			TArray<FAssetData> Assets;
-			return FindPackage(nullptr, *PackageName) || FPackageName::DoesPackageExist(PackageName) ||
-				   (Registry.GetAssetsByPackageName(*PackageName, Assets) && Assets.Num() > 0);
+			return FindPackage(nullptr, *PackageName) || FPackageName::DoesPackageExist(PackageName)
+				|| (Registry.GetAssetsByPackageName(*PackageName, Assets) && Assets.Num() > 0);
 		};
 
 		FString PackageName = FolderPath / AssetName;
@@ -629,7 +629,7 @@ namespace ScooterUtilsCopyToProject
 	TArray<FAssetData> FindAssetsToCopy(TConstArrayView<FAssetData> Assets, EDependencies Dependencies)
 	{
 		TArray<FAssetData> Selected;
-		for (const FAssetData &Asset : Assets)
+		for (const FAssetData& Asset : Assets)
 		{
 			if (IsCopyable(Asset))
 			{
@@ -639,7 +639,7 @@ namespace ScooterUtilsCopyToProject
 		return Dependencies == EDependencies::Copy ? Private::AddDependencies(Selected) : Selected;
 	}
 
-	FResult CopyAssets(TConstArrayView<FAssetData> Assets, const FString &FolderPath, EDependencies Dependencies, TFunctionRef<bool(int32)> Confirm)
+	FResult CopyAssets(TConstArrayView<FAssetData> Assets, const FString& FolderPath, EDependencies Dependencies, TFunctionRef<bool(int32)> Confirm)
 	{
 		using namespace Private;
 
@@ -657,7 +657,7 @@ namespace ScooterUtilsCopyToProject
 		}
 
 		const TArray<FAssetData> AssetsToCopy = FindAssetsToCopy(Assets, Dependencies);
-		const bool bAddsAssets = AssetsToCopy.ContainsByPredicate([&Assets](const FAssetData &Asset)
+		const bool bAddsAssets = AssetsToCopy.ContainsByPredicate([&Assets](const FAssetData& Asset)
 																  { return !Assets.Contains(Asset); });
 		if (bAddsAssets && !Confirm(AssetsToCopy.Num()))
 		{
@@ -669,11 +669,11 @@ namespace ScooterUtilsCopyToProject
 		Progress.MakeDialogDelayed(0.5f);
 
 		TArray<FCopiedAsset> Copied;
-		for (const FAssetData &Asset : AssetsToCopy)
+		for (const FAssetData& Asset : AssetsToCopy)
 		{
 			Progress.EnterProgressFrame(1, FText::FromName(Asset.AssetName));
 
-			UObject *Source = Asset.GetAsset();
+			UObject* Source = Asset.GetAsset();
 			FText Reason;
 			if (!CanDuplicate(Asset, Source, Dependencies, Reason))
 			{

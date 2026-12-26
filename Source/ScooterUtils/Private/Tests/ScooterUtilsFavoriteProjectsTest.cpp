@@ -12,9 +12,9 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsFavoriteProjectEntriesTest, "ScooterUtils.FavoriteProjects.Entries",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsFavoriteProjectEntriesTest::RunTest(const FString &Parameters)
+bool FScooterUtilsFavoriteProjectEntriesTest::RunTest(const FString& Parameters)
 {
 	const FString Folder = FPaths::ConvertRelativePathToFull(FPaths::AutomationTransientDir() / TEXT("ScooterUtilsProjects"));
 	const FString Other = Folder / TEXT("Other.uproject");
@@ -45,9 +45,9 @@ bool FScooterUtilsFavoriteProjectEntriesTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsOtherEngineTest, "ScooterUtils.FavoriteProjects.OtherEngine",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsOtherEngineTest::RunTest(const FString &Parameters)
+bool FScooterUtilsOtherEngineTest::RunTest(const FString& Parameters)
 {
 	const FString Project = FPaths::ConvertRelativePathToFull(FPaths::AutomationTransientDir() / TEXT("ScooterUtilsProjects/Old.uproject"));
 	ON_SCOPE_EXIT
@@ -66,13 +66,13 @@ bool FScooterUtilsOtherEngineTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsFavoriteProjectsMenuTest, "ScooterUtils.FavoriteProjects.Menu",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsFavoriteProjectsMenuTest::RunTest(const FString &Parameters)
+bool FScooterUtilsFavoriteProjectsMenuTest::RunTest(const FString& Parameters)
 {
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Favorite Projects is in the menu", Menu->ContainsEntry("FavoriteProjects"));
-	UToolMenu *SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "FavoriteProjects");
+	UToolMenu* SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "FavoriteProjects");
 	TestTrue("Favorite Projects leads to the settings", SubMenu && SubMenu->ContainsEntry("EditFavoriteProjects"));
 	return true;
 }

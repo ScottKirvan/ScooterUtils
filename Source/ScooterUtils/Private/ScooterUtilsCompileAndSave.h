@@ -24,13 +24,13 @@ public:
 	virtual void OnShutdownModule() override;
 
 	/** Runs Compile, then Save only if the Blueprint compiled. */
-	static EScooterUtilsCompileAndSaveResult CompileAndSave(const UBlueprint &Blueprint, TFunctionRef<void()> Compile, TFunctionRef<void()> Save);
+	static EScooterUtilsCompileAndSaveResult CompileAndSave(const UBlueprint& Blueprint, TFunctionRef<void()> Compile, TFunctionRef<void()> Save);
 
 	/** Compiles and saves as if the buttons in that Blueprint editor had been clicked. */
-	static EScooterUtilsCompileAndSaveResult CompileAndSave(FBlueprintEditor &Editor);
+	static EScooterUtilsCompileAndSaveResult CompileAndSave(FBlueprintEditor& Editor);
 
 	/** The Blueprint editor the user is working in, or null if they're working somewhere else. */
-	static FBlueprintEditor *FindActiveEditor();
+	static FBlueprintEditor* FindActiveEditor();
 
 private:
 	static bool CanExecute();

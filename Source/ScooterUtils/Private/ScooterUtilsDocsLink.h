@@ -8,7 +8,7 @@
 class FScooterUtilsDocsLink : public IScooterUtilsModuleListenerInterface
 {
 public:
-	static constexpr const TCHAR *Url = TEXT("https://www.scottkirvan.com/ScooterUtils/");
+	static constexpr const TCHAR* Url = TEXT("https://www.scottkirvan.com/ScooterUtils/");
 
 	virtual void OnStartupModule() override;
 	virtual void OnShutdownModule() override;

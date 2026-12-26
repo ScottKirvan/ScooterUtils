@@ -12,9 +12,9 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsScriptEntriesTest, "ScooterUtils.RunScript.Entries",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsScriptEntriesTest::RunTest(const FString &Parameters)
+bool FScooterUtilsScriptEntriesTest::RunTest(const FString& Parameters)
 {
 	const FString Folder = FPaths::ConvertRelativePathToFull(FPaths::AutomationTransientDir() / TEXT("ScooterUtilsScripts"));
 	const FString Script = Folder / TEXT("build.bat");
@@ -47,9 +47,9 @@ bool FScooterUtilsScriptEntriesTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsScriptPlaceholdersTest, "ScooterUtils.RunScript.Placeholders",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsScriptPlaceholdersTest::RunTest(const FString &Parameters)
+bool FScooterUtilsScriptPlaceholdersTest::RunTest(const FString& Parameters)
 {
 	const TMap<FString, FString> Placeholders = FScooterUtilsRunScript::GetPlaceholders();
 	const FString ProjectDir = Placeholders.FindRef(TEXT("{ProjectDir}"));
@@ -61,9 +61,9 @@ bool FScooterUtilsScriptPlaceholdersTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsScriptCommandTest, "ScooterUtils.RunScript.Command",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsScriptCommandTest::RunTest(const FString &Parameters)
+bool FScooterUtilsScriptCommandTest::RunTest(const FString& Parameters)
 {
 #if PLATFORM_WINDOWS
 	const FScooterUtilsScriptCommand Batch = FScooterUtilsRunScript::GetCommand(TEXT("C:/My Scripts/build.BAT"), TEXT("\"a b\" c"));
@@ -82,9 +82,9 @@ bool FScooterUtilsScriptCommandTest::RunTest(const FString &Parameters)
 	TestTrue("Other files are opened by the system", Unknown.Program.IsEmpty());
 	TestEqual("Their arguments are kept", Unknown.Arguments, TEXT("-x"));
 
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Run Script is in the menu", Menu->ContainsEntry("RunScript"));
-	UToolMenu *SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "RunScript");
+	UToolMenu* SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "RunScript");
 	TestTrue("Run Script leads to the settings", SubMenu && SubMenu->ContainsEntry("EditScripts"));
 	return true;
 }

@@ -13,9 +13,9 @@
 
 namespace
 {
-	FLevelEditorViewportClient *FindLevelViewport()
+	FLevelEditorViewportClient* FindLevelViewport()
 	{
-		for (FLevelEditorViewportClient *Client : GEditor->GetLevelViewportClients())
+		for (FLevelEditorViewportClient* Client : GEditor->GetLevelViewportClients())
 		{
 			if (Client && Client->IsLevelEditorClient())
 			{
@@ -25,7 +25,7 @@ namespace
 		return nullptr;
 	}
 
-	void HideStat(FLevelEditorViewportClient *Viewport, const TCHAR *Stat)
+	void HideStat(FLevelEditorViewportClient* Viewport, const TCHAR* Stat)
 	{
 		if (ScooterUtilsStartupCommands::IsStatShown(Viewport, Stat))
 		{
@@ -35,9 +35,9 @@ namespace
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsStartupCommandsParseTest, "ScooterUtils.StartupCommands.Parsing",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsStartupCommandsParseTest::RunTest(const FString &Parameters)
+bool FScooterUtilsStartupCommandsParseTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsStartupCommands;
 	TestEqual("Stat name", GetStatName("stat unit"), FString("unit"));
@@ -54,9 +54,9 @@ bool FScooterUtilsStartupCommandsParseTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsStartupCommandsGateTest, "ScooterUtils.StartupCommands.WaitsForEditor",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsStartupCommandsGateTest::RunTest(const FString &Parameters)
+bool FScooterUtilsStartupCommandsGateTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsStartupCommands;
 	{
@@ -78,17 +78,17 @@ bool FScooterUtilsStartupCommandsGateTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsStartupCommandsStatTest, "ScooterUtils.StartupCommands.StatsEndUpOn",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsStartupCommandsStatTest::RunTest(const FString &Parameters)
+bool FScooterUtilsStartupCommandsStatTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsStartupCommands;
-	FLevelEditorViewportClient *Viewport = FindLevelViewport();
+	FLevelEditorViewportClient* Viewport = FindLevelViewport();
 	if (!TestNotNull("A level viewport is open", Viewport))
 	{
 		return false;
 	}
-	UWorld *World = Viewport->GetWorld();
+	UWorld* World = Viewport->GetWorld();
 	const bool bFPSWasShown = IsStatShown(Viewport, "fps");
 	const bool bUnitWasShown = IsStatShown(Viewport, "unit");
 
@@ -131,17 +131,17 @@ bool FScooterUtilsStartupCommandsStatTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsShowViewportFPSTest, "ScooterUtils.ShowViewportFPS.FollowsSetting",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsShowViewportFPSTest::RunTest(const FString &Parameters)
+bool FScooterUtilsShowViewportFPSTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsStartupCommands;
-	FCommonViewportClient *Viewport = GetTargetViewport();
+	FCommonViewportClient* Viewport = GetTargetViewport();
 	if (!TestNotNull("A viewport is open", Viewport))
 	{
 		return false;
 	}
-	UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+	UScooterUtilsSettings* Settings = GetMutableDefault<UScooterUtilsSettings>();
 	const bool bSetting = Settings->GetShowViewportFPS();
 	const bool bWasShown = IsStatShown(Viewport, "FPS");
 
@@ -154,7 +154,7 @@ bool FScooterUtilsShowViewportFPSTest::RunTest(const FString &Parameters)
 	Settings->SetShowViewportFPS(false);
 	TestFalse("Still off when it was already hidden", IsStatShown(Viewport, "FPS"));
 
-	FLevelEditorViewportClient *LevelViewport = FindLevelViewport();
+	FLevelEditorViewportClient* LevelViewport = FindLevelViewport();
 	Settings->SetShowViewportFPS(true);
 	const FText Background = FText::FromString("ScooterUtilsTest");
 	LevelViewport->AddRealtimeOverride(false, Background);
@@ -168,9 +168,9 @@ bool FScooterUtilsShowViewportFPSTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsStartupCommandsRunTest, "ScooterUtils.StartupCommands.RunsInOrder",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsStartupCommandsRunTest::RunTest(const FString &Parameters)
+bool FScooterUtilsStartupCommandsRunTest::RunTest(const FString& Parameters)
 {
 	int32 Value = 0;
 	FAutoConsoleVariableRef Variable(TEXT("ScooterUtilsTest.StartupValue"), Value, TEXT("Automation test variable"));
@@ -185,11 +185,11 @@ bool FScooterUtilsStartupCommandsRunTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsStartupCommandsMenuTest, "ScooterUtils.StartupCommands.MenuAction",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsStartupCommandsMenuTest::RunTest(const FString &Parameters)
+bool FScooterUtilsStartupCommandsMenuTest::RunTest(const FString& Parameters)
 {
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	return TestTrue("Run Startup Console Commands is in the menu", Menu->ContainsEntry("RunStartupCommands"));
 }
 

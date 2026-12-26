@@ -8,14 +8,14 @@
 #include "Runtime/Launch/Resources/Version.h"
 #include <type_traits>
 
-UScooterUtilsBPLibrary::UScooterUtilsBPLibrary(const FObjectInitializer &ObjectInitializer)
+UScooterUtilsBPLibrary::UScooterUtilsBPLibrary(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
 }
 
 namespace
 {
-	bool ResolveConfigFilename(EGlobalConfigScope Scope, FString &OutFilename, FString &OutReason)
+	bool ResolveConfigFilename(EGlobalConfigScope Scope, FString& OutFilename, FString& OutReason)
 	{
 		OutFilename.Reset();
 		OutReason.Reset();
@@ -53,7 +53,7 @@ namespace
 		return true;
 	}
 
-	EGlobalConfigResult ResolveInput(const FString &Section, const FString &Key, EGlobalConfigScope Scope, FString &OutFilename, FString &OutReason)
+	EGlobalConfigResult ResolveInput(const FString& Section, const FString& Key, EGlobalConfigScope Scope, FString& OutFilename, FString& OutReason)
 	{
 		OutReason.Reset();
 		if (Section.TrimStartAndEnd().IsEmpty() || Key.TrimStartAndEnd().IsEmpty())
@@ -65,23 +65,23 @@ namespace
 		if (!ResolveConfigFilename(Scope, OutFilename, OutReason))
 		{
 			return (Scope == EGlobalConfigScope::Project || Scope == EGlobalConfigScope::UserGlobal)
-					   ? EGlobalConfigResult::ConfigUnavailable
-					   : EGlobalConfigResult::InvalidInput;
+				? EGlobalConfigResult::ConfigUnavailable
+				: EGlobalConfigResult::InvalidInput;
 		}
 		return EGlobalConfigResult::Success;
 	}
 
 	template <typename TValue, typename Getter>
 	TValue ReadGlobalConfigValue(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		EGlobalConfigScope &OutScope,
-		EGlobalConfigResult &OutResult,
-		FString &OutReason,
-		Getter &&GetValue)
+		FString& OutSection,
+		FString& OutKey,
+		EGlobalConfigScope& OutScope,
+		EGlobalConfigResult& OutResult,
+		FString& OutReason,
+		Getter&& GetValue)
 	{
 		OutSection = Section;
 		OutKey = Key;
@@ -106,7 +106,7 @@ namespace
 
 	// FConfigCacheIni::Flush returns void before UE 5.8 and bool from 5.8 on.
 	template <typename TConfigCache>
-	bool FlushConfigCache(TConfigCache &Cache, const FString &ConfigFilename)
+	bool FlushConfigCache(TConfigCache& Cache, const FString& ConfigFilename)
 	{
 		if constexpr (std::is_void_v<decltype(Cache.Flush(false, ConfigFilename))>)
 		{
@@ -120,11 +120,11 @@ namespace
 	}
 
 	/** The file a config is saved to, or an empty string if the config isn't loaded. */
-	FString GetSavePath(const FString &ConfigFilename)
+	FString GetSavePath(const FString& ConfigFilename)
 	{
 #if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 5)
 		// UE 5.5+ stores configs in FConfigBranch objects.
-		const FConfigBranch *ConfigBranch = GConfig->FindBranch(FName(*ConfigFilename), ConfigFilename);
+		const FConfigBranch* ConfigBranch = GConfig->FindBranch(FName(*ConfigFilename), ConfigFilename);
 		return ConfigBranch ? ConfigBranch->IniPath : FString();
 #else
 		// Before UE 5.5 the cache is keyed by the ini path itself.
@@ -132,7 +132,7 @@ namespace
 #endif
 	}
 
-	bool SaveToDefaultEditorIni(const FString &Section, const FString &Key, const FString &ConfigFilename, const FString &SavePath, FString &OutReason)
+	bool SaveToDefaultEditorIni(const FString& Section, const FString& Key, const FString& ConfigFilename, const FString& SavePath, FString& OutReason)
 	{
 		FString Value;
 		if (!GConfig->GetString(*Section, *Key, Value, ConfigFilename))
@@ -159,7 +159,7 @@ namespace
 	}
 
 	template <typename DiskVerifier>
-	bool VerifySavedValue(const FString &SavePath, DiskVerifier &&VerifyDiskValue, FString &OutReason)
+	bool VerifySavedValue(const FString& SavePath, DiskVerifier&& VerifyDiskValue, FString& OutReason)
 	{
 		if (!IFileManager::Get().FileExists(*SavePath))
 		{
@@ -186,12 +186,12 @@ namespace
 
 	template <typename Writer, typename DiskVerifier>
 	EGlobalConfigResult WriteGlobalConfigValue(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		EGlobalConfigScope Scope,
-		FString &OutReason,
-		Writer &&WriteValue,
-		DiskVerifier &&VerifyDiskValue)
+		FString& OutReason,
+		Writer&& WriteValue,
+		DiskVerifier&& VerifyDiskValue)
 	{
 		FString ConfigFilename;
 		const EGlobalConfigResult InputResult = ResolveInput(Section, Key, Scope, ConfigFilename, OutReason);
@@ -230,62 +230,63 @@ namespace
 }
 
 FString UScooterUtilsBPLibrary::GetGlobalConfigFileString(
-	const FString &Section, const FString &Key, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, EGlobalConfigScope &OutScope,
-	EGlobalConfigResult &OutResult, FString &OutReason)
+	const FString& Section, const FString& Key, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, EGlobalConfigScope& OutScope,
+	EGlobalConfigResult& OutResult, FString& OutReason)
 {
 	return ReadGlobalConfigValue<FString>(Section, Key, Scope, OutSection, OutKey, OutScope, OutResult, OutReason,
-		[&Section, &Key](FString &Value, const FString &ConfigFilename)
-		{
-			return GConfig->GetString(*Section, *Key, Value, ConfigFilename);
-		});
+										  [&Section, &Key](FString& Value, const FString& ConfigFilename)
+										  {
+											  return GConfig->GetString(*Section, *Key, Value, ConfigFilename);
+										  });
 }
 
 float UScooterUtilsBPLibrary::GetGlobalConfigFileFloat(
-	const FString &Section, const FString &Key, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, EGlobalConfigScope &OutScope,
-	EGlobalConfigResult &OutResult, FString &OutReason)
+	const FString& Section, const FString& Key, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, EGlobalConfigScope& OutScope,
+	EGlobalConfigResult& OutResult, FString& OutReason)
 {
 	return ReadGlobalConfigValue<float>(Section, Key, Scope, OutSection, OutKey, OutScope, OutResult, OutReason,
-		[&Section, &Key](float &Value, const FString &ConfigFilename)
-		{
-			return GConfig->GetFloat(*Section, *Key, Value, ConfigFilename);
-		});
+										[&Section, &Key](float& Value, const FString& ConfigFilename)
+										{
+											return GConfig->GetFloat(*Section, *Key, Value, ConfigFilename);
+										});
 }
 
 bool UScooterUtilsBPLibrary::GetGlobalConfigFileBool(
-	const FString &Section, const FString &Key, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, EGlobalConfigScope &OutScope,
-	EGlobalConfigResult &OutResult, FString &OutReason)
+	const FString& Section, const FString& Key, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, EGlobalConfigScope& OutScope,
+	EGlobalConfigResult& OutResult, FString& OutReason)
 {
 	return ReadGlobalConfigValue<bool>(Section, Key, Scope, OutSection, OutKey, OutScope, OutResult, OutReason,
-		[&Section, &Key](bool &Value, const FString &ConfigFilename)
-		{
-			return GConfig->GetBool(*Section, *Key, Value, ConfigFilename);
-		});
+									   [&Section, &Key](bool& Value, const FString& ConfigFilename)
+									   {
+										   return GConfig->GetBool(*Section, *Key, Value, ConfigFilename);
+									   });
 }
 
 int32 UScooterUtilsBPLibrary::GetGlobalConfigFileInt(
-	const FString &Section, const FString &Key, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, EGlobalConfigScope &OutScope,
-	EGlobalConfigResult &OutResult, FString &OutReason)
+	const FString& Section, const FString& Key, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, EGlobalConfigScope& OutScope,
+	EGlobalConfigResult& OutResult, FString& OutReason)
 {
 	return ReadGlobalConfigValue<int32>(Section, Key, Scope, OutSection, OutKey, OutScope, OutResult, OutReason,
-		[&Section, &Key](int32 &Value, const FString &ConfigFilename)
-		{
-			return GConfig->GetInt(*Section, *Key, Value, ConfigFilename);
-		});
+										[&Section, &Key](int32& Value, const FString& ConfigFilename)
+										{
+											return GConfig->GetInt(*Section, *Key, Value, ConfigFilename);
+										});
 }
 
 EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileString(
-	const FString &Section, const FString &Key, const FString &Value, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, FString &OutValue, EGlobalConfigScope &OutScope,
-	FString &OutReason)
+	const FString& Section, const FString& Key, const FString& Value, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, FString& OutValue, EGlobalConfigScope& OutScope,
+	FString& OutReason)
 {
 	OutSection = Section;
 	OutKey = Key;
 	OutValue = Value;
 	OutScope = Scope;
+	// clang-format off
 	return WriteGlobalConfigValue(Section, Key, Scope, OutReason,
 		[&Section, &Key, &Value](const FString &ConfigFilename)
 		{
@@ -296,17 +297,19 @@ EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileString(
 			FString SavedValue;
 			return SavedConfig.GetString(*Section, *Key, SavedValue) && SavedValue == Value;
 		});
+	// clang-format on
 }
 
 EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileFloat(
-	const FString &Section, const FString &Key, float Value, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, float &OutValue, EGlobalConfigScope &OutScope,
-	FString &OutReason)
+	const FString& Section, const FString& Key, float Value, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, float& OutValue, EGlobalConfigScope& OutScope,
+	FString& OutReason)
 {
 	OutSection = Section;
 	OutKey = Key;
 	OutValue = Value;
 	OutScope = Scope;
+	// clang-format off
 	return WriteGlobalConfigValue(Section, Key, Scope, OutReason,
 		[&Section, &Key, Value](const FString &ConfigFilename)
 		{
@@ -317,17 +320,19 @@ EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileFloat(
 			float SavedValue = 0.0f;
 			return SavedConfig.GetFloat(*Section, *Key, SavedValue) && FMath::IsNearlyEqual(SavedValue, Value);
 		});
+	// clang-format on
 }
 
 EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileBool(
-	const FString &Section, const FString &Key, bool Value, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, bool &OutValue, EGlobalConfigScope &OutScope,
-	FString &OutReason)
+	const FString& Section, const FString& Key, bool Value, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, bool& OutValue, EGlobalConfigScope& OutScope,
+	FString& OutReason)
 {
 	OutSection = Section;
 	OutKey = Key;
 	OutValue = Value;
 	OutScope = Scope;
+	// clang-format off
 	return WriteGlobalConfigValue(Section, Key, Scope, OutReason,
 		[&Section, &Key, Value](const FString &ConfigFilename)
 		{
@@ -338,17 +343,19 @@ EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileBool(
 			bool SavedValue = false;
 			return SavedConfig.GetBool(*Section, *Key, SavedValue) && SavedValue == Value;
 		});
+	// clang-format on
 }
 
 EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileInt(
-	const FString &Section, const FString &Key, int32 Value, EGlobalConfigScope Scope,
-	FString &OutSection, FString &OutKey, int32 &OutValue, EGlobalConfigScope &OutScope,
-	FString &OutReason)
+	const FString& Section, const FString& Key, int32 Value, EGlobalConfigScope Scope,
+	FString& OutSection, FString& OutKey, int32& OutValue, EGlobalConfigScope& OutScope,
+	FString& OutReason)
 {
 	OutSection = Section;
 	OutKey = Key;
 	OutValue = Value;
 	OutScope = Scope;
+	// clang-format off
 	return WriteGlobalConfigValue(Section, Key, Scope, OutReason,
 		[&Section, &Key, Value](const FString &ConfigFilename)
 		{
@@ -359,4 +366,5 @@ EGlobalConfigResult UScooterUtilsBPLibrary::SetGlobalConfigFileInt(
 			int32 SavedValue = 0;
 			return SavedConfig.GetInt(*Section, *Key, SavedValue) && SavedValue == Value;
 		});
+	// clang-format on
 }

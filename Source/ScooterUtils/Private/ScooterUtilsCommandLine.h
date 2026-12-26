@@ -11,16 +11,16 @@
 namespace ScooterUtilsCommandLine
 {
 	/** Removes what the engine adds back by itself: the project, and arguments from the UE-CmdLineArgs environment variable. */
-	FString RemoveProject(const FString &CommandLine, const FString &ProjectName);
+	FString RemoveProject(const FString& CommandLine, const FString& ProjectName);
 
 	/** As RemoveProject, and also removes the map or URL to open, which belongs to the old project. */
-	FString RemoveProjectAndMap(const FString &CommandLine, const FString &ProjectName);
+	FString RemoveProjectAndMap(const FString& CommandLine, const FString& ProjectName);
 
 	/** Adds options, replacing any existing ones they repeat or contradict. */
-	FString AddOptions(const FString &CommandLine, const FString &Options);
+	FString AddOptions(const FString& CommandLine, const FString& Options);
 
 	/** Removes an option and its alternatives: removing -dx11 removes any choice of RHI. */
-	FString RemoveOption(const FString &CommandLine, const FString &Option);
+	FString RemoveOption(const FString& CommandLine, const FString& Option);
 
-	bool HasOption(const FString &CommandLine, const FString &Option);
+	bool HasOption(const FString& CommandLine, const FString& Option);
 }

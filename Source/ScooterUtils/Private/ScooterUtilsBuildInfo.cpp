@@ -16,14 +16,14 @@ namespace ScooterUtilsBuildInfo
 							 SCOOTER_UTILS_VERSION_MAJOR, SCOOTER_UTILS_VERSION_MINOR, SCOOTER_UTILS_VERSION_PATCH);
 	}
 
-	FString FormatBuildLine(const FString &Branch, const FString &BuiltAtUtc)
+	FString FormatBuildLine(const FString& Branch, const FString& BuiltAtUtc)
 	{
 		return Branch.IsEmpty()
 			? FString::Printf(TEXT("%s UTC"), *BuiltAtUtc)
 			: FString::Printf(TEXT("%s \u00B7 %s UTC"), *Branch, *BuiltAtUtc);
 	}
 
-	FString FormatBuildString(const FString &Version, const FString &Branch, const FString &BuiltAtUtc, const FString &EngineVersion, const FString &OperatingSystem)
+	FString FormatBuildString(const FString& Version, const FString& Branch, const FString& BuiltAtUtc, const FString& EngineVersion, const FString& OperatingSystem)
 	{
 		const FString BranchPart = Branch.IsEmpty() ? FString() : FString::Printf(TEXT("branch %s, "), *Branch);
 		FString Result = FString::Printf(TEXT("ScooterUtils %s (%sbuilt %s UTC) \u00B7 Unreal Engine %s"), *Version, *BranchPart, *BuiltAtUtc, *EngineVersion);

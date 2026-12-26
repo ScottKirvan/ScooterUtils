@@ -31,7 +31,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 1. Fork the repository and create your branch from `main`
 2. If you've added code, add tests if applicable
-3. Ensure your code follows the existing style
+3. Format C++ code with clang-format, which reads the style from `.clang-format` (Visual Studio, Rider and VS Code can do this when you save)
 4. Make sure your commits follow the commit message conventions below
 5. Update documentation as needed — user-facing changes belong in the [User Guide](docs/guide/)
 

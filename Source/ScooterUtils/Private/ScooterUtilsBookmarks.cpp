@@ -19,7 +19,7 @@ namespace ScooterUtilsBookmarks
 {
 	const FName Owner("ScooterUtilsBookmarks");
 
-	FString Normalize(const FString &FolderPath)
+	FString Normalize(const FString& FolderPath)
 	{
 		FString Path = FolderPath.TrimStartAndEnd();
 		while (Path.EndsWith(TEXT("/")))
@@ -29,14 +29,14 @@ namespace ScooterUtilsBookmarks
 		return Path;
 	}
 
-	bool Contains(const TArray<FString> &Bookmarks, const FString &FolderPath)
+	bool Contains(const TArray<FString>& Bookmarks, const FString& FolderPath)
 	{
 		const FString Path = Normalize(FolderPath);
-		return Bookmarks.ContainsByPredicate([&Path](const FString &Bookmark)
+		return Bookmarks.ContainsByPredicate([&Path](const FString& Bookmark)
 											 { return Normalize(Bookmark) == Path; });
 	}
 
-	bool Add(TArray<FString> &Bookmarks, const FString &FolderPath)
+	bool Add(TArray<FString>& Bookmarks, const FString& FolderPath)
 	{
 		const FString Path = Normalize(FolderPath);
 		if (Path.IsEmpty() || Contains(Bookmarks, Path))
@@ -47,14 +47,15 @@ namespace ScooterUtilsBookmarks
 		return true;
 	}
 
-	bool Remove(TArray<FString> &Bookmarks, const FString &FolderPath)
+	bool Remove(TArray<FString>& Bookmarks, const FString& FolderPath)
 	{
 		const FString Path = Normalize(FolderPath);
-		return Bookmarks.RemoveAll([&Path](const FString &Bookmark)
-								   { return Normalize(Bookmark) == Path; }) > 0;
+		return Bookmarks.RemoveAll([&Path](const FString& Bookmark)
+								   { return Normalize(Bookmark) == Path; })
+			> 0;
 	}
 
-	bool FolderExists(const FString &FolderPath)
+	bool FolderExists(const FString& FolderPath)
 	{
 		const FString Path = Normalize(FolderPath);
 		if (Path.IsEmpty())
@@ -70,10 +71,10 @@ namespace ScooterUtilsBookmarks
 		return FPackageName::TryConvertLongPackageNameToFilename(Path + TEXT("/"), Directory) && IFileManager::Get().DirectoryExists(*Directory);
 	}
 
-	TArray<FItem> GetItems(const TArray<FString> &Bookmarks)
+	TArray<FItem> GetItems(const TArray<FString>& Bookmarks)
 	{
 		TArray<FItem> Items;
-		for (const FString &Bookmark : Bookmarks)
+		for (const FString& Bookmark : Bookmarks)
 		{
 			const FString Path = Normalize(Bookmark);
 			if (!Path.IsEmpty())
@@ -94,11 +95,11 @@ namespace ScooterUtilsBookmarks
 		FModuleManager::LoadModuleChecked<ISettingsModule>("Settings").ShowViewer("Editor", "Plugins", FScooterUtilsModule::SettingsSectionName);
 	}
 
-	void Change(TArray<FString> FolderPaths, bool (*Operation)(TArray<FString> &, const FString &))
+	void Change(TArray<FString> FolderPaths, bool (*Operation)(TArray<FString>&, const FString&))
 	{
-		UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+		UScooterUtilsSettings* Settings = GetMutableDefault<UScooterUtilsSettings>();
 		bool bChanged = false;
-		for (const FString &FolderPath : FolderPaths)
+		for (const FString& FolderPath : FolderPaths)
 		{
 			bChanged |= Operation(Settings->ContentBrowserBookmarks, FolderPath);
 		}
@@ -109,10 +110,10 @@ namespace ScooterUtilsBookmarks
 	}
 }
 
-void FScooterUtilsBookmarksMenu::AddBookmarkEntries(UToolMenu *Menu, const TArray<FString> &Bookmarks)
+void FScooterUtilsBookmarksMenu::AddBookmarkEntries(UToolMenu* Menu, const TArray<FString>& Bookmarks)
 {
-	FToolMenuSection &Folders = Menu->AddSection("Bookmarks", LOCTEXT("BookmarksSection", "Global Bookmarks"));
-	for (const ScooterUtilsBookmarks::FItem &Item : ScooterUtilsBookmarks::GetItems(Bookmarks))
+	FToolMenuSection& Folders = Menu->AddSection("Bookmarks", LOCTEXT("BookmarksSection", "Global Bookmarks"));
+	for (const ScooterUtilsBookmarks::FItem& Item : ScooterUtilsBookmarks::GetItems(Bookmarks))
 	{
 		const FString Path = Item.FolderPath;
 		const bool bExists = Item.bExists;
@@ -127,7 +128,7 @@ void FScooterUtilsBookmarksMenu::AddBookmarkEntries(UToolMenu *Menu, const TArra
 													  { return bExists; })));
 	}
 
-	FToolMenuSection &Manage = Menu->AddSection("Manage");
+	FToolMenuSection& Manage = Menu->AddSection("Manage");
 	Manage.AddSeparator(NAME_None);
 	Manage.AddMenuEntry(
 		"ManageBookmarks",
@@ -137,11 +138,11 @@ void FScooterUtilsBookmarksMenu::AddBookmarkEntries(UToolMenu *Menu, const TArra
 		FUIAction(FExecuteAction::CreateStatic(&ScooterUtilsBookmarks::OpenSettings)));
 }
 
-void FScooterUtilsBookmarksMenu::AddFolderContextEntry(UToolMenu *Menu, const TArray<FString> &Bookmarks)
+void FScooterUtilsBookmarksMenu::AddFolderContextEntry(UToolMenu* Menu, const TArray<FString>& Bookmarks)
 {
 	using namespace ScooterUtilsBookmarks;
 
-	const UContentBrowserFolderContext *Context = Menu->FindContext<UContentBrowserFolderContext>();
+	const UContentBrowserFolderContext* Context = Menu->FindContext<UContentBrowserFolderContext>();
 	if (!Context)
 	{
 		return;
@@ -153,10 +154,10 @@ void FScooterUtilsBookmarksMenu::AddFolderContextEntry(UToolMenu *Menu, const TA
 		return;
 	}
 
-	const bool bAllBookmarked = !Folders.ContainsByPredicate([&Bookmarks](const FString &Folder)
+	const bool bAllBookmarked = !Folders.ContainsByPredicate([&Bookmarks](const FString& Folder)
 															 { return !Contains(Bookmarks, Folder); });
 
-	FToolMenuSection &Section = Menu->AddSection("ScooterUtilsBookmarks", LOCTEXT("FolderSection", "Scooter Utils"));
+	FToolMenuSection& Section = Menu->AddSection("ScooterUtilsBookmarks", LOCTEXT("FolderSection", "Scooter Utils"));
 	if (bAllBookmarked)
 	{
 		Section.AddMenuEntry(
@@ -181,18 +182,18 @@ void FScooterUtilsBookmarksMenu::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(ScooterUtilsBookmarks::Owner);
 
-	const auto AddFolderEntry = [](UToolMenu *Menu)
+	const auto AddFolderEntry = [](UToolMenu* Menu)
 	{
 		AddFolderContextEntry(Menu, GetDefault<UScooterUtilsSettings>()->ContentBrowserBookmarks);
 	};
 	UToolMenus::Get()->ExtendMenu("ContentBrowser.FolderContextMenu")->AddDynamicSection("ScooterUtilsBookmarksDynamic", FNewToolMenuDelegate::CreateLambda(AddFolderEntry));
 
-	FToolMenuSection &Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsContentBrowser", LOCTEXT("MenuSection", "Content Browser"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	FToolMenuSection& Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsContentBrowser", LOCTEXT("MenuSection", "Content Browser"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddSubMenu(
 		"ContentBrowserBookmarks",
 		LOCTEXT("Bookmarks", "Content Browser Bookmarks"),
 		LOCTEXT("BookmarksTooltip", "Folders you bookmarked, in every project."),
-		FNewToolMenuDelegate::CreateLambda([](UToolMenu *Menu)
+		FNewToolMenuDelegate::CreateLambda([](UToolMenu* Menu)
 										   { AddBookmarkEntries(Menu, GetDefault<UScooterUtilsSettings>()->ContentBrowserBookmarks); }),
 		false,
 		FSlateIcon(FAppStyle::GetAppStyleSetName(), "Icons.Star"));

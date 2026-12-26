@@ -15,8 +15,8 @@ namespace
 void FScooterUtilsDocsLink::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(DocsLinkOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->AddSection("ScooterUtilsHelp", LOCTEXT("HelpSection", "Help"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->AddSection("ScooterUtilsHelp", LOCTEXT("HelpSection", "Help"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddMenuEntry(
 		"OpenUserDocs",
 		LOCTEXT("OpenUserDocs", "ScooterUtils Documentation"),

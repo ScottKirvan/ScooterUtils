@@ -14,17 +14,17 @@
 
 namespace
 {
-	const TCHAR *PluginField = TEXT("Plugin");
-	const TCHAR *PluginName = TEXT("ScooterUtils");
-	const TCHAR *FormatField = TEXT("FormatVersion");
-	const TCHAR *ExportedFromField = TEXT("ExportedFrom");
-	const TCHAR *SettingsField = TEXT("Settings");
+	const TCHAR* PluginField = TEXT("Plugin");
+	const TCHAR* PluginName = TEXT("ScooterUtils");
+	const TCHAR* FormatField = TEXT("FormatVersion");
+	const TCHAR* ExportedFromField = TEXT("ExportedFrom");
+	const TCHAR* SettingsField = TEXT("Settings");
 	constexpr int32 FormatVersion = 1;
 
 	// 0.8f is written as 0.8, not 0.800000011920929.
-	TSharedPtr<FJsonValue> ExportShortFloat(FProperty *Property, const void *Value)
+	TSharedPtr<FJsonValue> ExportShortFloat(FProperty* Property, const void* Value)
 	{
-		const FFloatProperty *FloatProperty = CastField<FFloatProperty>(Property);
+		const FFloatProperty* FloatProperty = CastField<FFloatProperty>(Property);
 		const float Number = FloatProperty ? FloatProperty->GetPropertyValue(Value) : 0.0f;
 		if (!FloatProperty || !FMath::IsFinite(Number))
 		{
@@ -38,28 +38,28 @@ namespace
 		return MakeShared<FJsonValueNumberString>(Text);
 	}
 
-	TSharedPtr<FJsonValue> ExportValue(FProperty *Property, const void *Value)
+	TSharedPtr<FJsonValue> ExportValue(FProperty* Property, const void* Value)
 	{
 		const FJsonObjectConverter::CustomExportCallback Callback = FJsonObjectConverter::CustomExportCallback::CreateStatic(&ExportShortFloat);
 		return FJsonObjectConverter::UPropertyToJsonValue(Property, Value, 0, 0, &Callback, nullptr, EJsonObjectConversionFlags::SkipStandardizeCase);
 	}
 
-	bool WrongType(const FString &Path, const TCHAR *Expected, FText &OutError)
+	bool WrongType(const FString& Path, const TCHAR* Expected, FText& OutError)
 	{
 		OutError = FText::Format(LOCTEXT("WrongType", "\"{0}\" should be {1}."), FText::FromString(Path), FText::FromString(Expected));
 		return false;
 	}
 
 	// The engine treats names over this length as a fatal error.
-	bool FitsInName(const FString &Text)
+	bool FitsInName(const FString& Text)
 	{
 		return Text.Len() < NAME_SIZE;
 	}
 
-	double ClampLikeEditor(const FProperty *Property, double Number)
+	double ClampLikeEditor(const FProperty* Property, double Number)
 	{
-		const FString &Min = Property->GetMetaData(TEXT("ClampMin"));
-		const FString &Max = Property->GetMetaData(TEXT("ClampMax"));
+		const FString& Min = Property->GetMetaData(TEXT("ClampMin"));
+		const FString& Max = Property->GetMetaData(TEXT("ClampMax"));
 		if (!Min.IsEmpty())
 		{
 			Number = FMath::Max(Number, FCString::Atod(*Min));
@@ -71,7 +71,7 @@ namespace
 		return Number;
 	}
 
-	bool ImportEnum(const UEnum *Enum, const FString &Path, const FJsonValue &Json, int64 &OutValue, FText &OutError)
+	bool ImportEnum(const UEnum* Enum, const FString& Path, const FJsonValue& Json, int64& OutValue, FText& OutError)
 	{
 		if (Json.Type != EJson::String || !FitsInName(Json.AsString()))
 		{
@@ -86,7 +86,7 @@ namespace
 		return true;
 	}
 
-	bool ImportNumber(const FNumericProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	bool ImportNumber(const FNumericProperty* Property, const FString& Path, const FJsonValue& Json, void* Value, FText& OutError)
 	{
 		double Number = 0.0;
 		if (Json.Type != EJson::Number || !Json.TryGetNumber(Number) || !FMath::IsFinite(Number))
@@ -114,14 +114,14 @@ namespace
 		return true;
 	}
 
-	bool ImportValue(FProperty *Property, const FString &Path, const TSharedPtr<FJsonValue> &Json, void *Value, FText &OutError);
+	bool ImportValue(FProperty* Property, const FString& Path, const TSharedPtr<FJsonValue>& Json, void* Value, FText& OutError);
 
-	bool ImportStruct(const FStructProperty *Property, const FString &Path, const TSharedPtr<FJsonValue> &Json, void *Value, FText &OutError)
+	bool ImportStruct(const FStructProperty* Property, const FString& Path, const TSharedPtr<FJsonValue>& Json, void* Value, FText& OutError)
 	{
 		if (Json->Type == EJson::String)
 		{
 			const FString Text = Json->AsString();
-			const UScriptStruct::ICppStructOps *Ops = Property->Struct->GetCppStructOps();
+			const UScriptStruct::ICppStructOps* Ops = Property->Struct->GetCppStructOps();
 			if (!Ops || !Ops->HasImportTextItem() || !FitsInName(Text) || !Property->ImportText_Direct(*Text, Value, nullptr, PPF_None))
 			{
 				return WrongType(Path, TEXT("a valid value"), OutError);
@@ -145,7 +145,7 @@ namespace
 		return true;
 	}
 
-	bool ImportArray(const FArrayProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	bool ImportArray(const FArrayProperty* Property, const FString& Path, const FJsonValue& Json, void* Value, FText& OutError)
 	{
 		if (Json.Type != EJson::Array)
 		{
@@ -153,7 +153,7 @@ namespace
 		}
 
 		// Emptied first so that members a list entry leaves out get their defaults, not another entry's values.
-		const TArray<TSharedPtr<FJsonValue>> &Entries = Json.AsArray();
+		const TArray<TSharedPtr<FJsonValue>>& Entries = Json.AsArray();
 		FScriptArrayHelper Array(Property, Value);
 		Array.EmptyAndAddValues(Entries.Num());
 		for (int32 Index = 0; Index < Entries.Num(); ++Index)
@@ -166,7 +166,7 @@ namespace
 		return true;
 	}
 
-	bool ImportBool(const FBoolProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	bool ImportBool(const FBoolProperty* Property, const FString& Path, const FJsonValue& Json, void* Value, FText& OutError)
 	{
 		if (Json.Type != EJson::Boolean)
 		{
@@ -176,7 +176,7 @@ namespace
 		return true;
 	}
 
-	bool ImportOption(const FNumericProperty *Property, const UEnum *Enum, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	bool ImportOption(const FNumericProperty* Property, const UEnum* Enum, const FString& Path, const FJsonValue& Json, void* Value, FText& OutError)
 	{
 		int64 Option = 0;
 		if (!ImportEnum(Enum, Path, Json, Option, OutError))
@@ -187,7 +187,7 @@ namespace
 		return true;
 	}
 
-	bool ImportString(const FStrProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	bool ImportString(const FStrProperty* Property, const FString& Path, const FJsonValue& Json, void* Value, FText& OutError)
 	{
 		if (Json.Type != EJson::String)
 		{
@@ -197,7 +197,7 @@ namespace
 		return true;
 	}
 
-	bool ImportName(const FNameProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	bool ImportName(const FNameProperty* Property, const FString& Path, const FJsonValue& Json, void* Value, FText& OutError)
 	{
 		if (Json.Type != EJson::String || !FitsInName(Json.AsString()))
 		{
@@ -207,7 +207,7 @@ namespace
 		return true;
 	}
 
-	bool ImportValue(FProperty *Property, const FString &Path, const TSharedPtr<FJsonValue> &Json, void *Value, FText &OutError)
+	bool ImportValue(FProperty* Property, const FString& Path, const TSharedPtr<FJsonValue>& Json, void* Value, FText& OutError)
 	{
 		if (!Json.IsValid() || Json->IsNull())
 		{
@@ -215,32 +215,32 @@ namespace
 		}
 		if (Property->ArrayDim == 1)
 		{
-			if (const FBoolProperty *BoolProperty = CastField<FBoolProperty>(Property))
+			if (const FBoolProperty* BoolProperty = CastField<FBoolProperty>(Property))
 			{
 				return ImportBool(BoolProperty, Path, *Json, Value, OutError);
 			}
-			if (const FEnumProperty *EnumProperty = CastField<FEnumProperty>(Property))
+			if (const FEnumProperty* EnumProperty = CastField<FEnumProperty>(Property))
 			{
 				return ImportOption(EnumProperty->GetUnderlyingProperty(), EnumProperty->GetEnum(), Path, *Json, Value, OutError);
 			}
-			if (const FNumericProperty *NumericProperty = CastField<FNumericProperty>(Property))
+			if (const FNumericProperty* NumericProperty = CastField<FNumericProperty>(Property))
 			{
-				const UEnum *Enum = NumericProperty->GetIntPropertyEnum();
+				const UEnum* Enum = NumericProperty->GetIntPropertyEnum();
 				return Enum ? ImportOption(NumericProperty, Enum, Path, *Json, Value, OutError) : ImportNumber(NumericProperty, Path, *Json, Value, OutError);
 			}
-			if (const FStrProperty *StringProperty = CastField<FStrProperty>(Property))
+			if (const FStrProperty* StringProperty = CastField<FStrProperty>(Property))
 			{
 				return ImportString(StringProperty, Path, *Json, Value, OutError);
 			}
-			if (const FNameProperty *NameProperty = CastField<FNameProperty>(Property))
+			if (const FNameProperty* NameProperty = CastField<FNameProperty>(Property))
 			{
 				return ImportName(NameProperty, Path, *Json, Value, OutError);
 			}
-			if (const FArrayProperty *ArrayProperty = CastField<FArrayProperty>(Property))
+			if (const FArrayProperty* ArrayProperty = CastField<FArrayProperty>(Property))
 			{
 				return ImportArray(ArrayProperty, Path, *Json, Value, OutError);
 			}
-			if (const FStructProperty *StructProperty = CastField<FStructProperty>(Property))
+			if (const FStructProperty* StructProperty = CastField<FStructProperty>(Property))
 			{
 				return ImportStruct(StructProperty, Path, Json, Value, OutError);
 			}
@@ -249,15 +249,15 @@ namespace
 		return FJsonObjectConverter::JsonValueToUProperty(Json, Property, Value) || WrongType(Path, TEXT("a valid value"), OutError);
 	}
 
-	const FBoolProperty *GetEditCondition(const FProperty *Property)
+	const FBoolProperty* GetEditCondition(const FProperty* Property)
 	{
 		return FindFProperty<FBoolProperty>(Property->GetOwnerClass(), *Property->GetMetaData(TEXT("EditCondition")));
 	}
 
-	FString DescribeEntry(FProperty *Property, const void *Value)
+	FString DescribeEntry(FProperty* Property, const void* Value)
 	{
 		// Escaped, so that a line break can't make one command look like two or hide the rest of it.
-		if (const FStrProperty *StringProperty = CastField<FStrProperty>(Property))
+		if (const FStrProperty* StringProperty = CastField<FStrProperty>(Property))
 		{
 			return StringProperty->GetPropertyValue(Value).ReplaceCharWithEscapedChar();
 		}
@@ -268,7 +268,7 @@ namespace
 	}
 }
 
-ScooterUtilsSettingsTransfer::FImportedValue::FImportedValue(FProperty *InProperty)
+ScooterUtilsSettingsTransfer::FImportedValue::FImportedValue(FProperty* InProperty)
 	: Property(InProperty), Data(InProperty->AllocateAndInitializeValue())
 {
 }
@@ -278,12 +278,12 @@ ScooterUtilsSettingsTransfer::FImportedValue::~FImportedValue()
 	Property->DestroyAndFreeValue(Data);
 }
 
-bool ScooterUtilsSettingsTransfer::IsTransferable(const FProperty *Property)
+bool ScooterUtilsSettingsTransfer::IsTransferable(const FProperty* Property)
 {
 	return Property->HasAnyPropertyFlags(CPF_Config) && !Property->HasMetaData(TEXT("ScooterUtilsNoTransfer"));
 }
 
-FString ScooterUtilsSettingsTransfer::Export(const UObject &Settings)
+FString ScooterUtilsSettingsTransfer::Export(const UObject& Settings)
 {
 	const TSharedRef<FJsonObject> Values = MakeShared<FJsonObject>();
 	for (TFieldIterator<FProperty> It(Settings.GetClass()); It; ++It)
@@ -310,7 +310,7 @@ FString ScooterUtilsSettingsTransfer::Export(const UObject &Settings)
 	return Json;
 }
 
-bool ScooterUtilsSettingsTransfer::Parse(const FString &Json, const UObject &Current, FImport &OutImport, FText &OutError)
+bool ScooterUtilsSettingsTransfer::Parse(const FString& Json, const UObject& Current, FImport& OutImport, FText& OutError)
 {
 	TSharedPtr<FJsonObject> Root;
 	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Json);
@@ -322,7 +322,7 @@ bool ScooterUtilsSettingsTransfer::Parse(const FString &Json, const UObject &Cur
 
 	FString Plugin;
 	double Format = 0.0;
-	const TSharedPtr<FJsonObject> *Values = nullptr;
+	const TSharedPtr<FJsonObject>* Values = nullptr;
 	if (!Root->TryGetStringField(PluginField, Plugin) || Plugin != PluginName || !Root->TryGetNumberField(FormatField, Format) || Format < 1.0 || !Root->TryGetObjectField(SettingsField, Values))
 	{
 		OutError = LOCTEXT("NotSettings", "It isn't a ScooterUtils settings file.");
@@ -335,10 +335,10 @@ bool ScooterUtilsSettingsTransfer::Parse(const FString &Json, const UObject &Cur
 	}
 
 	FImport Import;
-	for (const auto &Entry : (*Values)->Values)
+	for (const auto& Entry : (*Values)->Values)
 	{
 		const FString Key(*Entry.Key);
-		FProperty *Property = FitsInName(Key) ? FindFProperty<FProperty>(Current.GetClass(), *Key) : nullptr;
+		FProperty* Property = FitsInName(Key) ? FindFProperty<FProperty>(Current.GetClass(), *Key) : nullptr;
 		if (!Property || !IsTransferable(Property))
 		{
 			Import.IgnoredKeys.Add(Key);
@@ -358,19 +358,19 @@ bool ScooterUtilsSettingsTransfer::Parse(const FString &Json, const UObject &Cur
 	return true;
 }
 
-TArray<ScooterUtilsSettingsTransfer::FConfirmation> ScooterUtilsSettingsTransfer::GetConfirmations(const FImport &Import, const UObject &Current)
+TArray<ScooterUtilsSettingsTransfer::FConfirmation> ScooterUtilsSettingsTransfer::GetConfirmations(const FImport& Import, const UObject& Current)
 {
 	TArray<FConfirmation> Confirmations;
-	for (const TUniquePtr<FImportedValue> &Value : Import.Values)
+	for (const TUniquePtr<FImportedValue>& Value : Import.Values)
 	{
-		FProperty *Property = Value->Property;
+		FProperty* Property = Value->Property;
 		if (!Property->HasMetaData(TEXT("ScooterUtilsConfirmImport")) || Property->Identical(Value->Data, Property->ContainerPtrToValuePtr<void>(&Current)))
 		{
 			continue;
 		}
 
 		FConfirmation Confirmation{Property->GetFName(), Property->GetDisplayNameText()};
-		if (const FArrayProperty *ArrayProperty = CastField<FArrayProperty>(Property))
+		if (const FArrayProperty* ArrayProperty = CastField<FArrayProperty>(Property))
 		{
 			FScriptArrayHelper Array(ArrayProperty, Value->Data);
 			for (int32 Index = 0; Index < Array.Num(); ++Index)
@@ -391,12 +391,12 @@ TArray<ScooterUtilsSettingsTransfer::FConfirmation> ScooterUtilsSettingsTransfer
 	return Confirmations;
 }
 
-TArray<FName> ScooterUtilsSettingsTransfer::Apply(const FImport &Import, UObject &Settings, const TSet<FName> &SkippedProperties)
+TArray<FName> ScooterUtilsSettingsTransfer::Apply(const FImport& Import, UObject& Settings, const TSet<FName>& SkippedProperties)
 {
 	TArray<FName> Changed;
-	for (const TUniquePtr<FImportedValue> &Value : Import.Values)
+	for (const TUniquePtr<FImportedValue>& Value : Import.Values)
 	{
-		void *Target = Value->Property->ContainerPtrToValuePtr<void>(&Settings);
+		void* Target = Value->Property->ContainerPtrToValuePtr<void>(&Settings);
 		if (!SkippedProperties.Contains(Value->Property->GetFName()) && !Value->Property->Identical(Value->Data, Target))
 		{
 			Value->Property->CopyCompleteValue(Target, Value->Data);
@@ -408,7 +408,7 @@ TArray<FName> ScooterUtilsSettingsTransfer::Apply(const FImport &Import, UObject
 	{
 		// Editor Preferences reports switching an override on or off as a change of the value it controls, and doesn't
 		// let a value be edited while its override is off.
-		const FBoolProperty *Condition = GetEditCondition(*It);
+		const FBoolProperty* Condition = GetEditCondition(*It);
 		const bool bConditionChanged = Condition && Changed.Contains(Condition->GetFName());
 		const bool bEditable = !Condition || Condition->GetPropertyValue_InContainer(&Settings);
 		if (bConditionChanged || (bEditable && Changed.Contains(It->GetFName())))

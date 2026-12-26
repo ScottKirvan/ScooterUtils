@@ -45,11 +45,11 @@ namespace
 		FUnrealEdMisc::Get().SwitchProject(ProjectFile, bConfirm, ScooterUtilsCommandLine::RemoveProjectAndMap(FCommandLine::Get(), FApp::GetProjectName()));
 	}
 
-	void PopulateProjectMenu(UToolMenu *Menu)
+	void PopulateProjectMenu(UToolMenu* Menu)
 	{
-		FToolMenuSection &Section = Menu->AddSection("ScooterUtilsFavoriteProjects", LOCTEXT("ProjectsSection", "Favorite Projects"));
+		FToolMenuSection& Section = Menu->AddSection("ScooterUtilsFavoriteProjects", LOCTEXT("ProjectsSection", "Favorite Projects"));
 		const FString CurrentProject = FPaths::IsProjectFilePathSet() ? FPaths::GetProjectFilePath() : FString();
-		for (const FScooterUtilsProjectEntry &Entry : FScooterUtilsFavoriteProjects::GetEntries(GetDefault<UScooterUtilsSettings>()->FavoriteProjects, CurrentProject))
+		for (const FScooterUtilsProjectEntry& Entry : FScooterUtilsFavoriteProjects::GetEntries(GetDefault<UScooterUtilsSettings>()->FavoriteProjects, CurrentProject))
 		{
 			const bool bAvailable = Entry.State == EScooterUtilsProjectState::Available;
 			Section.AddMenuEntry(
@@ -63,16 +63,18 @@ namespace
 													{ return bAvailable; })));
 		}
 
+		// clang-format off
 		Menu->AddSection("ScooterUtilsEditFavoriteProjects").AddMenuEntry(
 			"EditFavoriteProjects",
 			LOCTEXT("EditFavoriteProjects", "Edit Favorites..."),
 			LOCTEXT("EditFavoriteProjectsTooltip", "Choose your favorite projects in Editor Preferences"),
 			FSlateIcon(FAppStyle::GetAppStyleSetName(), "Icons.Edit"),
 			FUIAction(FExecuteAction::CreateStatic(&ScooterUtilsEditorUI::OpenSettings)));
+		// clang-format on
 	}
 }
 
-TArray<FScooterUtilsProjectEntry> FScooterUtilsFavoriteProjects::GetEntries(const TArray<FFilePath> &Projects, const FString &CurrentProjectFile)
+TArray<FScooterUtilsProjectEntry> FScooterUtilsFavoriteProjects::GetEntries(const TArray<FFilePath>& Projects, const FString& CurrentProjectFile)
 {
 	const FString Current = CurrentProjectFile.IsEmpty() ? FString() : FPaths::ConvertRelativePathToFull(CurrentProjectFile);
 
@@ -109,9 +111,9 @@ TArray<FScooterUtilsProjectEntry> FScooterUtilsFavoriteProjects::GetEntries(cons
 	return Entries;
 }
 
-bool FScooterUtilsFavoriteProjects::UsesOtherEngine(const FString &ProjectFile, FString &OutEngine)
+bool FScooterUtilsFavoriteProjects::UsesOtherEngine(const FString& ProjectFile, FString& OutEngine)
 {
-	IDesktopPlatform *DesktopPlatform = FDesktopPlatformModule::Get();
+	IDesktopPlatform* DesktopPlatform = FDesktopPlatformModule::Get();
 	FString Identifier;
 	if (!DesktopPlatform || !DesktopPlatform->GetEngineIdentifierForProject(ProjectFile, Identifier) || Identifier.IsEmpty())
 	{
@@ -128,8 +130,8 @@ bool FScooterUtilsFavoriteProjects::UsesOtherEngine(const FString &ProjectFile, 
 void FScooterUtilsFavoriteProjects::OnStartupModule()
 {
 	FToolMenuOwnerScoped Owner(FavoriteProjectsOwner);
-	UToolMenu *Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
-	FToolMenuSection &Section = Menu->FindOrAddSection("ScooterUtilsSession", LOCTEXT("SessionSection", "Session"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
+	UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName);
+	FToolMenuSection& Section = Menu->FindOrAddSection("ScooterUtilsSession", LOCTEXT("SessionSection", "Session"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
 	Section.AddSubMenu(
 		"FavoriteProjects",
 		LOCTEXT("FavoriteProjects", "Favorite Projects"),

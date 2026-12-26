@@ -42,17 +42,17 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return The string value, or an empty string if the key was not found.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads a string value from the selected config scope",
-			Keywords = "config,ini,project,user,editor,settings,read,string"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads a string value from the selected config scope",
+					  Keywords = "config,ini,project,user,editor,settings,read,string"))
 	static FString GetGlobalConfigFileString(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		EGlobalConfigScope &OutScope,
-		EGlobalConfigResult &OutResult,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		EGlobalConfigScope& OutScope,
+		EGlobalConfigResult& OutResult,
+		FString& OutReason);
 
 	/**
 	 * Reads a float value from the selected config scope.
@@ -68,17 +68,17 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return The float value, or 0.0 if the key was not found.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads a float value from the selected config scope",
-			Keywords = "config,ini,project,user,editor,settings,read,float,number,decimal"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads a float value from the selected config scope",
+					  Keywords = "config,ini,project,user,editor,settings,read,float,number,decimal"))
 	static float GetGlobalConfigFileFloat(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		EGlobalConfigScope &OutScope,
-		EGlobalConfigResult &OutResult,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		EGlobalConfigScope& OutScope,
+		EGlobalConfigResult& OutResult,
+		FString& OutReason);
 
 	/**
 	 * Reads a boolean value from the selected config scope.
@@ -94,17 +94,17 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return The boolean value, or false if the key was not found.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads a boolean value from the selected config scope",
-			Keywords = "config,ini,project,user,editor,settings,read,bool,boolean,true,false"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads a boolean value from the selected config scope",
+					  Keywords = "config,ini,project,user,editor,settings,read,bool,boolean,true,false"))
 	static bool GetGlobalConfigFileBool(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		EGlobalConfigScope &OutScope,
-		EGlobalConfigResult &OutResult,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		EGlobalConfigScope& OutScope,
+		EGlobalConfigResult& OutResult,
+		FString& OutReason);
 
 	/**
 	 * Reads an integer value from the selected config scope.
@@ -120,17 +120,17 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return The integer value, or 0 if the key was not found.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads an integer value from the selected config scope",
-			Keywords = "config,ini,project,user,editor,settings,read,int,integer,number"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ToolTip = "Reads an integer value from the selected config scope",
+					  Keywords = "config,ini,project,user,editor,settings,read,int,integer,number"))
 	static int32 GetGlobalConfigFileInt(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		EGlobalConfigScope &OutScope,
-		EGlobalConfigResult &OutResult,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		EGlobalConfigScope& OutScope,
+		EGlobalConfigResult& OutResult,
+		FString& OutReason);
 
 	/**
 	 * Writes a string value to the selected config scope and verifies it was saved.
@@ -147,19 +147,19 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return Success only if the value can be read back from the saved file.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
-			ToolTip = "Writes a string value to the selected config scope and verifies it was saved",
-			Keywords = "config,ini,project,user,editor,settings,write,save,string,text"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
+					  ToolTip = "Writes a string value to the selected config scope and verifies it was saved",
+					  Keywords = "config,ini,project,user,editor,settings,write,save,string,text"))
 	static EGlobalConfigResult SetGlobalConfigFileString(
-		const FString &Section,
-		const FString &Key,
-		const FString &Value,
+		const FString& Section,
+		const FString& Key,
+		const FString& Value,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		FString &OutValue,
-		EGlobalConfigScope &OutScope,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		FString& OutValue,
+		EGlobalConfigScope& OutScope,
+		FString& OutReason);
 
 	/**
 	 * Writes a float value to the selected config scope and verifies it was saved.
@@ -176,19 +176,19 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return Success only if the value can be read back from the saved file.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
-			ToolTip = "Writes a float value to the selected config scope and verifies it was saved",
-			Keywords = "config,ini,project,user,editor,settings,write,save,float,decimal,number"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
+					  ToolTip = "Writes a float value to the selected config scope and verifies it was saved",
+					  Keywords = "config,ini,project,user,editor,settings,write,save,float,decimal,number"))
 	static EGlobalConfigResult SetGlobalConfigFileFloat(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		float Value,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		float &OutValue,
-		EGlobalConfigScope &OutScope,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		float& OutValue,
+		EGlobalConfigScope& OutScope,
+		FString& OutReason);
 
 	/**
 	 * Writes a boolean value to the selected config scope and verifies it was saved.
@@ -205,19 +205,19 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return Success only if the value can be read back from the saved file.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
-			ToolTip = "Writes a boolean value to the selected config scope and verifies it was saved",
-			Keywords = "config,ini,project,user,editor,settings,write,save,bool,boolean,true,false"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
+					  ToolTip = "Writes a boolean value to the selected config scope and verifies it was saved",
+					  Keywords = "config,ini,project,user,editor,settings,write,save,bool,boolean,true,false"))
 	static EGlobalConfigResult SetGlobalConfigFileBool(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		bool Value,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		bool &OutValue,
-		EGlobalConfigScope &OutScope,
-		FString &OutReason);
+		FString& OutSection,
+		FString& OutKey,
+		bool& OutValue,
+		EGlobalConfigScope& OutScope,
+		FString& OutReason);
 
 	/**
 	 * Writes an integer value to the selected config scope and verifies it was saved.
@@ -234,18 +234,17 @@ class SCOOTERUTILSBPLIBRARYMODULE_API UScooterUtilsBPLibrary : public UBlueprint
 	 * @return Success only if the value can be read back from the saved file.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Scooter Utilities|Global Config",
-		meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
-			ToolTip = "Writes an integer value to the selected config scope and verifies it was saved",
-			Keywords = "config,ini,project,user,editor,settings,write,save,int,integer,number"))
+			  meta = (CPP_Default_Scope = "UserGlobal", ReturnDisplayName = "Result",
+					  ToolTip = "Writes an integer value to the selected config scope and verifies it was saved",
+					  Keywords = "config,ini,project,user,editor,settings,write,save,int,integer,number"))
 	static EGlobalConfigResult SetGlobalConfigFileInt(
-		const FString &Section,
-		const FString &Key,
+		const FString& Section,
+		const FString& Key,
 		int32 Value,
 		EGlobalConfigScope Scope,
-		FString &OutSection,
-		FString &OutKey,
-		int32 &OutValue,
-		EGlobalConfigScope &OutScope,
-		FString &OutReason);
-
+		FString& OutSection,
+		FString& OutKey,
+		int32& OutValue,
+		EGlobalConfigScope& OutScope,
+		FString& OutReason);
 };

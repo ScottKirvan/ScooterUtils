@@ -13,7 +13,7 @@
 
 namespace
 {
-	FReply PressKey(const TSharedRef<SWidget> &Widget, const FKey &Key)
+	FReply PressKey(const TSharedRef<SWidget>& Widget, const FKey& Key)
 	{
 		return Widget->OnKeyDown(FGeometry(), FKeyEvent(Key, FModifierKeysState(), 0, false, 0, 0));
 	}
@@ -22,7 +22,7 @@ namespace
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsBuildLineTest, "ScooterUtils.About.BuildLine",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsBuildLineTest::RunTest(const FString &Parameters)
+bool FScooterUtilsBuildLineTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsBuildInfo;
 	const FString Time = TEXT("2026-10-04 00:05");
@@ -34,7 +34,7 @@ bool FScooterUtilsBuildLineTest::RunTest(const FString &Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsBuildStringTest, "ScooterUtils.About.CopiedBuildString",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsBuildStringTest::RunTest(const FString &Parameters)
+bool FScooterUtilsBuildStringTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsBuildInfo;
 	const FString Time = TEXT("2026-10-04 00:05");
@@ -48,10 +48,10 @@ bool FScooterUtilsBuildStringTest::RunTest(const FString &Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsAboutLinksTest, "ScooterUtils.About.Links",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsAboutLinksTest::RunTest(const FString &Parameters)
+bool FScooterUtilsAboutLinksTest::RunTest(const FString& Parameters)
 {
 	TArray<FString> Rows;
-	for (const ScooterUtilsAbout::FLinkRow &Row : ScooterUtilsAbout::GetLinkRows())
+	for (const ScooterUtilsAbout::FLinkRow& Row : ScooterUtilsAbout::GetLinkRows())
 	{
 		Rows.Add(Row.Title.ToString());
 		TestTrue(Row.Title.ToString() + TEXT(" opens a web page"), Row.Url.StartsWith(TEXT("https://")));
@@ -60,7 +60,7 @@ bool FScooterUtilsAboutLinksTest::RunTest(const FString &Parameters)
 	TestEqual("The rows match QuKi-Notes", FString::Join(Rows, TEXT(", ")), FString(TEXT("Documentation, Discord, Report a problem, Buy me a coffee")));
 
 	TArray<FString> Footer;
-	for (const ScooterUtilsAbout::FFooterLink &Link : ScooterUtilsAbout::GetFooterLinks())
+	for (const ScooterUtilsAbout::FFooterLink& Link : ScooterUtilsAbout::GetFooterLinks())
 	{
 		Footer.Add(Link.Label.ToString());
 		TestNotNull(Link.Label.ToString() + TEXT(" has an icon"), FScooterUtilsStyle::Get().GetOptionalBrush(Link.IconBrush, nullptr, nullptr));
@@ -72,7 +72,7 @@ bool FScooterUtilsAboutLinksTest::RunTest(const FString &Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsAboutKeysTest, "ScooterUtils.About.EscapeCloses",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsAboutKeysTest::RunTest(const FString &Parameters)
+bool FScooterUtilsAboutKeysTest::RunTest(const FString& Parameters)
 {
 	int32 Closed = 0;
 	const FSimpleDelegate OnClose = FSimpleDelegate::CreateLambda([&Closed]()
@@ -91,7 +91,7 @@ bool FScooterUtilsAboutKeysTest::RunTest(const FString &Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsCreditsTimelineTest, "ScooterUtils.About.CreditsTimeline",
 								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsCreditsTimelineTest::RunTest(const FString &Parameters)
+bool FScooterUtilsCreditsTimelineTest::RunTest(const FString& Parameters)
 {
 	const ScooterUtilsCredits::FTimeline Timeline(400.0f, 340.0f);
 	TestEqual("The roll starts below the view", Timeline.GetOffset(0.0f), 0.0f);

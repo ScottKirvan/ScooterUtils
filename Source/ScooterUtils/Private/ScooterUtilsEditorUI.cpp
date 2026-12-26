@@ -9,7 +9,7 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogScooterUtilsTools, Log, All);
 
-void ScooterUtilsEditorUI::ShowWarning(const FText &Message)
+void ScooterUtilsEditorUI::ShowWarning(const FText& Message)
 {
 	UE_LOG(LogScooterUtilsTools, Warning, TEXT("%s"), *Message.ToString());
 

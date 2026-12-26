@@ -12,13 +12,13 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsCloseEditorsTest, "ScooterUtils.CloseEditors.ClosesAll",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsCloseEditorsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsCloseEditorsTest::RunTest(const FString& Parameters)
 {
 	const FScooterUtilsLayoutGuard LayoutGuard;
 
-	UAssetEditorSubsystem *AssetEditors = GEditor->GetEditorSubsystem<UAssetEditorSubsystem>();
+	UAssetEditorSubsystem* AssetEditors = GEditor->GetEditorSubsystem<UAssetEditorSubsystem>();
 	AssetEditors->OpenEditorForAsset(NewObject<UCurveFloat>(CreatePackage(TEXT("/Temp/ScooterUtilsTests/CurveA")), "CurveA", RF_Public | RF_Standalone));
 	AssetEditors->OpenEditorForAsset(NewObject<UCurveFloat>(CreatePackage(TEXT("/Temp/ScooterUtilsTests/CurveB")), "CurveB", RF_Public | RF_Standalone));
 	TestTrue("Given two open asset editors", AssetEditors->GetAllEditedAssets().Num() >= 2 && FScooterUtilsCloseEditors::HasOpenEditors());
@@ -26,7 +26,7 @@ bool FScooterUtilsCloseEditorsTest::RunTest(const FString &Parameters)
 	FScooterUtilsCloseEditors::CloseAll();
 	TestFalse("They are both closed", FScooterUtilsCloseEditors::HasOpenEditors());
 
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Close All Asset Editors is in the menu", Menu->ContainsEntry("CloseAllAssetEditors"));
 	return true;
 }

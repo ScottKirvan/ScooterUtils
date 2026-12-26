@@ -11,6 +11,6 @@ class FScooterUtilsStyle
 public:
 	static void Initialize();
 	static void Shutdown();
-	static const ISlateStyle &Get();
+	static const ISlateStyle& Get();
 	static FName GetStyleSetName();
 };

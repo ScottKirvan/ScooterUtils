@@ -10,29 +10,29 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsKeepArgumentsTest, "ScooterUtils.Restart.KeepsOtherArguments",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsKeepArgumentsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsKeepArgumentsTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCommandLine;
 
 	TestEqual("An option is added to an empty command line", AddOptions(TEXT(""), TEXT("-log")), TEXT("-log"));
 	TestEqual("Quoted values and tokens survive",
-		AddOptions(TEXT("/Game/Maps/Test -ExecCmds=\"stat fps, stat unit\" \"-abslog=C:/My Logs/a.log\" -log=b.log"), TEXT("-log")),
-		TEXT("/Game/Maps/Test -ExecCmds=\"stat fps, stat unit\" \"-abslog=C:/My Logs/a.log\" -log=b.log -log"));
+			  AddOptions(TEXT("/Game/Maps/Test -ExecCmds=\"stat fps, stat unit\" \"-abslog=C:/My Logs/a.log\" -log=b.log"), TEXT("-log")),
+			  TEXT("/Game/Maps/Test -ExecCmds=\"stat fps, stat unit\" \"-abslog=C:/My Logs/a.log\" -log=b.log -log"));
 	TestEqual("An option already there isn't repeated", AddOptions(TEXT("-LOG -foo"), TEXT("-log")), TEXT("-foo -log"));
 	TestEqual("A new value replaces the old one", AddOptions(TEXT("-culture=fr -foo"), TEXT("-culture=de")), TEXT("-foo -culture=de"));
 	TestEqual("Config overrides of different keys are all kept",
-		AddOptions(TEXT("-ini:Engine:[/Script/A.B]:C=1"), TEXT("-ini:Engine:[/Script/A.B]:D=2")),
-		TEXT("-ini:Engine:[/Script/A.B]:C=1 -ini:Engine:[/Script/A.B]:D=2"));
+			  AddOptions(TEXT("-ini:Engine:[/Script/A.B]:C=1"), TEXT("-ini:Engine:[/Script/A.B]:D=2")),
+			  TEXT("-ini:Engine:[/Script/A.B]:C=1 -ini:Engine:[/Script/A.B]:D=2"));
 	TestEqual("A favorite's map replaces the current map", AddOptions(TEXT("/Game/A -foo"), TEXT("/Game/B")), TEXT("-foo /Game/B"));
 	return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsRhiOptionsTest, "ScooterUtils.Restart.OneRHI",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsRhiOptionsTest::RunTest(const FString &Parameters)
+bool FScooterUtilsRhiOptionsTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCommandLine;
 
@@ -47,9 +47,9 @@ bool FScooterUtilsRhiOptionsTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsRestartProjectTest, "ScooterUtils.Restart.ProjectNotRepeated",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsRestartProjectTest::RunTest(const FString &Parameters)
+bool FScooterUtilsRestartProjectTest::RunTest(const FString& Parameters)
 {
 	using namespace ScooterUtilsCommandLine;
 
@@ -63,14 +63,14 @@ bool FScooterUtilsRestartProjectTest::RunTest(const FString &Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FScooterUtilsRestartEntriesTest, "ScooterUtils.Restart.Entries",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+								 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FScooterUtilsRestartEntriesTest::RunTest(const FString &Parameters)
+bool FScooterUtilsRestartEntriesTest::RunTest(const FString& Parameters)
 {
-	auto GetCommandLines = [](const TArray<FScooterUtilsRestartEntry> &Entries)
+	auto GetCommandLines = [](const TArray<FScooterUtilsRestartEntry>& Entries)
 	{
 		TMap<FName, FString> CommandLines;
-		for (const FScooterUtilsRestartEntry &Entry : Entries)
+		for (const FScooterUtilsRestartEntry& Entry : Entries)
 		{
 			CommandLines.Add(Entry.Name, Entry.CommandLine);
 		}
@@ -109,9 +109,9 @@ bool FScooterUtilsRestartEntriesTest::RunTest(const FString &Parameters)
 		TestNotEqual("Favorites have their own menu names", Favorites[0].Name, Favorites[1].Name);
 	}
 
-	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
+	UToolMenu* Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("Restart with Options is in the menu", Menu->ContainsEntry("RestartWithOptions"));
-	UToolMenu *SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "RestartWithOptions");
+	UToolMenu* SubMenu = UToolMenus::Get()->GenerateSubMenu(Menu, "RestartWithOptions");
 	TestTrue("Restart with Options lists its choices", SubMenu && SubMenu->ContainsEntry("EditLaunchOptions"));
 	return true;
 }

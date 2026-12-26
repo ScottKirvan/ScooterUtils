@@ -16,13 +16,13 @@ namespace ScooterUtilsSettingsTransfer
 	/** A value read from a settings file, not yet applied. */
 	struct FImportedValue
 	{
-		explicit FImportedValue(FProperty *InProperty);
+		explicit FImportedValue(FProperty* InProperty);
 		~FImportedValue();
-		FImportedValue(const FImportedValue &) = delete;
-		FImportedValue &operator=(const FImportedValue &) = delete;
+		FImportedValue(const FImportedValue&) = delete;
+		FImportedValue& operator=(const FImportedValue&) = delete;
 
-		FProperty *Property;
-		void *Data;
+		FProperty* Property;
+		void* Data;
 	};
 
 	struct FImport
@@ -41,19 +41,19 @@ namespace ScooterUtilsSettingsTransfer
 		TArray<FString> Lines;
 	};
 
-	bool IsTransferable(const FProperty *Property);
+	bool IsTransferable(const FProperty* Property);
 
-	FString Export(const UObject &Settings);
+	FString Export(const UObject& Settings);
 
 	/** Reads a whole file, or fails with a reason. Never changes Current, whose values fill in struct members the file leaves out. */
-	bool Parse(const FString &Json, const UObject &Current, FImport &OutImport, FText &OutError);
+	bool Parse(const FString& Json, const UObject& Current, FImport& OutImport, FText& OutError);
 
 	/** The changed values that need the user's consent, with their full contents. */
-	TArray<FConfirmation> GetConfirmations(const FImport &Import, const UObject &Current);
+	TArray<FConfirmation> GetConfirmations(const FImport& Import, const UObject& Current);
 
 	/**
 	 * Copies the values to the settings, then reports each change through PostEditChangeProperty, as an edit in
 	 * Editor Preferences does. Returns the changed properties.
 	 */
-	TArray<FName> Apply(const FImport &Import, UObject &Settings, const TSet<FName> &SkippedProperties = TSet<FName>());
+	TArray<FName> Apply(const FImport& Import, UObject& Settings, const TSet<FName>& SkippedProperties = TSet<FName>());
 }
