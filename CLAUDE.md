@@ -81,7 +81,7 @@ line". To run the tests, start `UnrealEditor-Cmd <Project>.uproject` with
 -unattended -nullrhi -RenderOffScreen -nosplash -nosound -abslog=<path>` (about 30 seconds), and
 read the `Test Completed` lines in the log. Things learned the hard way:
 
-- Engines on the workstation: UE 5.4–5.9 under `C:\bin\Epic Games\UE_5.x`. The host project is
+- Engines on the workstation: UE 5.4–5.9 under `D:\bin\Epic Games\UE_5.x`. The host project is
   `ScooterUtils_base`, with this repo checked out at `Plugins/ScooterUtils`.
 - C++ code is formatted with clang-format and the repo's `.clang-format`. A copy comes with Visual Studio, in
   `VC\Tools\Llvm\bin`. Put `// clang-format off` around code it joins into one very long line.
@@ -98,6 +98,17 @@ read the `Test Completed` lines in the log. Things learned the hard way:
   `-RenderOffScreen` is also passed, so the test command includes it.
 - Building the host editor target compiles the plugin in place into `Plugins/ScooterUtils/Binaries`
   (git-ignored). Close the editor first, because Windows locks the DLLs.
+
+## Release Packages
+
+- A release builds `ScooterUtils-UE<version>-Win64.zip` for each engine in the `build-plugin` matrix in
+  `.github/workflows/release.yml`, one engine at a time, on a self-hosted runner labelled `windows` and
+  `unreal`. That runner is `TheHumanTon-ScooterUtils`, a service running as `ghr-scooterutils` from
+  `C:\actions-runner-ScooterUtils`. TheHumanTon also runs UE_Cambriana's runner.
+- Re-running a release run doesn't rebuild its packages: release-please only reports a release on the run
+  that creates it, and GitHub only re-runs jobs from the latest attempt. To build packages for an existing
+  release, run the workflow by hand (**Actions** > **Release Workflow** > **Run workflow**) with `tag_name`
+  set, e.g. `v2.0.0`. That builds the tag's code and uploads to its release; the other release jobs don't run.
 
 ## Keeping This File Current
 
