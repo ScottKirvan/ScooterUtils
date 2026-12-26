@@ -178,7 +178,7 @@ C:\Users\<username>\AppData\Local\UnrealEngine\<EngineVersion>\Saved\Config\Wind
 bOverrideUEApplicationScale=True
 ApplicationScale=0.800000
 MaxFPS=200
-ShowViewportFPS=False
+bShowViewportFPS=False
 ```
 
 See the [User Guide](https://www.scottkirvan.com/ScooterUtils/) for details on every menu, setting, and Blueprint node.

@@ -52,10 +52,25 @@ namespace
 
 		return true;
 	}
-}
 
-namespace
-{
+	EGlobalConfigResult ResolveInput(const FString &Section, const FString &Key, EGlobalConfigScope Scope, FString &OutFilename, FString &OutReason)
+	{
+		OutReason.Reset();
+		if (Section.TrimStartAndEnd().IsEmpty() || Key.TrimStartAndEnd().IsEmpty())
+		{
+			OutReason = TEXT("Section and Key must both contain non-whitespace characters.");
+			return EGlobalConfigResult::InvalidInput;
+		}
+
+		if (!ResolveConfigFilename(Scope, OutFilename, OutReason))
+		{
+			return (Scope == EGlobalConfigScope::Project || Scope == EGlobalConfigScope::UserGlobal)
+					   ? EGlobalConfigResult::ConfigUnavailable
+					   : EGlobalConfigResult::InvalidInput;
+		}
+		return EGlobalConfigResult::Success;
+	}
+
 	template <typename TValue, typename Getter>
 	TValue ReadGlobalConfigValue(
 		const FString &Section,
@@ -71,23 +86,12 @@ namespace
 		OutSection = Section;
 		OutKey = Key;
 		OutScope = Scope;
-		OutResult = EGlobalConfigResult::Success;
-		OutReason.Reset();
 
 		TValue Value{};
-		if (Section.TrimStartAndEnd().IsEmpty() || Key.TrimStartAndEnd().IsEmpty())
-		{
-			OutResult = EGlobalConfigResult::InvalidInput;
-			OutReason = TEXT("Section and Key must both contain non-whitespace characters.");
-			return Value;
-		}
-
 		FString ConfigFilename;
-		if (!ResolveConfigFilename(Scope, ConfigFilename, OutReason))
+		OutResult = ResolveInput(Section, Key, Scope, ConfigFilename, OutReason);
+		if (OutResult != EGlobalConfigResult::Success)
 		{
-			OutResult = (Scope == EGlobalConfigScope::Project || Scope == EGlobalConfigScope::UserGlobal)
-							? EGlobalConfigResult::ConfigUnavailable
-							: EGlobalConfigResult::InvalidInput;
 			return Value;
 		}
 
@@ -115,6 +119,71 @@ namespace
 		}
 	}
 
+	/** The file a config is saved to, or an empty string if the config isn't loaded. */
+	FString GetSavePath(const FString &ConfigFilename)
+	{
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 5)
+		// UE 5.5+ stores configs in FConfigBranch objects.
+		const FConfigBranch *ConfigBranch = GConfig->FindBranch(FName(*ConfigFilename), ConfigFilename);
+		return ConfigBranch ? ConfigBranch->IniPath : FString();
+#else
+		// Before UE 5.5 the cache is keyed by the ini path itself.
+		return GConfig->FindConfigFile(ConfigFilename) ? ConfigFilename : FString();
+#endif
+	}
+
+	bool SaveToDefaultEditorIni(const FString &Section, const FString &Key, const FString &ConfigFilename, const FString &SavePath, FString &OutReason)
+	{
+		FString Value;
+		if (!GConfig->GetString(*Section, *Key, Value, ConfigFilename))
+		{
+			OutReason = TEXT("The value could not be read back from the in-memory config.");
+			return false;
+		}
+
+		if (IFileManager::Get().FileExists(*SavePath) && IFileManager::Get().IsReadOnly(*SavePath))
+		{
+			OutReason = FString::Printf(TEXT("DefaultEditor.ini is read-only (check it out of source control first): %s"), *SavePath);
+			return false;
+		}
+
+		FConfigFile DefaultConfig;
+		DefaultConfig.Read(SavePath);
+		DefaultConfig.SetString(*Section, *Key, *Value);
+		if (!DefaultConfig.Write(SavePath))
+		{
+			OutReason = FString::Printf(TEXT("Unreal failed to write DefaultEditor.ini: %s"), *SavePath);
+			return false;
+		}
+		return true;
+	}
+
+	template <typename DiskVerifier>
+	bool VerifySavedValue(const FString &SavePath, DiskVerifier &&VerifyDiskValue, FString &OutReason)
+	{
+		if (!IFileManager::Get().FileExists(*SavePath))
+		{
+			OutReason = FString::Printf(TEXT("Unreal did not create the selected config file: %s"), *SavePath);
+			return false;
+		}
+
+		FString Contents;
+		if (!FFileHelper::LoadFileToString(Contents, *SavePath))
+		{
+			OutReason = FString::Printf(TEXT("Could not read the saved config file for verification: %s"), *SavePath);
+			return false;
+		}
+
+		FConfigFile SavedConfig;
+		SavedConfig.Read(SavePath);
+		if (!VerifyDiskValue(SavedConfig))
+		{
+			OutReason = FString::Printf(TEXT("The value was not present in the saved config file: %s"), *SavePath);
+			return false;
+		}
+		return true;
+	}
+
 	template <typename Writer, typename DiskVerifier>
 	EGlobalConfigResult WriteGlobalConfigValue(
 		const FString &Section,
@@ -124,36 +193,14 @@ namespace
 		Writer &&WriteValue,
 		DiskVerifier &&VerifyDiskValue)
 	{
-		OutReason.Reset();
-		if (Section.TrimStartAndEnd().IsEmpty() || Key.TrimStartAndEnd().IsEmpty())
-		{
-			OutReason = TEXT("Section and Key must both contain non-whitespace characters.");
-			return EGlobalConfigResult::InvalidInput;
-		}
-
 		FString ConfigFilename;
-		if (!ResolveConfigFilename(Scope, ConfigFilename, OutReason))
+		const EGlobalConfigResult InputResult = ResolveInput(Section, Key, Scope, ConfigFilename, OutReason);
+		if (InputResult != EGlobalConfigResult::Success)
 		{
-			return (Scope == EGlobalConfigScope::Project || Scope == EGlobalConfigScope::UserGlobal)
-					   ? EGlobalConfigResult::ConfigUnavailable
-					   : EGlobalConfigResult::InvalidInput;
+			return InputResult;
 		}
 
-		FString SavePath;
-#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 5)
-		// UE 5.5+ stores configs in FConfigBranch objects.
-		FConfigBranch *ConfigBranch = GConfig->FindBranch(FName(*ConfigFilename), ConfigFilename);
-		if (ConfigBranch != nullptr)
-		{
-			SavePath = ConfigBranch->IniPath;
-		}
-#else
-		// Before UE 5.5 the cache is keyed by the ini path itself.
-		if (GConfig->FindConfigFile(ConfigFilename) != nullptr)
-		{
-			SavePath = ConfigFilename;
-		}
-#endif
+		FString SavePath = GetSavePath(ConfigFilename);
 		if (SavePath.IsEmpty())
 		{
 			OutReason = FString::Printf(TEXT("Could not resolve the save path for config '%s'."), *ConfigFilename);
@@ -167,26 +214,8 @@ namespace
 			// Unreal regenerates Saved/Config/<Platform>/Editor.ini and drops custom sections,
 			// so project values persist in the project's DefaultEditor.ini instead.
 			SavePath = FPaths::ConvertRelativePathToFull(FPaths::ProjectConfigDir() / TEXT("DefaultEditor.ini"));
-
-			FString StringValue;
-			if (!GConfig->GetString(*Section, *Key, StringValue, ConfigFilename))
+			if (!SaveToDefaultEditorIni(Section, Key, ConfigFilename, SavePath, OutReason))
 			{
-				OutReason = TEXT("The value could not be read back from the in-memory config.");
-				return EGlobalConfigResult::SaveFailed;
-			}
-
-			if (IFileManager::Get().FileExists(*SavePath) && IFileManager::Get().IsReadOnly(*SavePath))
-			{
-				OutReason = FString::Printf(TEXT("DefaultEditor.ini is read-only (check it out of source control first): %s"), *SavePath);
-				return EGlobalConfigResult::SaveFailed;
-			}
-
-			FConfigFile DefaultConfig;
-			DefaultConfig.Read(SavePath);
-			DefaultConfig.SetString(*Section, *Key, *StringValue);
-			if (!DefaultConfig.Write(SavePath))
-			{
-				OutReason = FString::Printf(TEXT("Unreal failed to write DefaultEditor.ini: %s"), *SavePath);
 				return EGlobalConfigResult::SaveFailed;
 			}
 		}
@@ -196,27 +225,7 @@ namespace
 			return EGlobalConfigResult::SaveFailed;
 		}
 
-		if (!IFileManager::Get().FileExists(*SavePath))
-		{
-			OutReason = FString::Printf(TEXT("Unreal did not create the selected config file: %s"), *SavePath);
-			return EGlobalConfigResult::SaveFailed;
-		}
-
-		FConfigFile SavedConfig;
-		FString SavedFileContents;
-		if (!FFileHelper::LoadFileToString(SavedFileContents, *SavePath))
-		{
-			OutReason = FString::Printf(TEXT("Could not read the saved config file for verification: %s"), *SavePath);
-			return EGlobalConfigResult::SaveFailed;
-		}
-		SavedConfig.Read(SavePath);
-		if (!VerifyDiskValue(SavedConfig))
-		{
-			OutReason = FString::Printf(TEXT("The value was not present in the saved config file: %s"), *SavePath);
-			return EGlobalConfigResult::SaveFailed;
-		}
-
-		return EGlobalConfigResult::Success;
+		return VerifySavedValue(SavePath, VerifyDiskValue, OutReason) ? EGlobalConfigResult::Success : EGlobalConfigResult::SaveFailed;
 	}
 }
 

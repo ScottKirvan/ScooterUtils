@@ -166,6 +166,47 @@ namespace
 		return true;
 	}
 
+	bool ImportBool(const FBoolProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	{
+		if (Json.Type != EJson::Boolean)
+		{
+			return WrongType(Path, TEXT("true or false"), OutError);
+		}
+		Property->SetPropertyValue(Value, Json.AsBool());
+		return true;
+	}
+
+	bool ImportOption(const FNumericProperty *Property, const UEnum *Enum, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	{
+		int64 Option = 0;
+		if (!ImportEnum(Enum, Path, Json, Option, OutError))
+		{
+			return false;
+		}
+		Property->SetIntPropertyValue(Value, Option);
+		return true;
+	}
+
+	bool ImportString(const FStrProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	{
+		if (Json.Type != EJson::String)
+		{
+			return WrongType(Path, TEXT("text"), OutError);
+		}
+		Property->SetPropertyValue(Value, Json.AsString());
+		return true;
+	}
+
+	bool ImportName(const FNameProperty *Property, const FString &Path, const FJsonValue &Json, void *Value, FText &OutError)
+	{
+		if (Json.Type != EJson::String || !FitsInName(Json.AsString()))
+		{
+			return WrongType(Path, TEXT("a name"), OutError);
+		}
+		Property->SetPropertyValue(Value, FName(*Json.AsString()));
+		return true;
+	}
+
 	bool ImportValue(FProperty *Property, const FString &Path, const TSharedPtr<FJsonValue> &Json, void *Value, FText &OutError)
 	{
 		if (!Json.IsValid() || Json->IsNull())
@@ -176,54 +217,24 @@ namespace
 		{
 			if (const FBoolProperty *BoolProperty = CastField<FBoolProperty>(Property))
 			{
-				if (Json->Type != EJson::Boolean)
-				{
-					return WrongType(Path, TEXT("true or false"), OutError);
-				}
-				BoolProperty->SetPropertyValue(Value, Json->AsBool());
-				return true;
+				return ImportBool(BoolProperty, Path, *Json, Value, OutError);
 			}
 			if (const FEnumProperty *EnumProperty = CastField<FEnumProperty>(Property))
 			{
-				int64 Option = 0;
-				if (!ImportEnum(EnumProperty->GetEnum(), Path, *Json, Option, OutError))
-				{
-					return false;
-				}
-				EnumProperty->GetUnderlyingProperty()->SetIntPropertyValue(Value, Option);
-				return true;
+				return ImportOption(EnumProperty->GetUnderlyingProperty(), EnumProperty->GetEnum(), Path, *Json, Value, OutError);
 			}
 			if (const FNumericProperty *NumericProperty = CastField<FNumericProperty>(Property))
 			{
-				if (const UEnum *Enum = NumericProperty->GetIntPropertyEnum())
-				{
-					int64 Option = 0;
-					if (!ImportEnum(Enum, Path, *Json, Option, OutError))
-					{
-						return false;
-					}
-					NumericProperty->SetIntPropertyValue(Value, Option);
-					return true;
-				}
-				return ImportNumber(NumericProperty, Path, *Json, Value, OutError);
+				const UEnum *Enum = NumericProperty->GetIntPropertyEnum();
+				return Enum ? ImportOption(NumericProperty, Enum, Path, *Json, Value, OutError) : ImportNumber(NumericProperty, Path, *Json, Value, OutError);
 			}
 			if (const FStrProperty *StringProperty = CastField<FStrProperty>(Property))
 			{
-				if (Json->Type != EJson::String)
-				{
-					return WrongType(Path, TEXT("text"), OutError);
-				}
-				StringProperty->SetPropertyValue(Value, Json->AsString());
-				return true;
+				return ImportString(StringProperty, Path, *Json, Value, OutError);
 			}
 			if (const FNameProperty *NameProperty = CastField<FNameProperty>(Property))
 			{
-				if (Json->Type != EJson::String || !FitsInName(Json->AsString()))
-				{
-					return WrongType(Path, TEXT("a name"), OutError);
-				}
-				NameProperty->SetPropertyValue(Value, FName(*Json->AsString()));
-				return true;
+				return ImportName(NameProperty, Path, *Json, Value, OutError);
 			}
 			if (const FArrayProperty *ArrayProperty = CastField<FArrayProperty>(Property))
 			{

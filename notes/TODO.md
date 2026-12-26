@@ -8,6 +8,7 @@ TODO
 ----
 - [ ] Look into persisting some viewport settings [#13](https://github.com/ScottKirvan/ScooterUtils/issues/13) [#12](https://github.com/ScottKirvan/ScooterUtils/issues/12) [#11](https://github.com/ScottKirvan/ScooterUtils/issues/11)
 - [ ] Doublecheck TOC in all readmes
+- [ ] Maybe let power users set an Application Scale outside 0.5 to 3.0 by editing the .ini file
 - [ ] check the _layout css - I think I have to modify this to work better/differently on mobile (low priority - no one is using unreal engine on mobile, so it's reasonable to consider this an edge use)
 
 In Progress

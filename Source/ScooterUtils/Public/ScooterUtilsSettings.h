@@ -13,8 +13,6 @@ class UScooterUtilsSettings : public UObject
 public:
 	GENERATED_UCLASS_BODY()
 
-	void Init();
-
 	virtual void PostInitProperties() override;
 
 	void SetApplicationScale(float f);
@@ -26,6 +24,9 @@ public:
 	void SetShowViewportFPS(bool f);
 	bool GetShowViewportFPS();
 	void UpdateViewportFPS();
+
+	/** Moves a setting saved under an old name to its new one. Returns whether there was an old one. A value already saved under the new name wins. */
+	static bool RenameConfigKey(const FString &Filename, const FString &Section, const FString &OldKey, const FString &NewKey);
 
 private:
 	void UpdatePluginEnabledByDefault(bool bEnabled);
@@ -62,10 +63,10 @@ public:
 	 * C:\Users\<username>\AppData\Local\UnrealEngine\<EngineVersion>\Saved\Config\WindowsEditor\EditorSettings.ini
 	 *
 	 * [/Script/ScooterUtils.ScooterUtilsSettings]
-	 * ShowViewportFPS=True
+	 * bShowViewportFPS=True
 	 */
 	UPROPERTY(EditAnywhere, config, Category = "FPS", meta = (DisplayName = "Show Viewport FPS"))
-	bool ShowViewportFPS;
+	bool bShowViewportFPS;
 
 	/**
 	 * Controls the Maximum FPS the system can run at.  By default, when you start up, this is set

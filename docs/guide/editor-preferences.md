@@ -189,5 +189,5 @@ The Scooter Utilities section looks something like this:
 bOverrideUEApplicationScale=True
 ApplicationScale=0.800000
 MaxFPS=200
-ShowViewportFPS=False
+bShowViewportFPS=False
 ```

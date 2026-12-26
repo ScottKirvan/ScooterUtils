@@ -66,6 +66,7 @@ lists as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
 - Mark a property `meta = (ScooterUtilsNoTransfer)` if it's machine-specific or describes something else,
   and `meta = (ScooterUtilsConfirmImport)` if it makes the editor run something, so that importing it
   asks the user first.
+- To rename a setting, call `RenameConfigKey` in `PostInitProperties` so that people keep their saved value.
 
 ## Building and Testing Locally
 
@@ -80,6 +81,7 @@ read the `Test Completed` lines in the log. Things learned the hard way:
 
 - Engines on the workstation: UE 5.4–5.9 under `C:\bin\Epic Games\UE_5.x`. The host project is
   `ScooterUtils_base`, with this repo checked out at `Plugins/ScooterUtils`.
+- `.github/scripts/package-plugin.ps1 -Engine 5.8` packages the plugin, and `-Install` puts it in the engine.
 - `RunUAT BuildPlugin` needs a short `-Package` path (e.g. `D:\sub\<name>`); deep paths exceed
   Windows' 260-character limit and fail with `OtherCompilationError`.
 - Headless editor runs (`UnrealEditor-Cmd -ExecCmds=...`) must end with `QUIT_EDITOR`;
