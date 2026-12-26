@@ -1,6 +1,6 @@
 # CLAUDE.md — ScooterUtils
 
-ScooterUtils is an Unreal Engine plugin (UE 5.4–5.8 on `main`, matching the release builds; older engines live on the
+ScooterUtils is an Unreal Engine plugin (UE 5.4–5.9 on `main`, matching the release builds; older engines live on the
 `All-Versions-Prior-to-5.1`, `UE-5.1-to-5.2`, and `UE-5.3-to-5.4` branches). It has an
 editor-only module (`Source/ScooterUtils`: menus, toolbar, persistent Editor Preferences)
 and a runtime Blueprint library module (`Source/ScooterUtilsBPLibrary`: Global Config,
@@ -74,7 +74,7 @@ line". To run the tests, start `UnrealEditor-Cmd <Project>.uproject` with
 -unattended -nullrhi -RenderOffScreen -nosplash -nosound -abslog=<path>` (about 30 seconds), and
 read the `Test Completed` lines in the log. Things learned the hard way:
 
-- Engines on the workstation: UE 5.4–5.8 under `C:\bin\Epic Games\UE_5.x`. The host project is
+- Engines on the workstation: UE 5.4–5.9 under `C:\bin\Epic Games\UE_5.x`. The host project is
   `ScooterUtils_base`, with this repo checked out at `Plugins/ScooterUtils`.
 - `RunUAT BuildPlugin` needs a short `-Package` path (e.g. `D:\sub\<name>`); deep paths exceed
   Windows' 260-character limit and fail with `OtherCompilationError`.

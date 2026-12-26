@@ -101,7 +101,7 @@ See the [User Guide](https://www.scottkirvan.com/ScooterUtils/) for the full fea
 
 Installation
 ------------
-Supported Unreal Engine versions on `main`: **5.4–5.8**, on Windows, macOS, and Linux (the Blueprint library also supports Android).
+Supported Unreal Engine versions on `main`: **5.4–5.9**, on Windows, macOS, and Linux (the Blueprint library also supports Android).
 
 To install from Fab, see [Installing and Enabling](https://www.scottkirvan.com/ScooterUtils/guide/installing) in the User Guide. To build from source, the usual approach for GitHub Unreal plugins goes like this:
 
@@ -119,7 +119,7 @@ Building requires an IDE set up for Unreal C++ development (Visual Studio 2022 C
 **Branches:**
 ```
 main
-     └─── main development branch - supports UE 5.4 through 5.8
+     └─── main development branch - supports UE 5.4 through 5.9
 UE-5.3-to-5.4
      └─── tested and working in UE 5.3 to 5.4 (for 5.4, use main)
 UE-5.1-to-5.2

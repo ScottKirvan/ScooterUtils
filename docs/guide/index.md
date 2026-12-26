@@ -19,7 +19,7 @@ Think of it as a Swiss Army Knife of tools that make Unreal Engine a bit quicker
 
 ## Supported Engine Versions
 
-Scooter Utilities supports **Unreal Engine 5.4 through 5.8** on Windows, macOS, and Linux. The Blueprint node library also runs on Android.
+Scooter Utilities supports **Unreal Engine 5.4 through 5.9** on Windows, macOS, and Linux. The Blueprint node library also runs on Android.
 
 ## Getting Started
 
