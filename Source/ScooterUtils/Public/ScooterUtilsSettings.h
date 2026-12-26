@@ -25,11 +25,10 @@ public:
 	void UpdateMaxFPS();
 	void SetShowViewportFPS(bool f);
 	bool GetShowViewportFPS();
-	void ToggleViewportFPS();
+	void UpdateViewportFPS();
 
 private:
 	void UpdatePluginEnabledByDefault(bool bEnabled);
-	bool ReadPluginEnabledByDefaultFromFile() const;
 
 protected:
 	// UObject overrides

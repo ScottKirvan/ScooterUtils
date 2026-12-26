@@ -20,48 +20,48 @@ namespace
 {
 	const FName StartupCommandsMenuOwner("ScooterUtilsStartupCommands");
 
-	UWorld *GetTargetWorld()
-	{
-		if (!GEditor)
-		{
-			return nullptr;
-		}
-		return GEditor->PlayWorld ? GEditor->PlayWorld.Get() : GEditor->GetEditorWorldContext().World();
-	}
-
-	// Same choice the editor makes for a stat command typed in the console.
-	FCommonViewportClient *GetTargetViewport()
-	{
-		if (!GEditor)
-		{
-			return nullptr;
-		}
-		if (GEditor->GameViewport && !GEditor->GameViewport->IsSimulateInEditorViewport())
-		{
-			return GEditor->GameViewport;
-		}
-		if (GLastKeyLevelEditingViewportClient)
-		{
-			return GLastKeyLevelEditingViewportClient;
-		}
-		if (GCurrentLevelEditingViewportClient)
-		{
-			return GCurrentLevelEditingViewportClient;
-		}
-		for (FLevelEditorViewportClient *Client : GEditor->GetLevelViewportClients())
-		{
-			if (Client && Client->IsLevelEditorClient())
-			{
-				return Client;
-			}
-		}
-		return nullptr;
-	}
-
 	bool HasCommands()
 	{
 		return GetDefault<UScooterUtilsSettings>()->StartupConsoleCommands.Num() > 0;
 	}
+}
+
+UWorld *ScooterUtilsStartupCommands::GetTargetWorld()
+{
+	if (!GEditor)
+	{
+		return nullptr;
+	}
+	return GEditor->PlayWorld ? GEditor->PlayWorld.Get() : GEditor->GetEditorWorldContext().World();
+}
+
+// Same choice the editor makes for a stat command typed in the console.
+FCommonViewportClient *ScooterUtilsStartupCommands::GetTargetViewport()
+{
+	if (!GEditor)
+	{
+		return nullptr;
+	}
+	if (GEditor->GameViewport && !GEditor->GameViewport->IsSimulateInEditorViewport())
+	{
+		return GEditor->GameViewport;
+	}
+	if (GLastKeyLevelEditingViewportClient)
+	{
+		return GLastKeyLevelEditingViewportClient;
+	}
+	if (GCurrentLevelEditingViewportClient)
+	{
+		return GCurrentLevelEditingViewportClient;
+	}
+	for (FLevelEditorViewportClient *Client : GEditor->GetLevelViewportClients())
+	{
+		if (Client && Client->IsLevelEditorClient())
+		{
+			return Client;
+		}
+	}
+	return nullptr;
 }
 
 FString ScooterUtilsStartupCommands::GetStatName(const FString &Command)
@@ -89,6 +89,24 @@ bool ScooterUtilsStartupCommands::IsStatShown(FCommonViewportClient *Viewport, c
 	bool bShownElsewhere = false;
 	FCoreDelegates::StatCheckEnabled.Broadcast(*StatName, bShownHere, bShownElsewhere);
 	return bShownHere;
+}
+
+void ScooterUtilsStartupCommands::SetStatShown(UWorld *World, FCommonViewportClient *Viewport, const FString &StatName, bool bShow)
+{
+	if (bShow)
+	{
+		if (!IsStatShown(Viewport, StatName))
+		{
+			GEngine->ExecEngineStat(World, Viewport, *StatName);
+		}
+		return;
+	}
+
+	// A stat can be on but hidden, because the viewport isn't realtime. The engine then takes one toggle to show it and another to turn it off.
+	for (int32 Toggle = 0; Toggle < 2 && Viewport->IsStatEnabled(StatName); ++Toggle)
+	{
+		GEngine->ExecEngineStat(World, Viewport, *StatName);
+	}
 }
 
 TArray<FString> ScooterUtilsStartupCommands::Run(const TArray<FString> &Commands, UWorld *World, FCommonViewportClient *Viewport)
@@ -149,22 +167,18 @@ bool ScooterUtilsStartupCommands::FStartupGate::Tick(bool bHasWorld, bool bHasVi
 		WorldReadyTime = Now;
 	}
 
-	// Show Viewport FPS toggles its stat at the end of the first frame, so a listed "stat fps" has to come later.
-	ReadyFrames = bHasViewport ? ReadyFrames + 1 : 0;
-	bDone = ReadyFrames >= 2 || Now - WorldReadyTime >= MaxViewportWaitSeconds;
+	bDone = bHasViewport || Now - WorldReadyTime >= MaxViewportWaitSeconds;
 	return bDone;
 }
 
 void FScooterUtilsStartupCommands::OnStartupModule()
 {
-	if (FParse::Param(FCommandLine::Get(), TEXT("NoScooterStartupCommands")))
+	bRunCommands = !FParse::Param(FCommandLine::Get(), TEXT("NoScooterStartupCommands"));
+	if (!bRunCommands)
 	{
 		UE_LOG(LogScooterUtilsStartupCommands, Log, TEXT("Startup console commands are off for this session (-NoScooterStartupCommands)."));
 	}
-	else
-	{
-		EndFrameHandle = FCoreDelegates::OnEndFrame.AddSP(this, &FScooterUtilsStartupCommands::OnEndFrame);
-	}
+	EndFrameHandle = FCoreDelegates::OnEndFrame.AddSP(this, &FScooterUtilsStartupCommands::OnEndFrame);
 
 	FToolMenuOwnerScoped Owner(StartupCommandsMenuOwner);
 	FToolMenuSection &Section = UToolMenus::Get()->ExtendMenu(ScooterUtilsMenu::MenuName)->AddSection("ScooterUtilsStartupCommands", LOCTEXT("Section", "Console"), FToolMenuInsert("ScooterUtilsSettings", EToolMenuInsertType::Before));
@@ -184,17 +198,27 @@ void FScooterUtilsStartupCommands::OnShutdownModule()
 
 void FScooterUtilsStartupCommands::OnEndFrame()
 {
-	if (Gate.Tick(GetTargetWorld() != nullptr, GetTargetViewport() != nullptr, FPlatformTime::Seconds()))
+	if (Gate.Tick(ScooterUtilsStartupCommands::GetTargetWorld() != nullptr, ScooterUtilsStartupCommands::GetTargetViewport() != nullptr, FPlatformTime::Seconds()))
 	{
 		FCoreDelegates::OnEndFrame.Remove(EndFrameHandle);
-		RunNow();
+		UScooterUtilsSettings *Settings = GetMutableDefault<UScooterUtilsSettings>();
+		if (Settings->GetShowViewportFPS())
+		{
+			Settings->UpdateViewportFPS();
+			FCommonViewportClient *Viewport = ScooterUtilsStartupCommands::GetTargetViewport();
+			UE_LOG(LogScooterUtilsStartupCommands, Log, TEXT("Show Viewport FPS: %s"), Viewport && ScooterUtilsStartupCommands::IsStatShown(Viewport, TEXT("FPS")) ? TEXT("on") : TEXT("no viewport is open to show it in"));
+		}
+		if (bRunCommands)
+		{
+			RunNow();
+		}
 	}
 }
 
 void FScooterUtilsStartupCommands::RunNow()
 {
 	const TArray<FString> Commands = GetDefault<UScooterUtilsSettings>()->StartupConsoleCommands;
-	ScooterUtilsStartupCommands::Run(Commands, GetTargetWorld(), GetTargetViewport());
+	ScooterUtilsStartupCommands::Run(Commands, ScooterUtilsStartupCommands::GetTargetWorld(), ScooterUtilsStartupCommands::GetTargetViewport());
 }
 
 #undef LOCTEXT_NAMESPACE
