@@ -16,6 +16,8 @@ lists as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
   reference for the same runtime library. A behavior change in `ScooterUtilsBPLibrary`
   usually needs both updated.
 - Build locally: `cd docs && npm ci && npx vitepress build` (the build fails on dead links).
+- `docs/package.json` overrides Vite to 6.4.6 or later, because VitePress 1.x asks for Vite 5, which has unfixed
+  security advisories. Drop the override when moving to a VitePress version that asks for a fixed Vite.
 - Pages follow Unreal Engine 5.8 documentation conventions: H1 title plus one-line summary,
   each menu segment bolded (**Edit** > **Plugins**), numbered procedures, Name/Description
   tables, one-line `> [!NOTE]`/`[!TIP]`/`[!WARNING]` callouts. Keep the tone light, no emoji.
