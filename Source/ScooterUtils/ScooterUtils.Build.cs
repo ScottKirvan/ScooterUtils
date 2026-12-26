@@ -55,6 +55,7 @@ public class ScooterUtils : ModuleRules
 				"Json",
 				"JsonUtilities",
 				"Projects",
+				"ApplicationCore",
 				"AssetRegistry",
 				"AssetTools",
 				"BlueprintGraph",

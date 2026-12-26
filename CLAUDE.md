@@ -29,6 +29,8 @@ lists as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
   and the **File** > **Scooter Utils** submenu both show it, so add new actions there.
 - `MainFrame.MainMenu.File` is the parent of every editor window's File menu. Its `FileProject`
   section exists only in the main window (`MainFrame.MainTabMenu.File`).
+- The About dialog copies the one in [QuKi-Notes](https://github.com/ScottKirvan/QuKi-Notes)
+  (`project/src/screens/aboutDialog.ts`). Change its layout or wording to match that one.
 - Hotkeys that must work in every window go in `IMainFrameModule::GetMainFrameCommandBindings()`.
 - A command line passed to `RestartEditor` or `SwitchProject` replaces the current one, and the engine puts
   the project in front of it. Build it with `ScooterUtilsCommandLine`: two RHI options make the engine exit.
