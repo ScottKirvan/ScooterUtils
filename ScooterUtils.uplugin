@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 2000000,
-	"VersionName": "v2.0.0",
+	"VersionName": "v2.0.1",
 	"FriendlyName": "Scooter Utilities",
 	"Description": "Your Swiss Army Knife of Editor Utilities for Unreal Engine",
 	"Category": "Editor",
