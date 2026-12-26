@@ -74,8 +74,8 @@ an exported file. Bringing them over automatically remains to be done.
 
 ## Daily-Use Editor Tools
 
-- **Run Script extras** ([#82](https://github.com/ScottKirvan/ScooterUtils/issues/82)): the Android sideload script and help dialog from the
-  issue's comments.
+- **Run Script extras**: a script that installs the project on an Android device
+  ([#186](https://github.com/ScottKirvan/ScooterUtils/issues/186)), and a help dialog.
 - **Text, Markdown and JSON assets** ([#77](https://github.com/ScottKirvan/ScooterUtils/issues/77), [#79](https://github.com/ScottKirvan/ScooterUtils/issues/79), [#78](https://github.com/ScottKirvan/ScooterUtils/issues/78)).
 
 ### Restart and session controls
@@ -195,9 +195,9 @@ ScooterUtils; features that mainly run in a shipped game move.
 
 Done: the JSON and File IO nodes are in UE_ScooterJSON, with Core Redirects so existing
 Blueprints keep working. See [specs/json-plugin-split.md](specs/json-plugin-split.md). The JSON
-consistency redesign ([specs/json-node-redesign.md](specs/json-node-redesign.md), issues
-[#149](https://github.com/ScottKirvan/ScooterUtils/issues/149)–[#151](https://github.com/ScottKirvan/ScooterUtils/issues/151))
-would happen in that plugin.
+consistency redesign is planned there too: see
+[its spec](https://github.com/ScottKirvan/UE_ScooterJSON/blob/main/notes/dev/specs/json-node-redesign.md)
+and issues [#4](https://github.com/ScottKirvan/UE_ScooterJSON/issues/4), [#5](https://github.com/ScottKirvan/UE_ScooterJSON/issues/5) and [#6](https://github.com/ScottKirvan/UE_ScooterJSON/issues/6) in that repo.
 
 ### Screencast keys to StageHand
 

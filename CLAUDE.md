@@ -22,7 +22,7 @@ lists as an optional dependency; see `notes/dev/specs/json-plugin-split.md`.
   each menu segment bolded (**Edit** > **Plugins**), numbered procedures, Name/Description
   tables, one-line `> [!NOTE]`/`[!TIP]`/`[!WARNING]` callouts. Keep the tone light, no emoji.
 - Document behavior from the source, not from header comments — several comments are stale.
-- Design specs for larger changes live in `notes/dev/specs/` (e.g. `json-node-redesign.md`).
+- Design specs for larger changes live in `notes/dev/specs/` (e.g. `json-plugin-split.md`).
 - The product roadmap is `notes/dev/roadmap.md`. All of it is proposal; nothing in it is decided.
 
 ## Editor Menus

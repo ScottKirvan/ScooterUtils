@@ -154,10 +154,10 @@ whether ScooterJSON is disabled or not installed:
 
 ## Relationship to the JSON Redesign
 
-[json-node-redesign.md](json-node-redesign.md) (issues [#149](https://github.com/ScottKirvan/ScooterUtils/issues/149)–[#151](https://github.com/ScottKirvan/ScooterUtils/issues/151))
-planned a consistency redesign inside ScooterUtils. It would now happen in the new
-plugin, which also removes the reason for a second class name: the new plugin is
-free to name its node set cleanly.
+The [redesign spec](https://github.com/ScottKirvan/UE_ScooterJSON/blob/main/notes/dev/specs/json-node-redesign.md)
+planned a consistency redesign inside ScooterUtils. The spec and its issues are now in the new
+plugin's repo ([#4](https://github.com/ScottKirvan/UE_ScooterJSON/issues/4), [#5](https://github.com/ScottKirvan/UE_ScooterJSON/issues/5) and [#6](https://github.com/ScottKirvan/UE_ScooterJSON/issues/6)). The move also removes the reason
+for a second class name: the new plugin is free to name its node set cleanly.
 
 ## Acceptance Criteria
 
@@ -186,8 +186,9 @@ warnings or lost connections, and every output is identical.
 
 ## Open Questions
 
+Both are now in UE_ScooterJSON's `notes/TODO.md`:
+
 1. How to enable ScooterJSON for Blueprint-only users who install it in the engine (see
    [Closing the Gap](#closing-the-gap)).
-2. Whether the redesign (#149–#151) moves to the new plugin's repo.
-3. Whether the nodes keep the **Scooter Utilities** Blueprint category in their new home. They
+2. Whether the nodes keep the **Scooter Utilities** Blueprint category in their new home. They
    do for now. `[Proposed — unconfirmed]`
