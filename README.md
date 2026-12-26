@@ -43,7 +43,7 @@
   </h4>
 </div>
 
-**Scooter Utilities** is an Unreal Engine editor plugin that bundles essential quality-of-life tools for artists and developers. Quickly navigate to disk files, restart/reload your projects with a single click, and keep important settings persistent between editor sessions. It also ships a runtime Blueprint library for config access, debug logging, Blueprint reflection, and placeholder text. The JSON and File IO nodes it used to include are now in [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON).
+**Scooter Utilities** is an Unreal Engine editor plugin that bundles essential quality-of-life tools for artists and developers. Restart the editor or switch projects from a menu, copy Engine assets into your project, and carry your favorite editor settings into every project. It also ships a runtime Blueprint library for config access, debug logging, Blueprint reflection, and placeholder text. The JSON and File IO nodes it used to include are now in [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON).
 
 Think of **ScooterUtils** as a Swiss Army Knife of tools that make Unreal Engine a bit quicker to use, especially if you're creating and maintaining several projects. If you've got something you're repeatedly turning on or resetting every time you open your projects, that might be a good candidate for an addition to **Scooter Utilities**, so feel free to [make a suggestion](https://github.com/ScottKirvan/ScooterUtils/issues/new?template=feature_request.md).
 
@@ -85,17 +85,37 @@ ScooterUtils/
 └── ScooterUtils.uplugin        # Plugin descriptor
 ```
 
-The plugin is made of *two* modules because one needs to be editor-only and the other needs to run in-game. `ScooterUtils` is the editor-only module; it loads at `PostEngineInit` and uses an `OnEndFrame` callback to apply settings once the engine is fully loaded. `FScooterUtilsModule` is the main module implementation, where `ScooterUtilsMenu` (restart editor, show project in explorer) and `ScooterUtilsSettings` (the persistent Editor Preferences) are wired up. `ScooterUtilsBPLibraryModule` is the runtime module and only contains Blueprint nodes.
+The plugin is made of *two* modules because one needs to be editor-only and the other needs to run in-game. `ScooterUtils` is the editor-only module; it loads at `PostEngineInit` and uses an `OnEndFrame` callback to apply settings once the engine is fully loaded. `FScooterUtilsModule` is the main module implementation, where `ScooterUtilsMenu` (the **Scooter Utils** menu and toolbar dropdown) and `ScooterUtilsSettings` (the persistent Editor Preferences) are wired up. `ScooterUtilsBPLibraryModule` is the runtime module and only contains Blueprint nodes.
 
 > **Note:** Issue templates, PR templates, and funding config live in the org-level [`ScottKirvan/.github`](https://github.com/ScottKirvan/.github) repo and apply here automatically via GitHub's community health file fallback.
 
 Features
 --------
-- **Restart the editor** from the **File** menu, the toolbar, or a customizable hotkey (default **Ctrl+Shift+Alt+R**)
-- **Show Project in Explorer** opens your project folder on disk with one click
-- **Toolbar dropdown** in the Level Editor for quick access to the plugin's tools and settings
-- **Persistent Editor Preferences**: application scale, max FPS, and viewport FPS display that survive restarts and apply across projects
-- **Blueprint nodes** for global config, debug logging, Blueprint reflection, and Lorem Ipsum placeholder text
+Most tools are in the **Scooter Utils** menu, under **File** in every editor window and in a toolbar dropdown in the Level Editor. The Content Browser tools are in its right-click menus. Your settings apply to every project you open with the same engine version.
+
+**Restarting and switching projects**
+- **Restart the editor** from the menu or with a hotkey (default **Ctrl+Shift+Alt+R**)
+- **Restart with Options**: with a log window, on DirectX 11, DirectX 12, or Vulkan, without Live Coding, or with your own launch options
+- **Favorite Projects** reopens the editor in another project from your own list
+
+**Settings that follow you into every project**
+- **Application scale, max FPS, and viewport FPS display** that survive restarts
+- **Viewport defaults**: camera preview, arcball and screen rotate, realtime, camera speed, and camera aspect ratio bars
+- **Startup console commands** that run each time the editor starts
+- **Export and import** your settings to move them to another machine or engine version
+
+**Working with assets**
+- **Compile and Save Blueprint** with one hotkey (default **Ctrl+Shift+Alt+F7**)
+- **Copy to Project** copies Engine and plugin assets into your project, with or without their dependencies
+- **Content Browser bookmarks** that are available in every project
+- **Close All Asset Editors** in one click
+
+**Shortcuts**
+- **Show Project in Explorer**, **Open Folder**, and **Open Log File** take you straight to files on disk
+- **Run Script** runs your own scripts from the menu
+
+**Blueprint nodes**
+- Nodes for global config, debug logging, Blueprint reflection, and Lorem Ipsum placeholder text
 
 See the [User Guide](https://www.scottkirvan.com/ScooterUtils/) for the full feature documentation.
 
@@ -103,7 +123,16 @@ Installation
 ------------
 Supported Unreal Engine versions on `main`: **5.4–5.9**, on Windows, macOS, and Linux (the Blueprint library also supports Android).
 
-To install from Fab, see [Installing and Enabling](https://www.scottkirvan.com/ScooterUtils/guide/installing) in the User Guide. To build from source, the usual approach for GitHub Unreal plugins goes like this:
+> [!IMPORTANT]
+> Upgrading from 1.x? The JSON and File IO nodes moved to [UE_ScooterJSON](https://github.com/ScottKirvan/UE_ScooterJSON) in 2.0. If your Blueprints use them, enable that plugin before you open and save those Blueprints. See [JSON and File IO Moved](https://www.scottkirvan.com/ScooterUtils/guide/blueprint-nodes/json/).
+
+**From a release (Windows):**
+
+1. Download the zip for your engine version from the [Releases](https://github.com/ScottKirvan/ScooterUtils/releases) page.
+2. Close the editor, then extract the zip into a `Plugins/ScooterUtils` folder in your project.
+3. Open the project and check that **Scooter Utilities** is enabled under **Edit** > **Plugins**.
+
+**From source:**
 
 1. Create a new Unreal C++ project, or open an existing one.
 2. Create a `Plugins` folder in your project directory.
@@ -135,8 +164,9 @@ Usage
 -----
 Enable the plugin under **Edit** > **Plugins**, then:
 
-- Use **File** > **Restart Editor...** or **File** > **Show Project in Explorer**, or the **Scooter Utils** toolbar dropdown.
-- Configure persistent settings under **Edit** > **Editor Preferences** > **Plugins** > **Scooter Utilities**.
+- Open the **Scooter Utils** menu from **File** in any editor window, or from the toolbar dropdown in the Level Editor.
+- In the **Content Browser**, **right-click** an Engine or plugin asset for **Copy to Project...**, or a folder for **Add Global Bookmark**.
+- Configure settings, hotkeys, and your own lists of projects, scripts, and commands under **Edit** > **Editor Preferences** > **Plugins** > **Scooter Utilities**.
 - Find the Blueprint nodes under the **Scooter Utilities** category in the Blueprint node browser.
 
 Editor Preferences are saved per user, per engine version, in `EditorSettings.ini`. On Windows that's:
@@ -156,7 +186,7 @@ See the [User Guide](https://www.scottkirvan.com/ScooterUtils/) for details on e
 Contributions / Contact
 -----------------------
 - Please [file an issue](https://github.com/ScottKirvan/ScooterUtils/issues/new/choose), or [grab a fork](https://github.com/ScottKirvan/ScooterUtils/fork), hack away, and submit a [pull request](https://github.com/ScottKirvan/ScooterUtils/pulls). See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
-- To show your support, star this repo, rate/review the plugin on [Fab](https://www.fab.com/), or sponsor development through [Ko-fi](https://ko-fi.com/ScottKirvan) or [GitHub Sponsors](https://github.com/sponsors/ScottKirvan).
+- To show your support, star this repo or sponsor development through [Ko-fi](https://ko-fi.com/ScottKirvan) or [GitHub Sponsors](https://github.com/sponsors/ScottKirvan).
 - Find me on the [Unreal Slackers](https://discord.gg/unreal-slackers) Discord as @Fragmanget_. There are a ton of other Unreal programmers up there, so if I'm not around to help, someone else may be able to get you going.
 - Contact me at [linkedin.com/in/scottkirvan/](https://www.linkedin.com/in/scottkirvan/) or by [email](mailto:ScooterUtils@skvfx.com).
 - You can also contact me at my [discord](https://discord.gg/TN6XJSNK5Y) server, I'm cptvideo.
