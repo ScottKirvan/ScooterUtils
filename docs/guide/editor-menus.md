@@ -23,14 +23,14 @@ The toolbar dropdown and **File** > **Scooter Utils** show the same menu, called
 | **Favorite Projects**        | **Scooter Utils** menu          | Reopens the editor in one of your [favorite projects](#favorite-projects).                  |
 | **Run Script**               | **Scooter Utils** menu          | Runs one of [your own scripts](#run-script).                                                |
 | **Close All Asset Editors**  | **Scooter Utils** menu          | Closes every open asset editor. Unsaved changes aren't lost; you can still save them.       |
-| **Scooter Utils Settings...**       | Toolbar dropdown                | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
-| **Run Startup Console Commands** | Toolbar dropdown            | Runs your [startup console commands](./editor-preferences#startup-console-commands) now.    |
-| **Export Settings...**       | Toolbar dropdown                | Saves your Scooter Utilities settings [to a file](./editor-preferences#export-and-import).  |
-| **Import Settings...**       | Toolbar dropdown                | Loads Scooter Utilities settings [from a file](./editor-preferences#export-and-import).     |
-| **About ScooterUtils...**    | Toolbar dropdown, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
+| **Scooter Utils Settings...**       | **Scooter Utils** menu          | Opens the Scooter Utilities page in **Editor Preferences**.                                 |
+| **Run Startup Console Commands** | **Scooter Utils** menu            | Runs your [startup console commands](./editor-preferences#startup-console-commands) now.    |
+| **Export Settings...**       | **Scooter Utils** menu          | Saves your Scooter Utilities settings [to a file](./editor-preferences#export-and-import).  |
+| **Import Settings...**       | **Scooter Utils** menu          | Loads Scooter Utilities settings [from a file](./editor-preferences#export-and-import).     |
+| **About ScooterUtils...**    | **Scooter Utils** menu, **Editor Preferences** | Opens the [About dialog](#about-scooterutils).                                     |
 | **Copy to Project...**       | **Content Browser** asset context menu | [Copies Engine or plugin assets](#copy-to-project) into your project.                |
 | **Copy to Project with Dependencies...** | **Content Browser** asset context menu | Copies the assets and everything they use.                               |
-| **Content Browser Bookmarks** | Toolbar dropdown, **File** > **Scooter Utils** | Opens a folder you [bookmarked](#content-browser-bookmarks), in any project.       |
+| **Content Browser Bookmarks** | **Scooter Utils** menu | Opens a folder you [bookmarked](#content-browser-bookmarks), in any project.       |
 | **Add Global Bookmark**      | **Content Browser** folder context menu | Adds the folder to your [bookmarks](#content-browser-bookmarks).                    |
 
 ## Toolbar Dropdown
@@ -40,6 +40,8 @@ The **Scooter Utils** dropdown button appears in the Level Editor's Play toolbar
 * **Actions**
   * **Restart Editor...**
   * **Show Project in Explorer**
+* **Content Browser**
+  * **Content Browser Bookmarks**
 * **Open**
   * **Open Folder**
   * **Open Log File**

@@ -129,7 +129,7 @@ Supported Unreal Engine versions on `main`: **5.4–5.9**, on Windows, macOS, an
 **From a release (Windows):**
 
 1. Download the zip for your engine version from the [Releases](https://github.com/ScottKirvan/ScooterUtils/releases) page.
-2. Close the editor, then extract the zip into a `Plugins/ScooterUtils` folder in your project.
+2. Close the editor, then extract the zip into a `Plugins/ScooterUtils` folder in your project. If you're upgrading, delete the old folder first.
 3. Open the project and check that **Scooter Utilities** is enabled under **Edit** > **Plugins**.
 
 **From source:**

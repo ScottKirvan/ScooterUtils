@@ -144,6 +144,8 @@ Commands that close the editor, such as `quit`, are skipped. The **Output Log** 
 
 **Enable Restart Editor Hotkey** and **Restart Editor Hotkey** control the keyboard shortcut for **File** > **Restart Editor...**. To change the shortcut, click the **Restart Editor Hotkey** field and press the new key combination.
 
+**Enable Compile and Save Hotkey** and **Compile and Save Hotkey** do the same for [Compile and Save Blueprint](./editor-menus#compile-and-save-blueprint).
+
 ## Plugin Settings
 
 **Enable Plugin By Default For New Projects** writes the `EnabledByDefault` value directly into the plugin's `.uplugin` file, so the change applies to every project that uses this copy of the plugin.
