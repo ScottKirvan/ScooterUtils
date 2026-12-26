@@ -235,7 +235,12 @@ private:
 		List->AddSlot()
 			.AutoHeight()
 			.Padding(12.0f, 4.0f, 12.0f, 8.0f)
-				[MakeMutedText(LOCTEXT("Notice", "Unreal Engine is a trademark of Epic Games, Inc. Discord, GitHub, and Ko-fi are trademarks of their respective owners. ScooterUtils is not affiliated with or endorsed by them."))];
+				// Epic's Fan Content Policy requires this exact wording: https://legal.epicgames.com/epicgames/fan-art-policy
+				[MakeMutedText(INVTEXT("Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic."))];
+		List->AddSlot()
+			.AutoHeight()
+			.Padding(12.0f, 4.0f, 12.0f, 8.0f)
+				[MakeMutedText(LOCTEXT("Notice", "Discord, GitHub, and Ko-fi are trademarks of their respective owners. ScooterUtils is not affiliated with or endorsed by them."))];
 		return List;
 	}
 
