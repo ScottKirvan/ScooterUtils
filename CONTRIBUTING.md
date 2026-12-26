@@ -76,7 +76,15 @@ feat!: rename Blueprint node categories
 
 ### Building from the command line
 
-You can build and package the plugin without opening the editor, using the engine's `RunUAT` (Windows paths shown):
+To package the plugin for one engine version, run this in PowerShell:
+
+```
+.github\scripts\package-plugin.ps1 -Engine 5.8 -EngineRoot "C:\Program Files\Epic Games"
+```
+
+Add `-Install` to also copy the package into that engine, replacing any copy that's already there. The script's other options are described at the top of the file.
+
+It runs the engine's `RunUAT`, which you can also use directly (Windows paths shown):
 
 ```
 "<UE_PATH>\Engine\Build\BatchFiles\RunUAT.bat" BuildPlugin -Plugin="<path>\ScooterUtils.uplugin" -Package="D:\sub\out" -TargetPlatforms=Win64 -Rocket
@@ -114,6 +122,7 @@ npx vitepress build   # production build; fails on dead links
 ScooterUtils/
 ├── .github/
 │   ├── release-please/         # Release-Please config and version manifest
+│   ├── scripts/                # Script to package the plugin locally
 │   └── workflows/              # GitHub Actions workflows
 ├── Config/                     # Plugin packaging filters
 ├── Resources/                  # Plugin icon
@@ -126,7 +135,6 @@ ScooterUtils/
 │   ├── .vitepress/             # VitePress config and theme
 │   └── index.md                # Docs home page
 ├── notes/                      # CHANGELOG, VERSION, TODO, WHITEBOARD; dev/specs/ for design specs
-├── tools/                      # Packaging scripts
 ├── CLAUDE.md                   # AI agent context (optional)
 ├── CONTRIBUTING.md             # This file
 ├── LICENSE.md
