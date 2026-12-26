@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using UnrealBuildTool;
 
 public class ScooterUtils : ModuleRules
@@ -160,13 +161,15 @@ public class ScooterUtils : ModuleRules
 
 			using (Process process = Process.Start(startInfo))
 			{
-				string output = process.StandardOutput.ReadToEnd().Trim();
-				process.StandardError.ReadToEnd();
-				if (!process.WaitForExit(5000) || process.ExitCode != 0)
+				// Reading to the end waits for git to exit, so it can't come before the timeout.
+				Task<string> output = process.StandardOutput.ReadToEndAsync();
+				Task<string> error = process.StandardError.ReadToEndAsync();
+				if (!process.WaitForExit(5000))
 				{
+					process.Kill(true);
 					return null;
 				}
-				return output;
+				return Task.WaitAll(new Task[] { output, error }, 1000) && process.ExitCode == 0 ? output.Result.Trim() : null;
 			}
 		}
 		catch (Exception)
