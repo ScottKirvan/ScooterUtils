@@ -153,7 +153,7 @@ public:
 
 	/**
 	 * Hotkey to compile the Blueprint you're editing, and save it if it compiles.
-	 * Default: Ctrl+Shift+Alt+C
+	 * Default: Ctrl+Shift+Alt+F7
 	 */
 	UPROPERTY(EditAnywhere, config, Category = "Hotkeys", meta = (EditCondition = "bEnableCompileAndSaveHotkey", DisplayName = "Compile and Save Hotkey"))
 	FInputChord CompileAndSaveHotkey;

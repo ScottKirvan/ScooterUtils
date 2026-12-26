@@ -25,7 +25,7 @@ UScooterUtilsSettings::UScooterUtilsSettings(const FObjectInitializer &ObjectIni
 	bEnableRestartEditorHotkey = true;
 	RestartEditorHotkey = FInputChord(EModifierKey::Control | EModifierKey::Shift | EModifierKey::Alt, EKeys::R);
 	bEnableCompileAndSaveHotkey = true;
-	CompileAndSaveHotkey = FInputChord(EModifierKey::Control | EModifierKey::Shift | EModifierKey::Alt, EKeys::C);
+	CompileAndSaveHotkey = FInputChord(EModifierKey::Control | EModifierKey::Shift | EModifierKey::Alt, EKeys::F7);
 
 	// Initialize UI settings
 	bShowToolbarButton = true;

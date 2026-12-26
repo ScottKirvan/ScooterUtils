@@ -130,7 +130,7 @@ bool FScooterUtilsCompileAndSaveHotkeyTest::RunTest(const FString &Parameters)
 	UToolMenu *Menu = UToolMenus::Get()->GenerateMenu(ScooterUtilsMenu::MenuName, FToolMenuContext());
 	TestTrue("The command is in the menu", Menu->ContainsEntry("CompileAndSave"));
 
-	const FInputChord DefaultChord(EModifierKey::Control | EModifierKey::Shift | EModifierKey::Alt, EKeys::C);
+	const FInputChord DefaultChord(EModifierKey::Control | EModifierKey::Shift | EModifierKey::Alt, EKeys::F7);
 	TArray<TSharedPtr<FBindingContext>> Contexts;
 	FInputBindingManager::Get().GetKnownInputContexts(Contexts);
 	for (const TSharedPtr<FBindingContext> &Context : Contexts)
