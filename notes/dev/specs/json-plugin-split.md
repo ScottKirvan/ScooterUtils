@@ -187,9 +187,8 @@ warnings or lost connections, and every output is identical.
 
 ## Open Questions
 
-Both are now in UE_ScooterJSON's `notes/TODO.md`:
+- How to enable ScooterJSON for users who install it in the engine (see
+  [Closing the Gap](#closing-the-gap)). Tracked in UE_ScooterJSON's `notes/TODO.md`.
 
-1. How to enable ScooterJSON for users who install it in the engine (see
-   [Closing the Gap](#closing-the-gap)).
-2. Whether the nodes keep the **Scooter Utilities** Blueprint category in their new home. They
-   do for now. `[Proposed — unconfirmed]`
+Settled: the nodes' top-level Blueprint category in UE_ScooterJSON is **Scooter JSON**, not
+**Scooter Utilities**.
