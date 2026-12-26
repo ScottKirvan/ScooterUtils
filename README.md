@@ -65,6 +65,7 @@ If you're looking for information on how to *use* the plugin inside Unreal, plea
 ScooterUtils/
 ├── .github/
 │   ├── release-please/         # Release-Please configuration and version manifest
+│   ├── scripts/                # Script to package the plugin locally
 │   └── workflows/              # GitHub Actions workflows (see Key Features above)
 ├── Config/                     # Plugin packaging filters
 ├── Resources/                  # Plugin icon and About dialog icons
@@ -77,7 +78,6 @@ ScooterUtils/
 │   └── media/                  # Images and logos
 ├── docs/                       # VitePress documentation site
 ├── notes/                      # CHANGELOG, VERSION, TODO, WHITEBOARD; dev/specs/ for design specs
-├── tools/                      # Packaging scripts
 ├── CLAUDE.md                   # AI agent context (optional)
 ├── CONTRIBUTING.md
 ├── LICENSE.md
