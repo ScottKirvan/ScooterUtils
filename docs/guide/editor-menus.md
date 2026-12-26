@@ -179,8 +179,20 @@ Each script starts in its own folder. On Windows, `.bat`, `.cmd`, and `.ps1` scr
 
 ## About ScooterUtils
 
-**About ScooterUtils...** opens a dialog with the plugin's version and build information, plus buttons that open the documentation, the Discord community, the GitHub repository, and the author's support page in your browser. Press **Escape** or click **Close** to dismiss it.
+**About ScooterUtils...** opens a dialog with the plugin's version and links to help and support. Press **Escape** or click **Close** to dismiss it.
+
+| Name                 | Description                                                              |
+| -------------------- | ------------------------------------------------------------------------ |
+| **Documentation**    | Opens this documentation.                                                |
+| **Discord**          | Opens the Discord community, where you can get help.                     |
+| **Report a problem** | Opens GitHub, where you can report a bug or suggest an idea.             |
+| **Buy me a coffee**  | Opens the author's support page.                                         |
+
+The icons at the bottom open **What's new** (the release notes), **Credits**, and the **GitHub** repository. The credits roll on their own; scroll, click, or press the **Down Arrow** to stop them.
 
 You can open it from the **Scooter Utils** toolbar dropdown, or from the **About ScooterUtils...** button in **Edit** > **Editor Preferences** > **Plugins** > **Scooter Utilities** > **About Scooter Utilities**.
 
-The second line under the version shows the build date and time (UTC). For builds made from the `main` branch, or from a copy that isn't a git checkout, it also shows the version. For any other branch, it shows the branch name instead, so you can tell a development build from a release.
+The line under the version shows the Git branch the plugin was built from, if it's known, and the build date and time (UTC).
+
+> [!TIP]
+> Reporting a problem? Click the version to copy it, along with your Unreal Engine and operating system versions, then paste it into your report.

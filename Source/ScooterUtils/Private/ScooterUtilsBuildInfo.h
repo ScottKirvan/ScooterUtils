@@ -6,17 +6,16 @@
 
 namespace ScooterUtilsBuildInfo
 {
-	/** "v1.2.3" from the release-managed version header. */
-	FString GetVersionLabel();
-
 	/** "Version 1.2.3" for the About dialog heading. */
 	FText GetVersionHeading();
 
-	/**
-	 * "<version or branch> · <yyyy-MM-dd HH:mm> UTC". Builds from main (or with no known branch) show the version,
-	 * every other build shows its branch name.
-	 */
-	FString FormatBuildLine(const FString &Branch, const FString &Version, const FString &BuiltAtUtc);
+	/** "<branch> · <yyyy-MM-dd HH:mm> UTC", or only the time when the branch isn't known. */
+	FString FormatBuildLine(const FString &Branch, const FString &BuiltAtUtc);
 
 	FString GetBuildLine();
+
+	/** One line that identifies this build in a bug report. */
+	FString FormatBuildString(const FString &Version, const FString &Branch, const FString &BuiltAtUtc, const FString &EngineVersion, const FString &OperatingSystem);
+
+	FString GetBuildString();
 }

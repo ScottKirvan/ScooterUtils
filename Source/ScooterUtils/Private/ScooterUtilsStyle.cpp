@@ -27,14 +27,18 @@ void FScooterUtilsStyle::Initialize()
 	StyleInstance = MakeShared<FSlateStyleSet>(GetStyleSetName());
 	StyleInstance->SetContentRoot(Plugin->GetBaseDir() / TEXT("Resources"));
 
-	const FVector2D LogoSize(80.0f, 80.0f);
-	const FVector2D RowIconSize(24.0f, 24.0f);
+	const FVector2D LogoSize(64.0f, 64.0f);
+	const FVector2D RowIconSize(20.0f, 20.0f);
 
 	StyleInstance->Set("ScooterUtils.Logo", new FSlateImageBrush(StyleInstance->RootToContentDir(TEXT("Icon128"), TEXT(".png")), LogoSize));
 	StyleInstance->Set("ScooterUtils.Docs", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/Docs"), TEXT(".svg")), RowIconSize));
 	StyleInstance->Set("ScooterUtils.Discord", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/Discord"), TEXT(".svg")), RowIconSize));
 	StyleInstance->Set("ScooterUtils.GitHub", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/GitHub"), TEXT(".svg")), RowIconSize));
 	StyleInstance->Set("ScooterUtils.Kofi", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/Kofi"), TEXT(".svg")), RowIconSize));
+
+	StyleInstance->Set("ScooterUtils.Report", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/Bug"), TEXT(".svg")), RowIconSize));
+	StyleInstance->Set("ScooterUtils.WhatsNew", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/Sparkles"), TEXT(".svg")), RowIconSize));
+	StyleInstance->Set("ScooterUtils.Credits", new FSlateVectorImageBrush(StyleInstance->RootToContentDir(TEXT("Icons/ScrollText"), TEXT(".svg")), RowIconSize));
 
 	FSlateStyleRegistry::RegisterSlateStyle(*StyleInstance);
 }
