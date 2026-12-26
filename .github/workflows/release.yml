@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Rebuild and upload the packages for this existing release (e.g. v2.0.0). Leave blank for a normal run.
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -106,9 +111,49 @@ jobs:
       changelog_path: "notes/CHANGELOG.md"
     secrets: inherit
 
-  build-plugin:
+  # The release to build packages for: the one release-please just created, or, on a manual run with
+  # tag_name, an existing release whose packages are missing (e.g. because its build jobs were cancelled).
+  release-target:
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created }}
+    if: >-
+      needs.release-please.outputs.release_created == 'true' ||
+      (github.event_name == 'workflow_dispatch' && inputs.tag_name != '')
+    runs-on: ubuntu-latest
+    outputs:
+      tag_name: ${{ steps.target.outputs.tag_name }}
+      packed_version: ${{ steps.target.outputs.packed_version }}
+    steps:
+      - name: Resolve tag and packed version
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CREATED: ${{ needs.release-please.outputs.release_created }}
+          CREATED_TAG: ${{ needs.release-please.outputs.tag_name }}
+          CREATED_PACKED: ${{ needs.release-please.outputs.packed_version }}
+          REQUESTED_TAG: ${{ inputs.tag_name }}
+        run: |
+          if [ "$CREATED" = "true" ]; then
+            echo "tag_name=$CREATED_TAG" >> "$GITHUB_OUTPUT"
+            echo "packed_version=$CREATED_PACKED" >> "$GITHUB_OUTPUT"
+            echo "Building packages for new release $CREATED_TAG"
+            exit 0
+          fi
+          if [[ ! "$REQUESTED_TAG" =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::tag_name '$REQUESTED_TAG' is not a version tag like v2.0.0"
+            exit 1
+          fi
+          if ! gh release view "$REQUESTED_TAG" --repo "$REPO" > /dev/null; then
+            echo "::error::No release named $REQUESTED_TAG"
+            exit 1
+          fi
+          PACKED=$((BASH_REMATCH[1] * 1000000 + BASH_REMATCH[2] * 1000 + BASH_REMATCH[3]))
+          echo "tag_name=$REQUESTED_TAG" >> "$GITHUB_OUTPUT"
+          echo "packed_version=$PACKED" >> "$GITHUB_OUTPUT"
+          echo "Rebuilding packages for existing release $REQUESTED_TAG (packed version $PACKED)"
+
+  build-plugin:
+    needs: release-target
     runs-on: [self-hosted, windows, unreal]
     strategy:
       matrix:
@@ -117,13 +162,15 @@ jobs:
       max-parallel: 1
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-target.outputs.tag_name }}
 
       # BuildPlugin re-saves the descriptor without touching "Version", so the
       # packaged plugin only gets the right one if it's set here first.
-      - name: Set .uplugin Version to ${{ needs.release-please.outputs.packed_version }}
+      - name: Set .uplugin Version to ${{ needs.release-target.outputs.packed_version }}
         shell: powershell -ExecutionPolicy Bypass -Command ". '{0}'"
         env:
-          PACKED_VERSION: ${{ needs.release-please.outputs.packed_version }}
+          PACKED_VERSION: ${{ needs.release-target.outputs.packed_version }}
         run: |
           $path = "${{ github.workspace }}\ScooterUtils.uplugin"
           $text = [IO.File]::ReadAllText($path)
@@ -162,7 +209,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "${{ needs.release-please.outputs.tag_name }}" "ScooterUtils-UE${{ matrix.ue_version }}-Win64.zip" --clobber
+          gh release upload "${{ needs.release-target.outputs.tag_name }}" "ScooterUtils-UE${{ matrix.ue_version }}-Win64.zip" --clobber
 
   # Keeps the repo's .uplugin "Version" in step with VersionName. Runs after the
   # release commit is on main, so there's no release-please branch to race
